@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "ecosystem": "SYNWAVE",
+  "name": "SYNWAVE-ANDROID",
+  "version": "0.0.1",
+  "role": "Supervision and control from a phone",
+  "stack": "Kotlin, Jetpack Compose",
+  "technologies": [
+    "Kotlin",
+    "Jetpack Compose",
+    "Android"
+  ],
+  "deployment_target": "Android phones and tablets",
+  "maturity": "scaffolding",
+  "evidence": "none",
+  "hardware_bound": false,
+  "family": "Clients",
+  "parent": "SYNWAVE-CORE",
+  "native_version": "0.0.1",
+  "build": "./gradlew :app:testDebugUnitTest :app:assembleDebug",
+  "notes": "Repository skeleton. Jetpack Compose application that shows it is not connected, in eight languages; unit test. Nothing has run on SYNWAVE hardware."
+}
