@@ -5,9 +5,13 @@
 # =============================================================================
 """Takes the screenshots of the README in docs/screenshots from the application running in an emulator: see .github/workflows/screenshots.yml."""
 import hashlib
+import json
+import os
 import subprocess
 import tempfile
 import time
+import urllib.request
+import uuid
 import xml.etree.ElementTree as ElementTree
 from pathlib import Path
 
@@ -86,7 +90,11 @@ def main() -> None:
     # The server speaks plain HTTP on this computer; the application only accepts TLS, so a proxy of this run stands in front.
     proxy_code = folder / "proxy.mjs"
     proxy_code.write_text(PROXY, encoding="utf-8")
-    api = subprocess.Popen(["node", "dist/server.mjs"], cwd=server)
+    # One engineer made for this run only; the application reads the state with it, and the script sends the request to mute.
+    login = uuid.uuid4().hex
+    users = folder / "users.json"
+    users.write_text(json.dumps({"tokens": [{"actor": "demo-engineer", "role": "engineer", "token_sha256": hashlib.sha256(login.encode()).hexdigest()}]}), encoding="utf-8")
+    api = subprocess.Popen(["node", "dist/server.mjs"], cwd=server, env={**os.environ, "SYNWAVE_SECURITY_FILE": str(users)})
     proxy = subprocess.Popen(["node", str(proxy_code), str(folder / "tls.key"), str(folder / "tls.crt")])
     try:
         adb("install", "-r", str(ROOT / "app" / "build" / "outputs" / "apk" / "debug" / "app-debug.apk"))
@@ -96,9 +104,16 @@ def main() -> None:
         capture("not-configured", 405)
         write(0, "10.0.2.2:8443")
         write(2, hashlib.sha256(der).hexdigest())
+        write(3, login)
         tap(wait_for("Save"))
         wait_for("Connected")
         capture("connected", 405)
+        order = {"command_id": str(uuid.uuid4()), "actor": "demo-engineer", "target": "rf", "action": "rf.inhibit", "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+        request = urllib.request.Request("http://127.0.0.1:8470/api/v1/rf/inhibit", data=json.dumps(order).encode(), headers={"Authorization": f"Bearer {login}", "Content-Type": "application/json"})
+        with urllib.request.urlopen(request, timeout=10) as answer:
+            answer.read()
+        time.sleep(8)
+        capture("mute-request", 405)
         proxy.kill()
         api.kill()
         wait_for("The server does not answer")
