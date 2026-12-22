@@ -21,4 +21,15 @@
     <string name="path_ethernet">Red del equipo (Ethernet)</string>
     <string name="path_screen_wifi">Wi-Fi de la pantalla</string>
     <string name="save">Guardar</string>
+    <string name="mute_state">Petición de silencio: %1$s</string>
+    <string name="mute_requested">pedido, sin confirmar</string>
+    <string name="mute_confirmed">confirmado por una lectura</string>
+    <string name="mute_unconfirmed">sin confirmar: la RF puede no estar silenciada</string>
+    <string name="mute_no_report">el servidor no informa de confirmación</string>
+    <string name="mute_no_token">escribe un token para leerlo</string>
+    <string name="mute_refused">el servidor no ha aceptado el token</string>
+    <string name="mute_unknown">desconocido</string>
+    <string name="token">Token de acceso (opcional)</string>
+    <string name="token_hint">Solo para leer el estado del silencio. Se guarda en memoria hasta cerrar la aplicación</string>
+    <string name="token_wrong">Un token no lleva espacios</string>
 </resources>

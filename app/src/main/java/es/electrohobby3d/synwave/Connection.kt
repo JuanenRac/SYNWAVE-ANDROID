@@ -23,6 +23,8 @@ data class LinkView(
     val version: String? = null,
     val ageMs: Long? = null,
     val failure: Failure? = null,
+    /** Unlike the fields above it is never an old value: anything but a live connection is UNKNOWN. */
+    val mute: Mute = Mute.UNKNOWN,
 )
 
 /**
@@ -70,6 +72,7 @@ class LinkTracker {
             age > STALE_AFTER_MS -> Connection.STALE
             else -> Connection.CONNECTED
         }
-        return LinkView(connection, last?.path, last?.version, age, failure)
+        val mute = if (connection == Connection.CONNECTED && last != null) last.mute else Mute.UNKNOWN
+        return LinkView(connection, last?.path, last?.version, age, failure, mute)
     }
 }

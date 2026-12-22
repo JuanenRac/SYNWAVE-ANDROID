@@ -21,4 +21,15 @@
     <string name="path_ethernet">Rete dell’apparato (Ethernet)</string>
     <string name="path_screen_wifi">Wi-Fi dello schermo</string>
     <string name="save">Salva</string>
+    <string name="mute_state">Richiesta di silenziamento: %1$s</string>
+    <string name="mute_requested">richiesto, non confermato</string>
+    <string name="mute_confirmed">confermato da una lettura</string>
+    <string name="mute_unconfirmed">non confermato: la RF potrebbe non essere silenziata</string>
+    <string name="mute_no_report">il server non segnala alcuna conferma</string>
+    <string name="mute_no_token">inserisci un token per leggerlo</string>
+    <string name="mute_refused">il server non ha accettato il token</string>
+    <string name="mute_unknown">sconosciuto</string>
+    <string name="token">Token di accesso (facoltativo)</string>
+    <string name="token_hint">Solo per leggere lo stato del silenziamento. Resta in memoria fino alla chiusura dell’app</string>
+    <string name="token_wrong">Un token non contiene spazi</string>
 </resources>

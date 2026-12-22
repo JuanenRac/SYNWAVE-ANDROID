@@ -21,4 +21,15 @@
     <string name="path_ethernet">Réseau de l’équipement (Ethernet)</string>
     <string name="path_screen_wifi">Wi-Fi de l’écran</string>
     <string name="save">Enregistrer</string>
+    <string name="mute_state">Demande de coupure : %1$s</string>
+    <string name="mute_requested">demandée, non confirmée</string>
+    <string name="mute_confirmed">confirmée par une lecture</string>
+    <string name="mute_unconfirmed">non confirmée : la RF n’est peut-être pas coupée</string>
+    <string name="mute_no_report">le serveur ne signale aucune confirmation</string>
+    <string name="mute_no_token">saisissez un jeton pour la lire</string>
+    <string name="mute_refused">le serveur n’a pas accepté le jeton</string>
+    <string name="mute_unknown">inconnu</string>
+    <string name="token">Jeton d’accès (facultatif)</string>
+    <string name="token_hint">Uniquement pour lire l’état de la coupure. Gardé en mémoire jusqu’à la fermeture de l’application</string>
+    <string name="token_wrong">Un jeton ne contient pas d’espaces</string>
 </resources>

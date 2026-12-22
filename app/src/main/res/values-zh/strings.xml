@@ -21,4 +21,15 @@
     <string name="path_ethernet">设备网络（以太网）</string>
     <string name="path_screen_wifi">屏幕 Wi-Fi</string>
     <string name="save">保存</string>
+    <string name="mute_state">静音请求：%1$s</string>
+    <string name="mute_requested">已请求，未确认</string>
+    <string name="mute_confirmed">已由读数确认</string>
+    <string name="mute_unconfirmed">未确认：射频可能未静音</string>
+    <string name="mute_no_report">服务器未报告静音确认</string>
+    <string name="mute_no_token">输入令牌即可读取</string>
+    <string name="mute_refused">服务器未接受该令牌</string>
+    <string name="mute_unknown">未知</string>
+    <string name="token">访问令牌（可选）</string>
+    <string name="token_hint">仅用于读取静音状态。保存在内存中，直到应用关闭</string>
+    <string name="token_wrong">令牌不含空格</string>
 </resources>

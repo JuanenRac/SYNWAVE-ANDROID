@@ -21,4 +21,15 @@
     <string name="path_ethernet">Gerätenetz (Ethernet)</string>
     <string name="path_screen_wifi">WLAN des Bildschirms</string>
     <string name="save">Speichern</string>
+    <string name="mute_state">Stummschaltanforderung: %1$s</string>
+    <string name="mute_requested">angefordert, nicht bestätigt</string>
+    <string name="mute_confirmed">durch einen Messwert bestätigt</string>
+    <string name="mute_unconfirmed">nicht bestätigt: HF möglicherweise nicht stumm</string>
+    <string name="mute_no_report">der Server meldet keine Bestätigung</string>
+    <string name="mute_no_token">zum Lesen ein Token eingeben</string>
+    <string name="mute_refused">der Server hat das Token nicht angenommen</string>
+    <string name="mute_unknown">unbekannt</string>
+    <string name="token">Zugriffstoken (optional)</string>
+    <string name="token_hint">Nur zum Lesen des Stummschaltzustands. Bleibt bis zum Schließen der App im Speicher</string>
+    <string name="token_wrong">Ein Token enthält keine Leerzeichen</string>
 </resources>

@@ -21,4 +21,15 @@
     <string name="path_ethernet">機器ネットワーク（イーサネット）</string>
     <string name="path_screen_wifi">画面の Wi-Fi</string>
     <string name="save">保存</string>
+    <string name="mute_state">ミュート要求：%1$s</string>
+    <string name="mute_requested">要求中・未確認</string>
+    <string name="mute_confirmed">測定値で確認済み</string>
+    <string name="mute_unconfirmed">未確認：RFがミュートされていない可能性があります</string>
+    <string name="mute_no_report">サーバーは確認を報告していません</string>
+    <string name="mute_no_token">読み取るにはトークンを入力してください</string>
+    <string name="mute_refused">サーバーがトークンを受け付けませんでした</string>
+    <string name="mute_unknown">不明</string>
+    <string name="token">アクセストークン（任意）</string>
+    <string name="token_hint">ミュート状態の読み取りのみに使用します。アプリを閉じるまでメモリに保持します</string>
+    <string name="token_wrong">トークンに空白は使えません</string>
 </resources>
