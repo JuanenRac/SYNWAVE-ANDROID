@@ -62,7 +62,7 @@ It is a client of SYNWAVE-SERVER with no access to hardware buses. Critical orde
 
 ## 🔧 What is here today
 
-A Jetpack Compose screen that says it is not connected, in eight languages, and a unit test of the connection state. It builds in GitHub Actions only.
+Server address settings over the equipment network (Ethernet) and over the Wi-Fi of the wall screen, and the connection state with the age of the last answer, over HTTPS only and with no order sent. With an optional access token, kept in memory only, it also reads whether a request to mute was confirmed. The themes are the ones of SYNWAVE-STUDIO, with the white, silver, red and black of the logo as the main one. Eight languages and unit tests. It builds in GitHub Actions only.
 
 ## 📸 Screenshots
 
@@ -97,7 +97,7 @@ Taken from the application running in an Android emulator by `tools/screenshots.
 | Item | State |
 |---|---|
 | Skeleton, tests and CI | 🟡 |
-| Features | 💡 |
+| Features | 🟡 |
 | Validation on real hardware | 🔴 |
 
 🟡 started, 💡 planned, 🔴 not done.
