@@ -62,7 +62,7 @@ Es un cliente de SYNWAVE-SERVER sin acceso a los buses del hardware. Las órdene
 
 ## 🔧 Qué hay hoy
 
-Una pantalla Jetpack Compose que indica que no está conectada, en ocho idiomas, y una prueba del estado de conexión. Se compila solo en GitHub Actions.
+Ajustes de la dirección del servidor por la red del equipo (Ethernet) y por la Wi-Fi de la pantalla mural, y el estado de la conexión con la antigüedad de la última respuesta, solo por HTTPS y sin enviar ninguna orden. Con un token de acceso opcional, guardado solo en memoria, lee además si una petición de silencio quedó confirmada. Los temas son los de SYNWAVE-STUDIO, con el blanco, plata, rojo y negro del logotipo como principal. Ocho idiomas y pruebas unitarias. Solo se compila en GitHub Actions.
 
 ## 📸 Capturas de pantalla
 
@@ -97,7 +97,7 @@ Tomadas de la aplicación en marcha en un emulador de Android con `tools/screens
 | Elemento | Estado |
 |---|---|
 | Esqueleto, pruebas y CI | 🟡 |
-| Funciones | 💡 |
+| Funciones | 🟡 |
 | Validación en hardware real | 🔴 |
 
 🟡 empezado, 💡 previsto, 🔴 sin hacer.

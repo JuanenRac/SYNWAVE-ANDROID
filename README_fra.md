@@ -62,7 +62,7 @@ C'est un client de SYNWAVE-SERVER sans accès aux bus matériels. Les ordres cri
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Un écran Jetpack Compose indiquant qu'aucune connexion n'est établie, en huit langues, et un test de l'état de connexion. La compilation se fait uniquement sur GitHub Actions.
+Réglage de l'adresse du serveur par le réseau de l'équipement (Ethernet) et par le Wi-Fi de l'écran mural, et état de la connexion avec l'âge de la dernière réponse, uniquement en HTTPS et sans envoyer d'ordre. Avec un jeton d'accès facultatif, gardé seulement en mémoire, elle lit aussi si une demande de coupure a été confirmée. Les thèmes sont ceux de SYNWAVE-STUDIO, le principal reprenant le blanc, l'argent, le rouge et le noir du logo. Huit langues et des tests unitaires. Compilation uniquement dans GitHub Actions.
 
 ## 📸 Captures d'écran
 
@@ -97,7 +97,7 @@ Prises sur l'application en fonctionnement dans un émulateur Android par `tools
 | Élément | État |
 |---|---|
 | Ossature, tests et CI | 🟡 |
-| Fonctions | 💡 |
+| Fonctions | 🟡 |
 | Validation sur matériel réel | 🔴 |
 
 🟡 commencé, 💡 prévu, 🔴 non fait.

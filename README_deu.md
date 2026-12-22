@@ -62,7 +62,7 @@ Sie ist ein Client von SYNWAVE-SERVER ohne Zugriff auf Hardwarebusse. Kritische 
 
 ## 🔧 Was heute vorhanden ist
 
-Ein Jetpack-Compose-Bildschirm, der in acht Sprachen anzeigt, dass keine Verbindung besteht, und ein Test des Verbindungszustands. Gebaut wird nur in GitHub Actions.
+Einstellungen der Serveradresse über das Gerätenetz (Ethernet) und über das WLAN des Wandbildschirms sowie der Verbindungszustand mit dem Alter der letzten Antwort, nur über HTTPS und ohne gesendete Befehle. Mit einem optionalen Zugriffstoken, das nur im Speicher bleibt, liest sie auch, ob eine Stummschaltanforderung bestätigt wurde. Die Themes sind die von SYNWAVE-STUDIO, mit Weiß, Silber, Rot und Schwarz des Logos als Haupt-Theme. Acht Sprachen und Unit-Tests. Gebaut wird nur in GitHub Actions.
 
 ## 📸 Bildschirmfotos
 
@@ -97,7 +97,7 @@ Aufgenommen von der in einem Android-Emulator laufenden App mit `tools/screensho
 | Punkt | Stand |
 |---|---|
 | Grundgerüst, Tests und CI | 🟡 |
-| Funktionen | 💡 |
+| Funktionen | 🟡 |
 | Prüfung auf echter Hardware | 🔴 |
 
 🟡 begonnen, 💡 geplant, 🔴 nicht erfolgt.

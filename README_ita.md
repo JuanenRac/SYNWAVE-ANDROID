@@ -62,7 +62,7 @@ SYNWAVE è un progetto di trasmettitore ed eccitatore digitale FM (87-108 MHz) e
 
 ## 🔧 Cosa c'è oggi
 
-Una schermata Jetpack Compose che dichiara di non essere connessa, in otto lingue, e un test dello stato di connessione. Si compila solo su GitHub Actions.
+Impostazioni dell'indirizzo del server tramite la rete dell'apparato (Ethernet) e tramite il Wi-Fi dello schermo a parete, e stato della connessione con l'età dell'ultima risposta, solo su HTTPS e senza inviare comandi. Con un token di accesso facoltativo, tenuto solo in memoria, legge anche se una richiesta di silenziamento è stata confermata. I temi sono quelli di SYNWAVE-STUDIO, con il bianco, argento, rosso e nero del logo come principale. Otto lingue e test unitari. Si compila solo in GitHub Actions.
 
 ## 📸 Schermate
 
@@ -97,7 +97,7 @@ Prese dall'app in esecuzione in un emulatore Android con `tools/screenshots.py` 
 | Voce | Stato |
 |---|---|
 | Scheletro, test e CI | 🟡 |
-| Funzioni | 💡 |
+| Funzioni | 🟡 |
 | Validazione su hardware reale | 🔴 |
 
 🟡 avviato, 💡 previsto, 🔴 non fatto.

@@ -62,7 +62,7 @@ O SYNWAVE é um projeto de emissor e excitador digital FM (87-108 MHz) e DAB (17
 
 ## 🔧 O que existe hoje
 
-Um ecrã Jetpack Compose que indica que não está ligado, em oito idiomas, e um teste do estado da ligação. Compila apenas no GitHub Actions.
+Definições do endereço do servidor pela rede do equipamento (Ethernet) e pelo Wi-Fi do ecrã mural, e o estado da ligação com a idade da última resposta, apenas por HTTPS e sem enviar qualquer ordem. Com um token de acesso opcional, mantido só em memória, lê também se um pedido de silêncio foi confirmado. Os temas são os do SYNWAVE-STUDIO, com o branco, prata, vermelho e preto do logótipo como principal. Oito idiomas e testes unitários. Só é compilada no GitHub Actions.
 
 ## 📸 Capturas de ecrã
 
@@ -97,7 +97,7 @@ Obtidas da aplicação em execução num emulador Android com `tools/screenshots
 | Item | Estado |
 |---|---|
 | Esqueleto, testes e CI | 🟡 |
-| Funcionalidades | 💡 |
+| Funcionalidades | 🟡 |
 | Validação em hardware real | 🔴 |
 
 🟡 iniciado, 💡 previsto, 🔴 por fazer.
