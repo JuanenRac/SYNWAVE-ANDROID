@@ -32,4 +32,25 @@
     <string name="token">アクセストークン（任意）</string>
     <string name="token_hint">ミュート状態の読み取りのみに使用します。アプリを閉じるまでメモリに保持します</string>
     <string name="token_wrong">トークンに空白は使えません</string>
+    <string name="theme">テーマ</string>
+    <string name="theme_auto">システムに合わせる</string>
+    <string name="theme_synwave_light">SYNWAVE ライト</string>
+    <string name="theme_silver">シルバー</string>
+    <string name="theme_silver_light">シルバー（明）</string>
+    <string name="theme_crimson">クリムゾン</string>
+    <string name="theme_crimson_light">クリムゾン（明）</string>
+    <string name="theme_midnight">ミッドナイト</string>
+    <string name="theme_daylight">昼光</string>
+    <string name="theme_ocean">オーシャン</string>
+    <string name="theme_ocean_light">オーシャン（明）</string>
+    <string name="theme_forest">フォレスト</string>
+    <string name="theme_meadow">草原</string>
+    <string name="theme_amber">アンバー</string>
+    <string name="theme_sand">サンド</string>
+    <string name="theme_violet">バイオレット</string>
+    <string name="theme_lavender">ラベンダー</string>
+    <string name="theme_terminal">ターミナル</string>
+    <string name="theme_mono">モノクロ</string>
+    <string name="theme_contrast_dark">ハイコントラスト（暗）</string>
+    <string name="theme_contrast_light">ハイコントラスト（明）</string>
 </resources>

@@ -32,4 +32,25 @@
     <string name="token">Zugriffstoken (optional)</string>
     <string name="token_hint">Nur zum Lesen des Stummschaltzustands. Bleibt bis zum Schließen der App im Speicher</string>
     <string name="token_wrong">Ein Token enthält keine Leerzeichen</string>
+    <string name="theme">Design</string>
+    <string name="theme_auto">Wie das System</string>
+    <string name="theme_synwave_light">SYNWAVE hell</string>
+    <string name="theme_silver">Silber</string>
+    <string name="theme_silver_light">Silber hell</string>
+    <string name="theme_crimson">Karmesin</string>
+    <string name="theme_crimson_light">Karmesin hell</string>
+    <string name="theme_midnight">Mitternacht</string>
+    <string name="theme_daylight">Tageslicht</string>
+    <string name="theme_ocean">Ozean</string>
+    <string name="theme_ocean_light">Ozean hell</string>
+    <string name="theme_forest">Wald</string>
+    <string name="theme_meadow">Wiese</string>
+    <string name="theme_amber">Bernstein</string>
+    <string name="theme_sand">Sand</string>
+    <string name="theme_violet">Violett</string>
+    <string name="theme_lavender">Lavendel</string>
+    <string name="theme_terminal">Terminal</string>
+    <string name="theme_mono">Monochrom</string>
+    <string name="theme_contrast_dark">Hoher Kontrast dunkel</string>
+    <string name="theme_contrast_light">Hoher Kontrast hell</string>
 </resources>

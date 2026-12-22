@@ -10,11 +10,13 @@ import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,19 +24,10 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.delay
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
-
-private val Colours = darkColorScheme(
-    primary = Color(0xFFD90429),
-    background = Color(0xFF0B0B0D),
-    surface = Color(0xFF0B0B0D),
-    onBackground = Color(0xFFFFFFFF),
-    onSurface = Color(0xFFD8DDE4),
-)
 
 private const val PROBE_PERIOD_S = 3L
 
@@ -47,6 +40,7 @@ class MainActivity : ComponentActivity() {
     private var settings by mutableStateOf(ServerSettings())
     private var now by mutableLongStateOf(0L)
     private var localNetworkDenied by mutableStateOf(false)
+    private var themeSetting by mutableStateOf(DEFAULT_THEME)
     private var worker: ScheduledExecutorService? = null
     private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         localNetworkDenied = !granted
@@ -56,8 +50,16 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val store = SettingsStore(this)
         settings = store.load()
+        themeSetting = store.loadTheme()
         setContent {
-            MaterialTheme(colorScheme = Colours) {
+            val theme = resolveTheme(themeSetting, isSystemInDarkTheme())
+            // The icons of the system bars have to stay readable over the page of the theme.
+            LaunchedEffect(theme.light) {
+                val clear = android.graphics.Color.TRANSPARENT
+                val bars = if (theme.light) SystemBarStyle.light(clear, clear) else SystemBarStyle.dark(clear)
+                enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
+            }
+            MaterialTheme(colorScheme = theme.colorScheme()) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     LaunchedEffect(Unit) {
                         while (true) {
@@ -69,6 +71,11 @@ class MainActivity : ComponentActivity() {
                         view = tracker.view(endpoints(settings).isNotEmpty(), now),
                         saved = settings,
                         localNetworkDenied = localNetworkDenied,
+                        theme = themeSetting,
+                        onTheme = { chosen ->
+                            store.saveTheme(chosen)
+                            themeSetting = chosen
+                        },
                         onSave = { changed ->
                             store.save(changed)
                             // In this order, so no attempt with the old settings is taken for one with the new ones.
