@@ -134,4 +134,5 @@
     <string name="role_engineer">ingénieur</string>
     <string name="role_service">maintenance</string>
     <string name="role_administrator">administrateur</string>
+    <string name="help_roles">Rôles : lecteur, opérateur, ingénieur et maintenance lisent. Seul un administrateur voit les mises à jour et la sauvegarde.</string>
 </resources>

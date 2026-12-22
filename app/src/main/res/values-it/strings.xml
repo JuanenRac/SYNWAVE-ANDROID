@@ -134,4 +134,5 @@
     <string name="role_engineer">ingegnere</string>
     <string name="role_service">assistenza</string>
     <string name="role_administrator">amministratore</string>
+    <string name="help_roles">Ruoli: osservatore, operatore, ingegnere e assistenza leggono. Solo un amministratore vede aggiornamenti e backup.</string>
 </resources>

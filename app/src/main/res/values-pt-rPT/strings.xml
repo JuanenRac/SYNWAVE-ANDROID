@@ -134,4 +134,5 @@
     <string name="role_engineer">engenheiro</string>
     <string name="role_service">assistência</string>
     <string name="role_administrator">administrador</string>
+    <string name="help_roles">Funções: consulta, operador, engenheiro e assistência leem. Só um administrador vê atualizações e cópia de segurança.</string>
 </resources>

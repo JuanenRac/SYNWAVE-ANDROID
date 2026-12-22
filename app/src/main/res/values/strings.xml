@@ -136,4 +136,5 @@
     <string name="role_engineer">engineer</string>
     <string name="role_service">service</string>
     <string name="role_administrator">administrator</string>
+    <string name="help_roles">Roles: viewer, operator and engineer read; service also reads. Only an administrator sees updates and backup.</string>
 </resources>

@@ -134,4 +134,5 @@
     <string name="role_engineer">工程师</string>
     <string name="role_service">维护人员</string>
     <string name="role_administrator">管理员</string>
+    <string name="help_roles">角色：查看者、操作员、工程师和维护人员可读取。只有管理员能看到更新和备份。</string>
 </resources>

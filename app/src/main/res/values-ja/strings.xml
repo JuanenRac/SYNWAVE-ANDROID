@@ -134,4 +134,5 @@
     <string name="role_engineer">エンジニア</string>
     <string name="role_service">サービス担当</string>
     <string name="role_administrator">管理者</string>
+    <string name="help_roles">役割：閲覧者、オペレーター、エンジニア、サービス担当は参照できます。更新とバックアップは管理者のみに表示されます。</string>
 </resources>

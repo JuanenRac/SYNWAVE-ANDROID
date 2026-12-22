@@ -134,4 +134,5 @@
     <string name="role_engineer">Ingenieur</string>
     <string name="role_service">Service</string>
     <string name="role_administrator">Administrator</string>
+    <string name="help_roles">Rollen: Betrachter, Bediener, Ingenieur und Service lesen. Nur ein Administrator sieht Aktualisierungen und Sicherung.</string>
 </resources>
