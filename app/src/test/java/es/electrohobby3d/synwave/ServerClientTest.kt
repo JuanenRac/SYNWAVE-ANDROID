@@ -7,6 +7,7 @@ package es.electrohobby3d.synwave
 
 import org.junit.AfterClass
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.BeforeClass
 import org.junit.Test
@@ -30,6 +31,12 @@ class ServerClientTest {
 
         @Volatile
         private var body = HEALTH
+
+        @Volatile
+        private var transmitter = """{"status":"ok","data":{"rf_condition":"MUTED","mute_request":{"status":"CONFIRMED"}}}"""
+
+        @Volatile
+        private var tokenLeaked = false
 
         @BeforeClass
         @JvmStatic
@@ -55,8 +62,11 @@ class ServerClientTest {
                     try {
                         server.accept().use { socket ->
                             val reader = socket.getInputStream().bufferedReader()
-                            while (!reader.readLine().isNullOrEmpty()) Unit
-                            val bytes = body.toByteArray()
+                            val request = reader.readLine().orEmpty()
+                            val headers = generateSequence { reader.readLine() }.takeWhile { it.isNotEmpty() }.toList()
+                            val transmitterRoute = "/api/v1/transmitter" in request
+                            if (headers.any { it.startsWith("Authorization:", ignoreCase = true) } && !transmitterRoute) tokenLeaked = true
+                            val bytes = (if (transmitterRoute) transmitter else body).toByteArray()
                             val head = "HTTP/1.1 200 OK\r\nContent-Length: ${bytes.size}\r\nConnection: close\r\n\r\n"
                             socket.getOutputStream().apply {
                                 write(head.toByteArray())
@@ -112,6 +122,15 @@ class ServerClientTest {
     fun noNetworkForThePath() {
         val place = Endpoint(Path.SCREEN_WIFI, Address("127.0.0.1", server.localPort), pin)
         assertEquals(Attempt.Failed(Failure.NO_WIFI), probe(place) { _, _ -> null })
+    }
+
+    @Test
+    fun withATokenTheMuteStateIsReadAndTheHealthRouteNeverGetsIt() {
+        body = HEALTH
+        val place = Endpoint(Path.ETHERNET, Address("127.0.0.1", server.localPort), pin)
+        val result = probe(place, "a-token") { _, url -> url.openConnection() }
+        assertEquals(Attempt.Ok(Answer(Path.ETHERNET, "0.0.1", Mute.CONFIRMED)), result)
+        assertFalse(tokenLeaked)
     }
 
     @Test

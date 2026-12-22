@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -31,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 
 private fun stateText(connection: Connection): Int = when (connection) {
@@ -56,16 +58,29 @@ private fun choiceText(choice: PathChoice): Int = when (choice) {
     PathChoice.SCREEN_WIFI -> R.string.path_screen_wifi
 }
 
+private fun muteText(mute: Mute): Int = when (mute) {
+    Mute.REQUESTED -> R.string.mute_requested
+    Mute.CONFIRMED -> R.string.mute_confirmed
+    Mute.UNCONFIRMED -> R.string.mute_unconfirmed
+    Mute.NO_REPORT -> R.string.mute_no_report
+    Mute.NO_TOKEN -> R.string.mute_no_token
+    Mute.REFUSED -> R.string.mute_refused
+    Mute.UNKNOWN -> R.string.mute_unknown
+}
+
 @Composable
 fun ConnectionScreen(view: LinkView, saved: ServerSettings, localNetworkDenied: Boolean, onSave: (ServerSettings) -> Unit) {
     var ethernet by rememberSaveable { mutableStateOf(saved.ethernetAddress) }
     var screenWifi by rememberSaveable { mutableStateOf(saved.screenWifiAddress) }
     var fingerprint by rememberSaveable { mutableStateOf(saved.fingerprint) }
     var choice by rememberSaveable { mutableStateOf(saved.choice) }
+    // Not saveable on purpose: the token stays out of the saved state of the activity.
+    var token by remember { mutableStateOf(SessionToken.value) }
 
     val ethernetWrong = ethernet.isNotBlank() && parseAddress(ethernet) == null
     val screenWifiWrong = screenWifi.isNotBlank() && parseAddress(screenWifi) == null
     val fingerprintWrong = fingerprint.isNotBlank() && parseFingerprint(fingerprint) == null
+    val tokenWrong = token.isNotBlank() && !isToken(token.trim())
 
     Column(
         modifier = Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -81,11 +96,29 @@ fun ConnectionScreen(view: LinkView, saved: ServerSettings, localNetworkDenied: 
         if (path != null && age != null) {
             Text(stringResource(R.string.last_answer, age / 1000, stringResource(pathText(path)), view.version.orEmpty()))
         }
+        if (view.connection != Connection.NOT_CONFIGURED) {
+            Text(
+                stringResource(R.string.mute_state, stringResource(muteText(view.mute))),
+                color = if (view.mute == Mute.CONFIRMED) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
+            )
+        }
 
         AddressField(ethernet, { ethernet = it }, R.string.ethernet_address, ethernetWrong, R.string.address_wrong)
         AddressField(screenWifi, { screenWifi = it }, R.string.screen_wifi_address, screenWifiWrong, R.string.address_wrong)
         AddressField(fingerprint, { fingerprint = it }, R.string.fingerprint, fingerprintWrong, R.string.fingerprint_wrong)
         if (screenWifi.isNotBlank() && fingerprint.isBlank()) Text(stringResource(R.string.fingerprint_needed))
+
+        OutlinedTextField(
+            value = token,
+            onValueChange = { token = it },
+            label = { Text(stringResource(R.string.token)) },
+            supportingText = { Text(stringResource(if (tokenWrong) R.string.token_wrong else R.string.token_hint)) },
+            isError = tokenWrong,
+            singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
+            modifier = Modifier.fillMaxWidth(),
+        )
 
         PathChoice.entries.forEach { option ->
             Row(
@@ -97,8 +130,11 @@ fun ConnectionScreen(view: LinkView, saved: ServerSettings, localNetworkDenied: 
             }
         }
         Button(
-            enabled = !ethernetWrong && !screenWifiWrong && !fingerprintWrong,
-            onClick = { onSave(ServerSettings(ethernet.trim(), screenWifi.trim(), fingerprint.trim(), choice)) },
+            enabled = !ethernetWrong && !screenWifiWrong && !fingerprintWrong && !tokenWrong,
+            onClick = {
+                SessionToken.value = token.trim()
+                onSave(ServerSettings(ethernet.trim(), screenWifi.trim(), fingerprint.trim(), choice))
+            },
         ) { Text(stringResource(R.string.save)) }
     }
 }

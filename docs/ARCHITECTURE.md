@@ -8,6 +8,6 @@ Flow: Phone (Android) -> SYNWAVE-ANDROID (client) -> SYNWAVE-SERVER (public API)
 
 ## Today
 
-Server address settings over the equipment network (Ethernet) and over the Wi-Fi of the wall screen, and the connection state with the age of the last answer, over HTTPS only and with no token or order sent. Eight languages and unit tests. It builds in GitHub Actions only.
+Server address settings over the equipment network (Ethernet) and over the Wi-Fi of the wall screen, and the connection state with the age of the last answer, over HTTPS only and with no order sent. With an optional access token, kept in memory only, it also reads whether a request to mute was confirmed. Eight languages and unit tests. It builds in GitHub Actions only.
 
 ![Architecture](../images/architecture.svg)

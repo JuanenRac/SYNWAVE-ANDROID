@@ -21,9 +21,10 @@ import javax.net.ssl.X509TrustManager
 
 private const val TIMEOUT_MS = 4_000
 private const val ANSWER_MAX = 4_096
+private const val TRANSMITTER_MAX = 16_384
 
 /** What the server answered and over which path. */
-data class Answer(val path: Path, val version: String)
+data class Answer(val path: Path, val version: String, val mute: Mute = Mute.NO_TOKEN)
 
 /** The result of one attempt: an answer, or the reason there is none. */
 sealed interface Attempt {
@@ -67,10 +68,10 @@ fun versionOfHealth(body: String): String? = try {
 }
 
 /**
- * Asks the health route of one endpoint. It sends no token and no order. [open] lets the caller choose the
- * network; it returns null when there is no network for that path.
+ * Asks the health route of one endpoint, and with a [token] also reads the transmitter. The health route gets no token,
+ * and no order is ever sent. [open] lets the caller choose the network; it returns null when there is no network for that path.
  */
-fun probe(endpoint: Endpoint, open: (Path, URL) -> URLConnection?): Attempt {
+fun probe(endpoint: Endpoint, token: String = "", open: (Path, URL) -> URLConnection?): Attempt {
     var connection: HttpsURLConnection? = null
     return try {
         val opened = open(endpoint.path, URL(endpoint.address.url("/api/health")))
@@ -83,17 +84,8 @@ fun probe(endpoint: Endpoint, open: (Path, URL) -> URLConnection?): Attempt {
         https.useCaches = false
         endpoint.fingerprint?.let { pin(https, it) }
         if (https.responseCode != 200) return Attempt.Failed(Failure.NOT_SYNWAVE)
-        val buffer = ByteArray(ANSWER_MAX)
-        var length = 0
-        https.inputStream.use { input ->
-            while (length < buffer.size) {
-                val read = input.read(buffer, length, buffer.size - length)
-                if (read < 0) break
-                length += read
-            }
-        }
-        versionOfHealth(String(buffer, 0, length, Charsets.UTF_8))
-            ?.let { Attempt.Ok(Answer(endpoint.path, it)) }
+        versionOfHealth(bodyOf(https, ANSWER_MAX))
+            ?.let { Attempt.Ok(Answer(endpoint.path, it, readMute(endpoint, token, open))) }
             ?: Attempt.Failed(Failure.NOT_SYNWAVE)
     } catch (_: SSLException) {
         Attempt.Failed(Failure.CERTIFICATE)
@@ -101,6 +93,47 @@ fun probe(endpoint: Endpoint, open: (Path, URL) -> URLConnection?): Attempt {
         Attempt.Failed(Failure.UNREACHABLE)
     } catch (_: SecurityException) {
         Attempt.Failed(Failure.UNREACHABLE)
+    } finally {
+        connection?.disconnect()
+    }
+}
+
+private fun bodyOf(connection: HttpsURLConnection, limit: Int): String {
+    val buffer = ByteArray(limit)
+    var length = 0
+    connection.inputStream.use { input ->
+        while (length < buffer.size) {
+            val read = input.read(buffer, length, buffer.size - length)
+            if (read < 0) break
+            length += read
+        }
+    }
+    return String(buffer, 0, length, Charsets.UTF_8)
+}
+
+/** The request to mute, read with the same certificate check as the health route. A failure here is never good news. */
+private fun readMute(endpoint: Endpoint, token: String, open: (Path, URL) -> URLConnection?): Mute {
+    if (token.isEmpty()) return Mute.NO_TOKEN
+    if (!isToken(token)) return Mute.REFUSED
+    var connection: HttpsURLConnection? = null
+    return try {
+        val https = open(endpoint.path, URL(endpoint.address.url("/api/v1/transmitter"))) as? HttpsURLConnection ?: return Mute.UNKNOWN
+        connection = https
+        https.connectTimeout = TIMEOUT_MS
+        https.readTimeout = TIMEOUT_MS
+        https.instanceFollowRedirects = false
+        https.useCaches = false
+        endpoint.fingerprint?.let { pin(https, it) }
+        https.setRequestProperty("Authorization", "Bearer $token")
+        when (https.responseCode) {
+            200 -> muteOfTransmitter(bodyOf(https, TRANSMITTER_MAX))
+            401, 403 -> Mute.REFUSED
+            else -> Mute.UNKNOWN
+        }
+    } catch (_: IOException) {
+        Mute.UNKNOWN
+    } catch (_: SecurityException) {
+        Mute.UNKNOWN
     } finally {
         connection?.disconnect()
     }

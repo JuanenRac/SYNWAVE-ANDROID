@@ -22,4 +22,15 @@
     <string name="path_ethernet">Equipment network (Ethernet)</string>
     <string name="path_screen_wifi">Wi-Fi of the screen</string>
     <string name="save">Save</string>
+    <string name="mute_state">Mute request: %1$s</string>
+    <string name="mute_requested">requested, not confirmed</string>
+    <string name="mute_confirmed">confirmed by a reading</string>
+    <string name="mute_unconfirmed">not confirmed: RF may not be muted</string>
+    <string name="mute_no_report">the server reports no mute confirmation</string>
+    <string name="mute_no_token">enter a token to read it</string>
+    <string name="mute_refused">the server did not accept the token</string>
+    <string name="mute_unknown">unknown</string>
+    <string name="token">Access token (optional)</string>
+    <string name="token_hint">Only to read the mute state. Kept in memory until the application closes</string>
+    <string name="token_wrong">A token has no spaces</string>
 </resources>
