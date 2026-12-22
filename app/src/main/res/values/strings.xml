@@ -138,4 +138,13 @@
     <string name="role_administrator">administrator</string>
     <string name="help_roles">Roles: viewer, operator and engineer read; service also reads. Only an administrator sees updates and backup.</string>
     <string name="recovery_codes_left">A recovery code was used. Left: %1$d</string>
+    <string name="watch_send">Send this session to the watch</string>
+    <string name="watch_looking">Looking for the watch…</string>
+    <string name="watch_confirm">%1$s will receive the address %2$s, the certificate fingerprint and this session (never the password) and will read the server as you until you sign out.</string>
+    <string name="watch_sending">Sending to the watch…</string>
+    <string name="watch_sent">The watch has the session</string>
+    <string name="watch_failed">The watch did not keep the session</string>
+    <string name="watch_none">No watch with the application is within reach</string>
+    <string name="watch_unavailable">This phone cannot talk to watches (Google Play services)</string>
+    <string name="watch_needs_fingerprint">To send the session to the watch, save the certificate fingerprint of the server and sign in again</string>
 </resources>

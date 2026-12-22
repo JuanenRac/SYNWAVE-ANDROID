@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Send the signed in session to the watch (SYNWAVE-WATCH-ANDROID) through the Data Layer of Wear OS, after a confirmation: address, certificate fingerprint and session token, never the password. Signing out erases it on the watch. Both packages must be signed with the same key. Eight languages and tests. Not tried on real devices.
 - Sign-in with the user name and password of SYNWAVE-SERVER, with the one-time code (or a recovery code, showing how many are left) when the account asks for it; the role is shown and decides what is offered. The session is kept in memory only, goes only to the address and certificate it came from, and with it the request to mute can be read without a token.
 - "Remember me", off by default: the user and the password are sealed with a key of the Android Keystore, for one server each; the one-time code is never kept.
 - For an administrator: the state of the updates, checking GitHub and sending a signed package when the server has each switched on, and installing or going back only after a confirmation; and an encrypted backup saved to a file. Nothing here starts a transmission.

@@ -148,6 +148,25 @@ class AccountControllerTest {
     }
 
     @Test
+    fun endingASessionTellsTheWatchToEraseIt() {
+        val revoked = mutableListOf<Long>()
+        val gateway = object : WatchGateway {
+            override fun watches(): List<Watch> = emptyList()
+            override fun send(watch: Watch, message: ByteArray) = false
+            override fun revoke(at: Long) {
+                revoked.add(at)
+            }
+        }
+        val account = controller(Fake("boss"))
+        account.watch = HandoffController(gateway, now, { 7L })
+        account.drop()
+        assertTrue(revoked.isEmpty())
+        account.signIn(TARGET, "maria", "a long password", "", false)
+        account.signOut()
+        assertEquals(listOf(7L), revoked)
+    }
+
+    @Test
     fun aBackupNeedsALongPassphrase() {
         val account = controller(Fake("boss"))
         account.signIn(TARGET, "maria", "a long password", "", false)

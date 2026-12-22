@@ -136,4 +136,13 @@
     <string name="role_administrator">Administrator</string>
     <string name="help_roles">Rollen: Betrachter, Bediener, Ingenieur und Service lesen. Nur ein Administrator sieht Aktualisierungen und Sicherung.</string>
     <string name="recovery_codes_left">Ein Wiederherstellungscode wurde verwendet. Übrig: %1$d</string>
+    <string name="watch_send">Diese Sitzung an die Uhr senden</string>
+    <string name="watch_looking">Uhr wird gesucht…</string>
+    <string name="watch_confirm">%1$s erhält die Adresse %2$s, den Fingerabdruck des Zertifikats und diese Sitzung (nie das Passwort) und liest den Server in Ihrem Namen, bis Sie sich abmelden.</string>
+    <string name="watch_sending">Wird an die Uhr gesendet…</string>
+    <string name="watch_sent">Die Uhr hat die Sitzung</string>
+    <string name="watch_failed">Die Uhr hat die Sitzung nicht gespeichert</string>
+    <string name="watch_none">Keine Uhr mit der App in Reichweite</string>
+    <string name="watch_unavailable">Dieses Telefon kann nicht mit Uhren kommunizieren (Google Play-Dienste)</string>
+    <string name="watch_needs_fingerprint">Um die Sitzung an die Uhr zu senden, speichern Sie den Fingerabdruck des Serverzertifikats und melden Sie sich erneut an</string>
 </resources>
