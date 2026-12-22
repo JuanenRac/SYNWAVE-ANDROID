@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Sign-in with the user name and password of SYNWAVE-SERVER, with the one-time code when the account asks for it; the role is shown and decides what is offered. The session is kept in memory only, goes only to the address and certificate it came from, and with it the request to mute can be read without a token.
+- "Remember me", off by default: the user and the password are sealed with a key of the Android Keystore, for one server each; the one-time code is never kept.
+- For an administrator: the state of the updates, checking GitHub and sending a signed package when the server has each switched on, and installing or going back only after a confirmation; and an encrypted backup saved to a file. Nothing here starts a transmission.
+- Several saved servers, an eye to show what is typed in the secret fields, and help and about pages. Eight languages and tests. Not tried against a real installation or on a device.
 - Screenshots in the README files (`docs/screenshots`), with `tools/screenshots.py` and the `Screenshots` workflow that take them again. The data shown is simulated.
 - The same themes as SYNWAVE-STUDIO, with a choice that follows the light or dark setting of the system, picked at the foot of the screen and kept on the device. The main theme keeps the white, silver, red and black of the logo and banner; there are dark, light and high-contrast ones. A theme only changes colours, and every state is still told in words. Tests check that the catalogue matches the one of Studio and the WCAG AA contrast of every theme. Eight languages.
 - With an optional access token the application reads the request to mute from the server and shows it as requested, confirmed by a reading or not confirmed. Without a token, with a server that does not report it, with old data or with any failure it says so, never that it is confirmed. The token is kept in memory only, goes only to the transmitter route with the same certificate check as the connection, and no order is sent. Eight languages and tests.

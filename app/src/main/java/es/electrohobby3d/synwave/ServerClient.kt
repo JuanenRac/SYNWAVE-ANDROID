@@ -10,14 +10,8 @@ import org.json.JSONObject
 import java.io.IOException
 import java.net.URL
 import java.net.URLConnection
-import java.security.MessageDigest
-import java.security.cert.CertificateException
-import java.security.cert.X509Certificate
-import javax.net.ssl.HostnameVerifier
 import javax.net.ssl.HttpsURLConnection
-import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLException
-import javax.net.ssl.X509TrustManager
 
 private const val TIMEOUT_MS = 4_000
 private const val ANSWER_MAX = 4_096
@@ -30,32 +24,6 @@ data class Answer(val path: Path, val version: String, val mute: Mute = Mute.NO_
 sealed interface Attempt {
     data class Ok(val answer: Answer) : Attempt
     data class Failed(val reason: Failure) : Attempt
-}
-
-fun fingerprintOf(certificate: ByteArray): String =
-    MessageDigest.getInstance("SHA-256").digest(certificate).joinToString("") { "%02x".format(it.toInt() and 0xff) }
-
-/** Accepts exactly the certificate of the equipment, whatever signed it, and no other. */
-private class PinnedTrust(private val pin: String) : X509TrustManager {
-    override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) {
-        val leaf = chain?.firstOrNull() ?: throw CertificateException("no certificate")
-        if (fingerprintOf(leaf.encoded) != pin) throw CertificateException("the certificate is not the one of the equipment")
-    }
-
-    override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?): Unit =
-        throw CertificateException("no client certificate is accepted")
-
-    override fun getAcceptedIssuers(): Array<X509Certificate> = emptyArray()
-}
-
-private fun pin(connection: HttpsURLConnection, pin: String) {
-    val context = SSLContext.getInstance("TLS")
-    context.init(null, arrayOf(PinnedTrust(pin)), null)
-    connection.sslSocketFactory = context.socketFactory
-    // The certificate itself is the identity; the address of the equipment is not written in it.
-    connection.hostnameVerifier = HostnameVerifier { _, session ->
-        session.peerCertificates.firstOrNull()?.let { fingerprintOf(it.encoded) == pin } == true
-    }
 }
 
 /** The version, when the body is the health answer of a SYNWAVE-SERVER that says it is well; null otherwise. */

@@ -59,6 +59,9 @@ data class ServerSettings(
 
 data class Endpoint(val path: Path, val address: Address, val fingerprint: String?)
 
+/** The same place for the requests of an account: a session is only ever sent back to the one that gave it. */
+fun targetOf(endpoint: Endpoint): Target = Target(endpoint.address.url(""), endpoint.fingerprint, endpoint.path.name)
+
 /**
  * The places to try, in order. A fingerprint that cannot be read leaves none, so a mistake never weakens the check.
  * The Wi-Fi of the screen has no public certificate, so it is only used with a fingerprint.

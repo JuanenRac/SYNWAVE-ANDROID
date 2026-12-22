@@ -59,6 +59,14 @@ class ServerSettingsTest {
     }
 
     @Test
+    fun settingsAreTheSameAfterBeingSaved() {
+        val settings = ServerSettings("192.0.2.10", "192.0.2.20", pin, PathChoice.SCREEN_WIFI)
+        assertEquals(settings, settingsOf(ProfileBook.decode(ProfileBook().update(profileOf("Site", settings)).encode())!!.current))
+        assertEquals(ServerSettings(), settingsOf(Profile("")))
+        assertEquals("https://192.0.2.10:443", targetOf(endpoints(settings.copy(choice = PathChoice.AUTO)).first()).base)
+    }
+
+    @Test
     fun aFingerprintWrittenWrongStopsBothPaths() {
         assertTrue(endpoints(ServerSettings("192.0.2.10", "192.0.2.20", "1234")).isEmpty())
     }
