@@ -6,8 +6,9 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- With an optional access token the application reads the request to mute from the server and shows it as requested, confirmed by a reading or not confirmed. Without a token, with a server that does not report it, with old data or with any failure it says so, never that it is confirmed. The token is kept in memory only, goes only to the transmitter route with the same certificate check as the connection, and no order is sent. Eight languages and tests.
 - Settings for the server address over the equipment network (Ethernet) and over the Wi-Fi of the wall screen, with the choice of path (automatic, or only one of them).
-- Connection state from the health route of the server: connecting, connected, old data, or not connected with the reason, and the age of the last answer. It sends no token and no order.
+- Connection state from the health route of the server: connecting, connected, old data, or not connected with the reason, and the age of the last answer. The health route gets no token, and no order is sent.
 - Safe defaults: nothing is configured, only HTTPS, the certificate can be fixed by its SHA-256 fingerprint (required over the Wi-Fi of the screen), and nothing runs in the background.
 - Permission to reach the local network, asked from Android 17 on. Texts in eight languages and tests of the settings, the state and the TLS check.
 

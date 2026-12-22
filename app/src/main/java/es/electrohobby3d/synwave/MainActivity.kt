@@ -111,7 +111,7 @@ class MainActivity : ComponentActivity() {
         val places = endpoints(settings)
         // An unexpected fault must not stop the following attempts.
         val result = try {
-            probeAll(places) { place -> probe(place) { path, url -> openOn(this, path, url) } }
+            probeAll(places) { place -> probe(place, SessionToken.value) { path, url -> openOn(this, path, url) } }
         } catch (_: RuntimeException) {
             Attempt.Failed(Failure.UNREACHABLE)
         }
