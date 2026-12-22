@@ -64,6 +64,34 @@ O SYNWAVE é um projeto de emissor e excitador digital FM (87-108 MHz) e DAB (17
 
 Um ecrã Jetpack Compose que indica que não está ligado, em oito idiomas, e um teste do estado da ligação. Compila apenas no GitHub Actions.
 
+## 📸 Capturas de ecrã
+
+Obtidas da aplicação em execução num emulador Android com `tools/screenshots.py` (workflow `Screenshots`). O servidor é o SYNWAVE-SERVER com o seu subsistema simulado, atrás de um proxy TLS criado para a captura: nada do que se vê vem de hardware.
+
+<p align="center">
+  <img src="docs/screenshots/not-configured.png" alt="Primeiro arranque: sem servidor configurado" width="40%">
+  <br>
+  <sub>Primeiro arranque: sem servidor configurado</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/connected.png" alt="Ligada ao servidor (simulado)" width="40%">
+  <br>
+  <sub>Ligada ao servidor (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="Após um pedido para silenciar a RF (simulado)" width="40%">
+  <br>
+  <sub>Após um pedido para silenciar a RF (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/no-answer.png" alt="O servidor deixa de responder" width="40%">
+  <br>
+  <sub>O servidor deixa de responder</sub>
+</p>
+
 ## 📊 Estado do projeto
 
 | Item | Estado |

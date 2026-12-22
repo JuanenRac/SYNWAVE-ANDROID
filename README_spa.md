@@ -64,6 +64,34 @@ Es un cliente de SYNWAVE-SERVER sin acceso a los buses del hardware. Las órdene
 
 Una pantalla Jetpack Compose que indica que no está conectada, en ocho idiomas, y una prueba del estado de conexión. Se compila solo en GitHub Actions.
 
+## 📸 Capturas de pantalla
+
+Tomadas de la aplicación en marcha en un emulador de Android con `tools/screenshots.py` (workflow `Screenshots`). El servidor es SYNWAVE-SERVER con su subsistema simulado, detrás de un proxy TLS creado para la captura: nada de lo que se ve viene de hardware.
+
+<p align="center">
+  <img src="docs/screenshots/not-configured.png" alt="Primer arranque: sin servidor configurado" width="40%">
+  <br>
+  <sub>Primer arranque: sin servidor configurado</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/connected.png" alt="Conectada al servidor (simulado)" width="40%">
+  <br>
+  <sub>Conectada al servidor (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="Tras una petición de silenciar la RF (simulado)" width="40%">
+  <br>
+  <sub>Tras una petición de silenciar la RF (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/no-answer.png" alt="El servidor deja de responder" width="40%">
+  <br>
+  <sub>El servidor deja de responder</sub>
+</p>
+
 ## 📊 Estado del proyecto
 
 | Elemento | Estado |

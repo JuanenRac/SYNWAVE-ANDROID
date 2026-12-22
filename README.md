@@ -64,6 +64,34 @@ It is a client of SYNWAVE-SERVER with no access to hardware buses. Critical orde
 
 A Jetpack Compose screen that says it is not connected, in eight languages, and a unit test of the connection state. It builds in GitHub Actions only.
 
+## 📸 Screenshots
+
+Taken from the application running in an Android emulator by `tools/screenshots.py` (workflow `Screenshots`). The server is SYNWAVE-SERVER with its simulated subsystem, behind a TLS proxy made for the capture: nothing shown comes from hardware.
+
+<p align="center">
+  <img src="docs/screenshots/not-configured.png" alt="First start: no server configured" width="40%">
+  <br>
+  <sub>First start: no server configured</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/connected.png" alt="Connected to the server (simulated)" width="40%">
+  <br>
+  <sub>Connected to the server (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="After a request to mute the RF (simulated)" width="40%">
+  <br>
+  <sub>After a request to mute the RF (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/no-answer.png" alt="The server stops answering" width="40%">
+  <br>
+  <sub>The server stops answering</sub>
+</p>
+
 ## 📊 Project status
 
 | Item | State |

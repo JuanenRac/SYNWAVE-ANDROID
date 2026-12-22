@@ -64,6 +64,34 @@ SYNWAVE-SERVER のクライアントで、ハードウェアのバスには触�
 
 未接続であることを 8 言語で表示する Jetpack Compose の画面と、接続状態の単体テストがあります。ビルドは GitHub Actions のみです。
 
+## 📸 スクリーンショット
+
+Android エミュレーターで実行中のアプリから `tools/screenshots.py`（ワークフロー `Screenshots`）で撮影したものです。サーバーはシミュレートされたサブシステムを持つ SYNWAVE-SERVER で、撮影用の TLS プロキシを介しています。表示内容はハードウェア由来ではありません。
+
+<p align="center">
+  <img src="docs/screenshots/not-configured.png" alt="初回起動：サーバー未設定" width="40%">
+  <br>
+  <sub>初回起動：サーバー未設定</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/connected.png" alt="サーバーに接続（シミュレーション）" width="40%">
+  <br>
+  <sub>サーバーに接続（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="RF ミュート要求後（シミュレーション）" width="40%">
+  <br>
+  <sub>RF ミュート要求後（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/no-answer.png" alt="サーバーが応答しなくなった状態" width="40%">
+  <br>
+  <sub>サーバーが応答しなくなった状態</sub>
+</p>
+
 ## 📊 プロジェクトの状況
 
 | 項目 | 状態 |
