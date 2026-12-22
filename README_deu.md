@@ -64,6 +64,34 @@ Sie ist ein Client von SYNWAVE-SERVER ohne Zugriff auf Hardwarebusse. Kritische 
 
 Ein Jetpack-Compose-Bildschirm, der in acht Sprachen anzeigt, dass keine Verbindung besteht, und ein Test des Verbindungszustands. Gebaut wird nur in GitHub Actions.
 
+## 📸 Bildschirmfotos
+
+Aufgenommen von der in einem Android-Emulator laufenden App mit `tools/screenshots.py` (Workflow `Screenshots`). Der Server ist SYNWAVE-SERVER mit seinem simulierten Teilsystem hinter einem eigens für die Aufnahme erzeugten TLS-Proxy: nichts davon stammt von Hardware.
+
+<p align="center">
+  <img src="docs/screenshots/not-configured.png" alt="Erster Start: kein Server eingerichtet" width="40%">
+  <br>
+  <sub>Erster Start: kein Server eingerichtet</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/connected.png" alt="Mit dem Server verbunden (simuliert)" width="40%">
+  <br>
+  <sub>Mit dem Server verbunden (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="Nach einer Anforderung zum Stummschalten der HF (simuliert)" width="40%">
+  <br>
+  <sub>Nach einer Anforderung zum Stummschalten der HF (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/no-answer.png" alt="Der Server antwortet nicht mehr" width="40%">
+  <br>
+  <sub>Der Server antwortet nicht mehr</sub>
+</p>
+
 ## 📊 Projektstatus
 
 | Punkt | Stand |

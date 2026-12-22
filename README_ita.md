@@ -64,6 +64,34 @@ SYNWAVE è un progetto di trasmettitore ed eccitatore digitale FM (87-108 MHz) e
 
 Una schermata Jetpack Compose che dichiara di non essere connessa, in otto lingue, e un test dello stato di connessione. Si compila solo su GitHub Actions.
 
+## 📸 Schermate
+
+Prese dall'app in esecuzione in un emulatore Android con `tools/screenshots.py` (workflow `Screenshots`). Il server è SYNWAVE-SERVER con il sottosistema simulato, dietro un proxy TLS creato per la cattura: nulla proviene da hardware.
+
+<p align="center">
+  <img src="docs/screenshots/not-configured.png" alt="Primo avvio: nessun server configurato" width="40%">
+  <br>
+  <sub>Primo avvio: nessun server configurato</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/connected.png" alt="Collegata al server (simulato)" width="40%">
+  <br>
+  <sub>Collegata al server (simulato)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="Dopo una richiesta di silenziare la RF (simulato)" width="40%">
+  <br>
+  <sub>Dopo una richiesta di silenziare la RF (simulato)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/no-answer.png" alt="Il server smette di rispondere" width="40%">
+  <br>
+  <sub>Il server smette di rispondere</sub>
+</p>
+
 ## 📊 Stato del progetto
 
 | Voce | Stato |

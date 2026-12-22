@@ -64,6 +64,34 @@ SYNWAVE 是一个数字 FM（87-108 MHz）与 DAB（174-230 MHz）发射机/激�
 
 一个以八种语言提示未连接的 Jetpack Compose 界面，以及连接状态的单元测试。仅在 GitHub Actions 中构建。
 
+## 📸 屏幕截图
+
+由 `tools/screenshots.py`（工作流 `Screenshots`）截取自在 Android 模拟器中运行的应用。服务器为带模拟子系统的 SYNWAVE-SERVER，前置一个为截图创建的 TLS 代理：所示内容均非来自硬件。
+
+<p align="center">
+  <img src="docs/screenshots/not-configured.png" alt="首次启动：未配置服务器" width="40%">
+  <br>
+  <sub>首次启动：未配置服务器</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/connected.png" alt="已连接服务器（模拟）" width="40%">
+  <br>
+  <sub>已连接服务器（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/mute-request.png" alt="请求射频静音之后（模拟）" width="40%">
+  <br>
+  <sub>请求射频静音之后（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/no-answer.png" alt="服务器停止应答" width="40%">
+  <br>
+  <sub>服务器停止应答</sub>
+</p>
+
 ## 📊 项目状态
 
 | 项目 | 状态 |
