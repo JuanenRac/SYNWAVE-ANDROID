@@ -1,4 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">Sem ligação</string>
+    <string name="not_configured">Nenhum servidor configurado</string>
+    <string name="connecting">A ligar…</string>
+    <string name="connected">Ligado</string>
+    <string name="stale">Sem resposta recente: os dados são antigos</string>
+    <string name="failure_unreachable">O servidor não responde</string>
+    <string name="failure_certificate">O certificado não é o esperado</string>
+    <string name="failure_not_synwave">Esse endereço não é um servidor SYNWAVE</string>
+    <string name="failure_no_wifi">Ligue-se primeiro ao Wi-Fi do ecrã</string>
+    <string name="local_network_denied">Permita o acesso à rede local nas definições do sistema</string>
+    <string name="last_answer">Última resposta há %1$d s, por %2$s, servidor %3$s</string>
+    <string name="ethernet_address">Endereço do servidor na rede do equipamento (Ethernet)</string>
+    <string name="screen_wifi_address">Endereço do servidor pelo Wi-Fi do ecrã</string>
+    <string name="fingerprint">Impressão digital do certificado (SHA-256)</string>
+    <string name="address_wrong">Escreva o anfitrião ou anfitrião:porta; apenas HTTPS</string>
+    <string name="fingerprint_wrong">Uma impressão digital SHA-256 tem 64 dígitos hexadecimais</string>
+    <string name="fingerprint_needed">O Wi-Fi do ecrã só é usado com a impressão digital do certificado</string>
+    <string name="path_auto">Automático</string>
+    <string name="path_ethernet">Rede do equipamento (Ethernet)</string>
+    <string name="path_screen_wifi">Wi-Fi do ecrã</string>
+    <string name="save">Guardar</string>
 </resources>

@@ -18,5 +18,5 @@
   "parent": "SYNWAVE-CORE",
   "native_version": "0.0.1",
   "build": "./gradlew :app:testDebugUnitTest :app:assembleDebug",
-  "notes": "Repository skeleton. Jetpack Compose application that shows it is not connected, in eight languages; unit test. Nothing has run on SYNWAVE hardware."
+  "notes": "Repository skeleton. Server address over Ethernet and over the Wi-Fi of the wall screen, connection state over HTTPS, in eight languages; unit tests. Nothing has run on SYNWAVE hardware."
 }

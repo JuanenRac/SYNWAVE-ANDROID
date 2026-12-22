@@ -8,6 +8,6 @@ Flow: Phone (Android) -> SYNWAVE-ANDROID (client) -> SYNWAVE-SERVER (public API)
 
 ## Today
 
-A Jetpack Compose screen that says it is not connected, in eight languages, and a unit test of the connection state. It builds in GitHub Actions only.
+Server address settings over the equipment network (Ethernet) and over the Wi-Fi of the wall screen, and the connection state with the age of the last answer, over HTTPS only and with no token or order sent. Eight languages and unit tests. It builds in GitHub Actions only.
 
 ![Architecture](../images/architecture.svg)

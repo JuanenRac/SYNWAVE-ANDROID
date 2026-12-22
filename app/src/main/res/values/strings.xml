@@ -2,4 +2,24 @@
 <resources>
     <string name="app_name" translatable="false">SYNWAVE</string>
     <string name="not_connected">Not connected</string>
+    <string name="not_configured">No server configured</string>
+    <string name="connecting">Connecting…</string>
+    <string name="connected">Connected</string>
+    <string name="stale">No recent answer: the data is old</string>
+    <string name="failure_unreachable">The server does not answer</string>
+    <string name="failure_certificate">The certificate is not the expected one</string>
+    <string name="failure_not_synwave">That address is not a SYNWAVE server</string>
+    <string name="failure_no_wifi">Join the Wi-Fi of the screen first</string>
+    <string name="local_network_denied">Allow access to the local network in the system settings</string>
+    <string name="last_answer">Last answer %1$d s ago, over %2$s, server %3$s</string>
+    <string name="ethernet_address">Server address on the equipment network (Ethernet)</string>
+    <string name="screen_wifi_address">Server address over the Wi-Fi of the screen</string>
+    <string name="fingerprint">Certificate fingerprint (SHA-256)</string>
+    <string name="address_wrong">Write host or host:port; HTTPS only</string>
+    <string name="fingerprint_wrong">A SHA-256 fingerprint has 64 hexadecimal digits</string>
+    <string name="fingerprint_needed">The Wi-Fi of the screen is used only with the certificate fingerprint</string>
+    <string name="path_auto">Automatic</string>
+    <string name="path_ethernet">Equipment network (Ethernet)</string>
+    <string name="path_screen_wifi">Wi-Fi of the screen</string>
+    <string name="save">Save</string>
 </resources>

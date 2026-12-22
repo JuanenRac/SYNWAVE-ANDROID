@@ -1,4 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">未接続</string>
+    <string name="not_configured">サーバーが設定されていません</string>
+    <string name="connecting">接続しています…</string>
+    <string name="connected">接続済み</string>
+    <string name="stale">最近の応答がありません。データは古いままです</string>
+    <string name="failure_unreachable">サーバーが応答しません</string>
+    <string name="failure_certificate">証明書が想定と異なります</string>
+    <string name="failure_not_synwave">このアドレスは SYNWAVE サーバーではありません</string>
+    <string name="failure_no_wifi">先に画面の Wi-Fi に接続してください</string>
+    <string name="local_network_denied">システム設定でローカルネットワークへのアクセスを許可してください</string>
+    <string name="last_answer">%1$d 秒前の最後の応答（%2$s、サーバー %3$s）</string>
+    <string name="ethernet_address">機器ネットワーク（イーサネット）のサーバーアドレス</string>
+    <string name="screen_wifi_address">画面の Wi-Fi 経由のサーバーアドレス</string>
+    <string name="fingerprint">証明書のフィンガープリント（SHA-256）</string>
+    <string name="address_wrong">ホストまたはホスト:ポートを入力してください（HTTPS のみ）</string>
+    <string name="fingerprint_wrong">SHA-256 フィンガープリントは 16 進数 64 桁です</string>
+    <string name="fingerprint_needed">画面の Wi-Fi は証明書のフィンガープリントがある場合にのみ使います</string>
+    <string name="path_auto">自動</string>
+    <string name="path_ethernet">機器ネットワーク（イーサネット）</string>
+    <string name="path_screen_wifi">画面の Wi-Fi</string>
+    <string name="save">保存</string>
 </resources>
