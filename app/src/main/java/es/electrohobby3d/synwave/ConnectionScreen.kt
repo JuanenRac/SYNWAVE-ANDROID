@@ -6,6 +6,7 @@
 package es.electrohobby3d.synwave
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,8 +18,13 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -69,7 +76,14 @@ private fun muteText(mute: Mute): Int = when (mute) {
 }
 
 @Composable
-fun ConnectionScreen(view: LinkView, saved: ServerSettings, localNetworkDenied: Boolean, onSave: (ServerSettings) -> Unit) {
+fun ConnectionScreen(
+    view: LinkView,
+    saved: ServerSettings,
+    localNetworkDenied: Boolean,
+    theme: String,
+    onTheme: (String) -> Unit,
+    onSave: (ServerSettings) -> Unit,
+) {
     var ethernet by rememberSaveable { mutableStateOf(saved.ethernetAddress) }
     var screenWifi by rememberSaveable { mutableStateOf(saved.screenWifiAddress) }
     var fingerprint by rememberSaveable { mutableStateOf(saved.fingerprint) }
@@ -99,7 +113,9 @@ fun ConnectionScreen(view: LinkView, saved: ServerSettings, localNetworkDenied: 
         if (view.connection != Connection.NOT_CONFIGURED) {
             Text(
                 stringResource(R.string.mute_state, stringResource(muteText(view.mute))),
-                color = if (view.mute == Mute.CONFIRMED) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary,
+                color = if (view.mute == Mute.CONFIRMED) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.error,
+                // Not told by colour alone: the words say it, and anything but a confirmation is also heavier.
+                fontWeight = if (view.mute == Mute.CONFIRMED) FontWeight.Normal else FontWeight.Bold,
             )
         }
 
@@ -114,6 +130,7 @@ fun ConnectionScreen(view: LinkView, saved: ServerSettings, localNetworkDenied: 
             label = { Text(stringResource(R.string.token)) },
             supportingText = { Text(stringResource(if (tokenWrong) R.string.token_wrong else R.string.token_hint)) },
             isError = tokenWrong,
+            colors = fieldColours(),
             singleLine = true,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
@@ -136,6 +153,36 @@ fun ConnectionScreen(view: LinkView, saved: ServerSettings, localNetworkDenied: 
                 onSave(ServerSettings(ethernet.trim(), screenWifi.trim(), fingerprint.trim(), choice))
             },
         ) { Text(stringResource(R.string.save)) }
+        ThemePicker(theme, onTheme)
+    }
+}
+
+/** The accent of a theme is enough for lines, not for the small text of a label: that one takes the colour of the text. */
+@Composable
+private fun fieldColours() = OutlinedTextFieldDefaults.colors(focusedLabelColor = MaterialTheme.colorScheme.onSurface)
+
+@Composable
+private fun ThemePicker(chosen: String, onTheme: (String) -> Unit) {
+    var open by remember { mutableStateOf(false) }
+    val name = THEMES.firstOrNull { it.id == chosen }?.label ?: R.string.theme_auto
+    Box {
+        OutlinedButton(
+            onClick = { open = true },
+            colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
+        ) { Text(stringResource(R.string.theme) + ": " + stringResource(name)) }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            val options = listOf(THEME_AUTO to R.string.theme_auto) + THEMES.map { it.id to it.label }
+            options.forEach { (id, label) ->
+                DropdownMenuItem(
+                    // The chosen one carries a mark, not only a colour.
+                    text = { Text((if (id == chosen) "\u2713 " else "") + stringResource(label)) },
+                    onClick = {
+                        open = false
+                        onTheme(id)
+                    },
+                )
+            }
+        }
     }
 }
 
@@ -147,6 +194,7 @@ private fun AddressField(value: String, onChange: (String) -> Unit, label: Int, 
         label = { Text(stringResource(label)) },
         supportingText = if (wrong) ({ Text(stringResource(error)) }) else null,
         isError = wrong,
+        colors = fieldColours(),
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false),
         modifier = Modifier.fillMaxWidth(),

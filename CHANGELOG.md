@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- The same themes as SYNWAVE-STUDIO, with a choice that follows the light or dark setting of the system, picked at the foot of the screen and kept on the device. The main theme keeps the white, silver, red and black of the logo and banner; there are dark, light and high-contrast ones. A theme only changes colours, and every state is still told in words. Tests check that the catalogue matches the one of Studio and the WCAG AA contrast of every theme. Eight languages.
 - With an optional access token the application reads the request to mute from the server and shows it as requested, confirmed by a reading or not confirmed. Without a token, with a server that does not report it, with old data or with any failure it says so, never that it is confirmed. The token is kept in memory only, goes only to the transmitter route with the same certificate check as the connection, and no order is sent. Eight languages and tests.
 - Settings for the server address over the equipment network (Ethernet) and over the Wi-Fi of the wall screen, with the choice of path (automatic, or only one of them).
 - Connection state from the health route of the server: connecting, connected, old data, or not connected with the reason, and the age of the last answer. The health route gets no token, and no order is sent.

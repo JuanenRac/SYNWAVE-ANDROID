@@ -32,4 +32,25 @@
     <string name="token">Token di accesso (facoltativo)</string>
     <string name="token_hint">Solo per leggere lo stato del silenziamento. Resta in memoria fino alla chiusura dell’app</string>
     <string name="token_wrong">Un token non contiene spazi</string>
+    <string name="theme">Tema</string>
+    <string name="theme_auto">Come il sistema</string>
+    <string name="theme_synwave_light">SYNWAVE chiaro</string>
+    <string name="theme_silver">Argento</string>
+    <string name="theme_silver_light">Argento chiaro</string>
+    <string name="theme_crimson">Cremisi</string>
+    <string name="theme_crimson_light">Cremisi chiaro</string>
+    <string name="theme_midnight">Mezzanotte</string>
+    <string name="theme_daylight">Luce del giorno</string>
+    <string name="theme_ocean">Oceano</string>
+    <string name="theme_ocean_light">Oceano chiaro</string>
+    <string name="theme_forest">Foresta</string>
+    <string name="theme_meadow">Prato</string>
+    <string name="theme_amber">Ambra</string>
+    <string name="theme_sand">Sabbia</string>
+    <string name="theme_violet">Viola</string>
+    <string name="theme_lavender">Lavanda</string>
+    <string name="theme_terminal">Terminale</string>
+    <string name="theme_mono">Monocromatico</string>
+    <string name="theme_contrast_dark">Contrasto elevato scuro</string>
+    <string name="theme_contrast_light">Contrasto elevato chiaro</string>
 </resources>

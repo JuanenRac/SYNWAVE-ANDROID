@@ -33,4 +33,26 @@
     <string name="token">Access token (optional)</string>
     <string name="token_hint">Only to read the mute state. Kept in memory until the application closes</string>
     <string name="token_wrong">A token has no spaces</string>
+    <string name="theme">Theme</string>
+    <string name="theme_auto">Follow the system</string>
+    <string name="theme_synwave" translatable="false">SYNWAVE</string>
+    <string name="theme_synwave_light">SYNWAVE light</string>
+    <string name="theme_silver">Silver</string>
+    <string name="theme_silver_light">Silver light</string>
+    <string name="theme_crimson">Crimson</string>
+    <string name="theme_crimson_light">Crimson light</string>
+    <string name="theme_midnight">Midnight</string>
+    <string name="theme_daylight">Daylight</string>
+    <string name="theme_ocean">Ocean</string>
+    <string name="theme_ocean_light">Ocean light</string>
+    <string name="theme_forest">Forest</string>
+    <string name="theme_meadow">Meadow</string>
+    <string name="theme_amber">Amber</string>
+    <string name="theme_sand">Sand</string>
+    <string name="theme_violet">Violet</string>
+    <string name="theme_lavender">Lavender</string>
+    <string name="theme_terminal">Terminal</string>
+    <string name="theme_mono">Monochrome</string>
+    <string name="theme_contrast_dark">High contrast, dark</string>
+    <string name="theme_contrast_light">High contrast, light</string>
 </resources>

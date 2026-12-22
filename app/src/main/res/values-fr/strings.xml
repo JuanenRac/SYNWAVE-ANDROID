@@ -32,4 +32,25 @@
     <string name="token">Jeton d’accès (facultatif)</string>
     <string name="token_hint">Uniquement pour lire l’état de la coupure. Gardé en mémoire jusqu’à la fermeture de l’application</string>
     <string name="token_wrong">Un jeton ne contient pas d’espaces</string>
+    <string name="theme">Thème</string>
+    <string name="theme_auto">Comme le système</string>
+    <string name="theme_synwave_light">SYNWAVE clair</string>
+    <string name="theme_silver">Argent</string>
+    <string name="theme_silver_light">Argent clair</string>
+    <string name="theme_crimson">Cramoisi</string>
+    <string name="theme_crimson_light">Cramoisi clair</string>
+    <string name="theme_midnight">Minuit</string>
+    <string name="theme_daylight">Lumière du jour</string>
+    <string name="theme_ocean">Océan</string>
+    <string name="theme_ocean_light">Océan clair</string>
+    <string name="theme_forest">Forêt</string>
+    <string name="theme_meadow">Prairie</string>
+    <string name="theme_amber">Ambre</string>
+    <string name="theme_sand">Sable</string>
+    <string name="theme_violet">Violet</string>
+    <string name="theme_lavender">Lavande</string>
+    <string name="theme_terminal">Terminal</string>
+    <string name="theme_mono">Monochrome</string>
+    <string name="theme_contrast_dark">Contraste élevé sombre</string>
+    <string name="theme_contrast_light">Contraste élevé clair</string>
 </resources>

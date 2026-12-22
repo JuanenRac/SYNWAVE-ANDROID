@@ -32,4 +32,25 @@
     <string name="token">Token de acceso (opcional)</string>
     <string name="token_hint">Solo para leer el estado del silencio. Se guarda en memoria hasta cerrar la aplicación</string>
     <string name="token_wrong">Un token no lleva espacios</string>
+    <string name="theme">Tema</string>
+    <string name="theme_auto">Según el sistema</string>
+    <string name="theme_synwave_light">SYNWAVE claro</string>
+    <string name="theme_silver">Plata</string>
+    <string name="theme_silver_light">Plata claro</string>
+    <string name="theme_crimson">Carmesí</string>
+    <string name="theme_crimson_light">Carmesí claro</string>
+    <string name="theme_midnight">Medianoche</string>
+    <string name="theme_daylight">Luz de día</string>
+    <string name="theme_ocean">Océano</string>
+    <string name="theme_ocean_light">Océano claro</string>
+    <string name="theme_forest">Bosque</string>
+    <string name="theme_meadow">Pradera</string>
+    <string name="theme_amber">Ámbar</string>
+    <string name="theme_sand">Arena</string>
+    <string name="theme_violet">Violeta</string>
+    <string name="theme_lavender">Lavanda</string>
+    <string name="theme_terminal">Terminal</string>
+    <string name="theme_mono">Monocromo</string>
+    <string name="theme_contrast_dark">Alto contraste oscuro</string>
+    <string name="theme_contrast_light">Alto contraste claro</string>
 </resources>
