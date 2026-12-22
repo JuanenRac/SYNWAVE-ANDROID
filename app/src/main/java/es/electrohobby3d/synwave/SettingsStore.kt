@@ -18,6 +18,13 @@ class SettingsStore(context: Context) {
         choice = PathChoice.entries.firstOrNull { it.name == preferences.getString("path", null) } ?: PathChoice.AUTO,
     )
 
+    /** The chosen theme; the main one when nothing or something unknown is stored. */
+    fun loadTheme(): String = themeChoice(preferences.getString("theme", null))
+
+    fun saveTheme(choice: String) {
+        preferences.edit().putString("theme", choice).apply()
+    }
+
     fun save(settings: ServerSettings) {
         preferences.edit()
             .putString("ethernet", settings.ethernetAddress)

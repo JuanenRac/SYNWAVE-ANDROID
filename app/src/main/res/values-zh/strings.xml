@@ -32,4 +32,25 @@
     <string name="token">访问令牌（可选）</string>
     <string name="token_hint">仅用于读取静音状态。保存在内存中，直到应用关闭</string>
     <string name="token_wrong">令牌不含空格</string>
+    <string name="theme">主题</string>
+    <string name="theme_auto">跟随系统</string>
+    <string name="theme_synwave_light">SYNWAVE 浅色</string>
+    <string name="theme_silver">银色</string>
+    <string name="theme_silver_light">浅银色</string>
+    <string name="theme_crimson">深红</string>
+    <string name="theme_crimson_light">浅红</string>
+    <string name="theme_midnight">午夜</string>
+    <string name="theme_daylight">日光</string>
+    <string name="theme_ocean">海洋</string>
+    <string name="theme_ocean_light">浅海洋</string>
+    <string name="theme_forest">森林</string>
+    <string name="theme_meadow">草地</string>
+    <string name="theme_amber">琥珀</string>
+    <string name="theme_sand">沙色</string>
+    <string name="theme_violet">紫色</string>
+    <string name="theme_lavender">薰衣草</string>
+    <string name="theme_terminal">终端</string>
+    <string name="theme_mono">单色</string>
+    <string name="theme_contrast_dark">高对比度深色</string>
+    <string name="theme_contrast_light">高对比度浅色</string>
 </resources>
