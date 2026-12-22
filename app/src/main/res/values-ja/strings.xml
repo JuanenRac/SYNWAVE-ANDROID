@@ -69,7 +69,7 @@
     <string name="account">アカウント</string>
     <string name="user_name">ユーザー名</string>
     <string name="password">パスワード</string>
-    <string name="one_time_code">ワンタイムコード（求められる場合）</string>
+    <string name="one_time_code">ワンタイムコードまたはリカバリーコード（求められる場合）</string>
     <string name="remember_me">ログイン情報を保存</string>
     <string name="remember_note">ユーザー名とパスワードは、このサーバー専用にこの端末へ暗号化して保存します。チェックを外すとすぐに削除します。</string>
     <string name="sign_in_needs_server">先にサーバーのアドレスを保存してください。</string>
@@ -135,4 +135,5 @@
     <string name="role_service">サービス担当</string>
     <string name="role_administrator">管理者</string>
     <string name="help_roles">役割：閲覧者、オペレーター、エンジニア、サービス担当は参照できます。更新とバックアップは管理者のみに表示されます。</string>
+    <string name="recovery_codes_left">リカバリーコードを使用しました。残り：%1$d</string>
 </resources>

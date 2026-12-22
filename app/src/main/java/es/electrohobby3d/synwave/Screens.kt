@@ -213,6 +213,7 @@ private fun AccountPage(account: AccountController, targets: List<Target>) {
         Text(stringResource(R.string.signed_in_as, session.name, stringResource(roleText(session.role))))
         Text(session.target.base)
         Text(stringResource(if (session.twoFactor) R.string.two_factor_on else R.string.two_factor_off))
+        session.recoveryLeft?.let { Text(stringResource(R.string.recovery_codes_left, it)) }
         Button(onClick = account::signOut) { Text(stringResource(R.string.sign_out)) }
         return
     }

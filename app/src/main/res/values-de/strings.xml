@@ -69,7 +69,7 @@
     <string name="account">Konto</string>
     <string name="user_name">Benutzername</string>
     <string name="password">Passwort</string>
-    <string name="one_time_code">Einmalcode, falls das Konto ihn verlangt</string>
+    <string name="one_time_code">Einmal- oder Wiederherstellungscode, falls das Konto ihn verlangt</string>
     <string name="remember_me">Angemeldet bleiben</string>
     <string name="remember_note">Benutzer und Passwort werden verschlüsselt auf diesem Telefon gespeichert, nur für diesen Server. Zum sofortigen Vergessen abwählen.</string>
     <string name="sign_in_needs_server">Zuerst die Serveradresse speichern.</string>
@@ -135,4 +135,5 @@
     <string name="role_service">Service</string>
     <string name="role_administrator">Administrator</string>
     <string name="help_roles">Rollen: Betrachter, Bediener, Ingenieur und Service lesen. Nur ein Administrator sieht Aktualisierungen und Sicherung.</string>
+    <string name="recovery_codes_left">Ein Wiederherstellungscode wurde verwendet. Übrig: %1$d</string>
 </resources>

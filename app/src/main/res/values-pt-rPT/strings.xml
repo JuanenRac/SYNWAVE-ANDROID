@@ -69,7 +69,7 @@
     <string name="account">Conta</string>
     <string name="user_name">Nome de utilizador</string>
     <string name="password">Palavra-passe</string>
-    <string name="one_time_code">Código de utilização única, se a conta o pedir</string>
+    <string name="one_time_code">Código de utilização única ou de recuperação, se a conta o pedir</string>
     <string name="remember_me">Lembrar-me</string>
     <string name="remember_note">O utilizador e a palavra-passe ficam cifrados neste telemóvel, só para este servidor. Desmarque para os esquecer de imediato.</string>
     <string name="sign_in_needs_server">Guarde primeiro o endereço do servidor.</string>
@@ -135,4 +135,5 @@
     <string name="role_service">assistência</string>
     <string name="role_administrator">administrador</string>
     <string name="help_roles">Funções: consulta, operador, engenheiro e assistência leem. Só um administrador vê atualizações e cópia de segurança.</string>
+    <string name="recovery_codes_left">Foi usado um código de recuperação. Restam: %1$d</string>
 </resources>

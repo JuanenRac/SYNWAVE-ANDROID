@@ -71,7 +71,7 @@
     <string name="account">Account</string>
     <string name="user_name">User name</string>
     <string name="password">Password</string>
-    <string name="one_time_code">One-time code, if the account asks for it</string>
+    <string name="one_time_code">One-time code or recovery code, if the account asks for it</string>
     <string name="remember_me">Remember me</string>
     <string name="remember_note">The user and the password are kept encrypted on this phone, for this server only. Untick to forget them at once.</string>
     <string name="sign_in_needs_server">Save the address of the server first.</string>
@@ -137,4 +137,5 @@
     <string name="role_service">service</string>
     <string name="role_administrator">administrator</string>
     <string name="help_roles">Roles: viewer, operator and engineer read; service also reads. Only an administrator sees updates and backup.</string>
+    <string name="recovery_codes_left">A recovery code was used. Left: %1$d</string>
 </resources>

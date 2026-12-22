@@ -69,7 +69,7 @@
     <string name="account">Cuenta</string>
     <string name="user_name">Usuario</string>
     <string name="password">Contraseña</string>
-    <string name="one_time_code">Código de un solo uso, si la cuenta lo pide</string>
+    <string name="one_time_code">Código de un solo uso o de recuperación, si la cuenta lo pide</string>
     <string name="remember_me">Recordarme</string>
     <string name="remember_note">El usuario y la contraseña se guardan cifrados en este móvil, solo para este servidor. Quita la marca para olvidarlos al momento.</string>
     <string name="sign_in_needs_server">Guarda primero la dirección del servidor.</string>
@@ -135,4 +135,5 @@
     <string name="role_service">servicio técnico</string>
     <string name="role_administrator">administrador</string>
     <string name="help_roles">Roles: consulta, operador, ingeniero y servicio técnico leen. Solo un administrador ve actualizaciones y copia de seguridad.</string>
+    <string name="recovery_codes_left">Se ha usado un código de recuperación. Quedan: %1$d</string>
 </resources>

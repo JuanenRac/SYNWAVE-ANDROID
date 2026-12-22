@@ -69,7 +69,8 @@ class SynwaveApi(private val http: Http) : ServerApi {
         val data = json(got.body)?.optJSONObject("data")
         if (got.status != 200 || data == null) return Login.Unexpected
         val token = data.text("token") ?: return Login.Unexpected
-        val session = Session(target, token, data.optString("actor"), data.optString("role"), false)
+        val left = if (data.has("recovery_codes_left")) data.optInt("recovery_codes_left") else null
+        val session = Session(target, token, data.optString("actor"), data.optString("role"), false, left)
         val account = call(session, "GET", "/api/auth/account") { it.optBoolean("two_factor") }
         return Login.Ok(session.copy(twoFactor = (account as? Answered.Ok)?.value == true))
     }
