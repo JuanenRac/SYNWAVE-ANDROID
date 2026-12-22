@@ -1,4 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">Nicht verbunden</string>
+    <string name="not_configured">Kein Server eingerichtet</string>
+    <string name="connecting">Verbindung wird aufgebaut…</string>
+    <string name="connected">Verbunden</string>
+    <string name="stale">Keine aktuelle Antwort: die Daten sind alt</string>
+    <string name="failure_unreachable">Der Server antwortet nicht</string>
+    <string name="failure_certificate">Das Zertifikat ist nicht das erwartete</string>
+    <string name="failure_not_synwave">Unter dieser Adresse ist kein SYNWAVE-Server</string>
+    <string name="failure_no_wifi">Verbinde dich zuerst mit dem WLAN des Bildschirms</string>
+    <string name="local_network_denied">Erlaube den Zugriff auf das lokale Netzwerk in den Systemeinstellungen</string>
+    <string name="last_answer">Letzte Antwort vor %1$d s, über %2$s, Server %3$s</string>
+    <string name="ethernet_address">Serveradresse im Gerätenetz (Ethernet)</string>
+    <string name="screen_wifi_address">Serveradresse über das WLAN des Bildschirms</string>
+    <string name="fingerprint">Fingerabdruck des Zertifikats (SHA-256)</string>
+    <string name="address_wrong">Host oder Host:Port eingeben; nur HTTPS</string>
+    <string name="fingerprint_wrong">Ein SHA-256-Fingerabdruck hat 64 Hexadezimalziffern</string>
+    <string name="fingerprint_needed">Das WLAN des Bildschirms wird nur mit dem Fingerabdruck des Zertifikats benutzt</string>
+    <string name="path_auto">Automatisch</string>
+    <string name="path_ethernet">Gerätenetz (Ethernet)</string>
+    <string name="path_screen_wifi">WLAN des Bildschirms</string>
+    <string name="save">Speichern</string>
 </resources>

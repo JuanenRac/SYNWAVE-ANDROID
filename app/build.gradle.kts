@@ -27,4 +27,6 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui")
     testImplementation("junit:junit:4.13.2")
+    // The unit tests run without Android, whose own org.json is only a stub there.
+    testImplementation("org.json:json:20250517")
 }

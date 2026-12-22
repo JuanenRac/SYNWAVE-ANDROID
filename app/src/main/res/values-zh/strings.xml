@@ -1,4 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">未连接</string>
+    <string name="not_configured">尚未配置服务器</string>
+    <string name="connecting">正在连接…</string>
+    <string name="connected">已连接</string>
+    <string name="stale">近期没有应答：数据已过时</string>
+    <string name="failure_unreachable">服务器没有应答</string>
+    <string name="failure_certificate">证书与预期不符</string>
+    <string name="failure_not_synwave">该地址不是 SYNWAVE 服务器</string>
+    <string name="failure_no_wifi">请先连接屏幕的 Wi-Fi</string>
+    <string name="local_network_denied">请在系统设置中允许访问本地网络</string>
+    <string name="last_answer">最后一次应答在 %1$d 秒前，经由%2$s，服务器 %3$s</string>
+    <string name="ethernet_address">设备网络（以太网）上的服务器地址</string>
+    <string name="screen_wifi_address">通过屏幕 Wi-Fi 访问的服务器地址</string>
+    <string name="fingerprint">证书指纹（SHA-256）</string>
+    <string name="address_wrong">请填写主机或主机:端口；仅支持 HTTPS</string>
+    <string name="fingerprint_wrong">SHA-256 指纹由 64 位十六进制数字组成</string>
+    <string name="fingerprint_needed">只有填写证书指纹才会使用屏幕 Wi-Fi</string>
+    <string name="path_auto">自动</string>
+    <string name="path_ethernet">设备网络（以太网）</string>
+    <string name="path_screen_wifi">屏幕 Wi-Fi</string>
+    <string name="save">保存</string>
 </resources>

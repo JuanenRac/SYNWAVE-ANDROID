@@ -1,4 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">Non connesso</string>
+    <string name="not_configured">Nessun server configurato</string>
+    <string name="connecting">Connessione in corso…</string>
+    <string name="connected">Connesso</string>
+    <string name="stale">Nessuna risposta recente: i dati sono vecchi</string>
+    <string name="failure_unreachable">Il server non risponde</string>
+    <string name="failure_certificate">Il certificato non è quello previsto</string>
+    <string name="failure_not_synwave">A questo indirizzo non c’è un server SYNWAVE</string>
+    <string name="failure_no_wifi">Collegati prima al Wi-Fi dello schermo</string>
+    <string name="local_network_denied">Consenti l’accesso alla rete locale nelle impostazioni di sistema</string>
+    <string name="last_answer">Ultima risposta %1$d s fa, tramite %2$s, server %3$s</string>
+    <string name="ethernet_address">Indirizzo del server sulla rete dell’apparato (Ethernet)</string>
+    <string name="screen_wifi_address">Indirizzo del server tramite il Wi-Fi dello schermo</string>
+    <string name="fingerprint">Impronta del certificato (SHA-256)</string>
+    <string name="address_wrong">Scrivi host o host:porta; solo HTTPS</string>
+    <string name="fingerprint_wrong">Un’impronta SHA-256 ha 64 cifre esadecimali</string>
+    <string name="fingerprint_needed">Il Wi-Fi dello schermo si usa solo con l’impronta del certificato</string>
+    <string name="path_auto">Automatico</string>
+    <string name="path_ethernet">Rete dell’apparato (Ethernet)</string>
+    <string name="path_screen_wifi">Wi-Fi dello schermo</string>
+    <string name="save">Salva</string>
 </resources>

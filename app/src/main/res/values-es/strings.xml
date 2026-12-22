@@ -1,4 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">Sin conexión</string>
+    <string name="not_configured">No hay servidor configurado</string>
+    <string name="connecting">Conectando…</string>
+    <string name="connected">Conectado</string>
+    <string name="stale">Sin respuesta reciente: los datos son antiguos</string>
+    <string name="failure_unreachable">El servidor no responde</string>
+    <string name="failure_certificate">El certificado no es el esperado</string>
+    <string name="failure_not_synwave">Esa dirección no es un servidor SYNWAVE</string>
+    <string name="failure_no_wifi">Conéctate antes a la Wi-Fi de la pantalla</string>
+    <string name="local_network_denied">Permite el acceso a la red local en los ajustes del sistema</string>
+    <string name="last_answer">Última respuesta hace %1$d s, por %2$s, servidor %3$s</string>
+    <string name="ethernet_address">Dirección del servidor en la red del equipo (Ethernet)</string>
+    <string name="screen_wifi_address">Dirección del servidor por la Wi-Fi de la pantalla</string>
+    <string name="fingerprint">Huella del certificado (SHA-256)</string>
+    <string name="address_wrong">Escribe equipo o equipo:puerto; solo HTTPS</string>
+    <string name="fingerprint_wrong">Una huella SHA-256 tiene 64 dígitos hexadecimales</string>
+    <string name="fingerprint_needed">La Wi-Fi de la pantalla solo se usa con la huella del certificado</string>
+    <string name="path_auto">Automático</string>
+    <string name="path_ethernet">Red del equipo (Ethernet)</string>
+    <string name="path_screen_wifi">Wi-Fi de la pantalla</string>
+    <string name="save">Guardar</string>
 </resources>

@@ -1,4 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="not_connected">Non connecté</string>
+    <string name="not_configured">Aucun serveur configuré</string>
+    <string name="connecting">Connexion…</string>
+    <string name="connected">Connecté</string>
+    <string name="stale">Aucune réponse récente : les données sont anciennes</string>
+    <string name="failure_unreachable">Le serveur ne répond pas</string>
+    <string name="failure_certificate">Le certificat n’est pas celui attendu</string>
+    <string name="failure_not_synwave">Cette adresse n’est pas un serveur SYNWAVE</string>
+    <string name="failure_no_wifi">Rejoignez d’abord le Wi-Fi de l’écran</string>
+    <string name="local_network_denied">Autorisez l’accès au réseau local dans les réglages du système</string>
+    <string name="last_answer">Dernière réponse il y a %1$d s, par %2$s, serveur %3$s</string>
+    <string name="ethernet_address">Adresse du serveur sur le réseau de l’équipement (Ethernet)</string>
+    <string name="screen_wifi_address">Adresse du serveur par le Wi-Fi de l’écran</string>
+    <string name="fingerprint">Empreinte du certificat (SHA-256)</string>
+    <string name="address_wrong">Saisissez hôte ou hôte:port ; HTTPS uniquement</string>
+    <string name="fingerprint_wrong">Une empreinte SHA-256 compte 64 chiffres hexadécimaux</string>
+    <string name="fingerprint_needed">Le Wi-Fi de l’écran ne sert qu’avec l’empreinte du certificat</string>
+    <string name="path_auto">Automatique</string>
+    <string name="path_ethernet">Réseau de l’équipement (Ethernet)</string>
+    <string name="path_screen_wifi">Wi-Fi de l’écran</string>
+    <string name="save">Enregistrer</string>
 </resources>

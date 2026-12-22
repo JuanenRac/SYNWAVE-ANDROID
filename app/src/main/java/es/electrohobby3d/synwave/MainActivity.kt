@@ -5,20 +5,28 @@
 // =============================================================================
 package es.electrohobby3d.synwave
 
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.stringResource
+import kotlinx.coroutines.delay
+import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledExecutorService
+import java.util.concurrent.TimeUnit
 
 private val Colours = darkColorScheme(
     primary = Color(0xFFD90429),
@@ -28,18 +36,89 @@ private val Colours = darkColorScheme(
     onSurface = Color(0xFFD8DDE4),
 )
 
+private const val PROBE_PERIOD_S = 3L
+
+/** Asked from Android 17 on before an application may reach the local network. */
+private const val LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
+private const val LOCAL_NETWORK_SDK = 37
+
 class MainActivity : ComponentActivity() {
+    private val tracker = LinkTracker()
+    private var settings by mutableStateOf(ServerSettings())
+    private var now by mutableLongStateOf(0L)
+    private var localNetworkDenied by mutableStateOf(false)
+    private var worker: ScheduledExecutorService? = null
+    private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        localNetworkDenied = !granted
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val store = SettingsStore(this)
+        settings = store.load()
         setContent {
             MaterialTheme(colorScheme = Colours) {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    Column(verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("SYNWAVE", style = MaterialTheme.typography.headlineMedium, color = Colours.primary)
-                        Text(stringResource(R.string.not_connected))
+                    LaunchedEffect(Unit) {
+                        while (true) {
+                            now = SystemClock.elapsedRealtime()
+                            delay(1_000)
+                        }
                     }
+                    ConnectionScreen(
+                        view = tracker.view(endpoints(settings).isNotEmpty(), now),
+                        saved = settings,
+                        localNetworkDenied = localNetworkDenied,
+                        onSave = { changed ->
+                            store.save(changed)
+                            // In this order, so no attempt with the old settings is taken for one with the new ones.
+                            settings = changed
+                            tracker.reset()
+                            askForLocalNetwork()
+                        },
+                    )
                 }
             }
+        }
+        if (savedInstanceState == null) askForLocalNetwork()
+    }
+
+    /** Asked only once there is somewhere to connect to. */
+    private fun askForLocalNetwork() {
+        if (Build.VERSION.SDK_INT < LOCAL_NETWORK_SDK || endpoints(settings).isEmpty()) return
+        if (checkSelfPermission(LOCAL_NETWORK) != PackageManager.PERMISSION_GRANTED) permission.launch(LOCAL_NETWORK)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (Build.VERSION.SDK_INT >= LOCAL_NETWORK_SDK && checkSelfPermission(LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED) {
+            localNetworkDenied = false
+        }
+        // Only while the application is on screen: nothing is kept open in the background.
+        worker = Executors.newSingleThreadScheduledExecutor().also {
+            it.scheduleWithFixedDelay(::attempt, 0, PROBE_PERIOD_S, TimeUnit.SECONDS)
+        }
+    }
+
+    override fun onStop() {
+        worker?.shutdownNow()
+        worker = null
+        super.onStop()
+    }
+
+    private fun attempt() {
+        val ticket = tracker.begin()
+        val places = endpoints(settings)
+        // An unexpected fault must not stop the following attempts.
+        val result = try {
+            probeAll(places) { place -> probe(place) { path, url -> openOn(this, path, url) } }
+        } catch (_: RuntimeException) {
+            Attempt.Failed(Failure.UNREACHABLE)
+        }
+        when (result) {
+            is Attempt.Ok -> tracker.succeeded(ticket, result.answer, SystemClock.elapsedRealtime())
+            is Attempt.Failed -> tracker.failed(ticket, result.reason)
+            null -> Unit
         }
     }
 }
