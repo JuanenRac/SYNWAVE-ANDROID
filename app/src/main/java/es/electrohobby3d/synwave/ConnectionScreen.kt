@@ -39,7 +39,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 
 private fun stateText(connection: Connection): Int = when (connection) {
@@ -78,16 +77,20 @@ private fun muteText(mute: Mute): Int = when (mute) {
 @Composable
 fun ConnectionScreen(
     view: LinkView,
-    saved: ServerSettings,
+    book: ProfileBook,
+    account: AccountController,
     localNetworkDenied: Boolean,
     theme: String,
     onTheme: (String) -> Unit,
-    onSave: (ServerSettings) -> Unit,
+    onBook: (ProfileBook) -> Unit,
+    onOpen: (Page) -> Unit,
 ) {
-    var ethernet by rememberSaveable { mutableStateOf(saved.ethernetAddress) }
-    var screenWifi by rememberSaveable { mutableStateOf(saved.screenWifiAddress) }
-    var fingerprint by rememberSaveable { mutableStateOf(saved.fingerprint) }
-    var choice by rememberSaveable { mutableStateOf(saved.choice) }
+    val saved = settingsOf(book.current)
+    var ethernet by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.ethernetAddress) }
+    var screenWifi by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.screenWifiAddress) }
+    var fingerprint by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.fingerprint) }
+    var choice by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.choice) }
+    var name by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(book.current.name) }
     // Not saveable on purpose: the token stays out of the saved state of the activity.
     var token by remember { mutableStateOf(SessionToken.value) }
 
@@ -124,18 +127,7 @@ fun ConnectionScreen(
         AddressField(fingerprint, { fingerprint = it }, R.string.fingerprint, fingerprintWrong, R.string.fingerprint_wrong)
         if (screenWifi.isNotBlank() && fingerprint.isBlank()) Text(stringResource(R.string.fingerprint_needed))
 
-        OutlinedTextField(
-            value = token,
-            onValueChange = { token = it },
-            label = { Text(stringResource(R.string.token)) },
-            supportingText = { Text(stringResource(if (tokenWrong) R.string.token_wrong else R.string.token_hint)) },
-            isError = tokenWrong,
-            colors = fieldColours(),
-            singleLine = true,
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
-            modifier = Modifier.fillMaxWidth(),
-        )
+        SecretField(token, { token = it }, stringResource(R.string.token), stringResource(if (tokenWrong) R.string.token_wrong else R.string.token_hint), tokenWrong)
 
         PathChoice.entries.forEach { option ->
             Row(
@@ -146,13 +138,23 @@ fun ConnectionScreen(
                 Text(stringResource(choiceText(option)))
             }
         }
+        OutlinedTextField(
+            value = name,
+            onValueChange = { name = it.take(PROFILE_NAME_MAX) },
+            label = { Text(stringResource(R.string.profile_name)) },
+            colors = fieldColours(),
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth(),
+        )
         Button(
             enabled = !ethernetWrong && !screenWifiWrong && !fingerprintWrong && !tokenWrong,
             onClick = {
                 SessionToken.value = token.trim()
-                onSave(ServerSettings(ethernet.trim(), screenWifi.trim(), fingerprint.trim(), choice))
+                onBook(book.update(profileOf(name, ServerSettings(ethernet.trim(), screenWifi.trim(), fingerprint.trim(), choice))))
             },
         ) { Text(stringResource(R.string.save)) }
+        ProfileRow(book, onBook)
+        Menu(account, onOpen)
         ThemePicker(theme, onTheme)
     }
 }

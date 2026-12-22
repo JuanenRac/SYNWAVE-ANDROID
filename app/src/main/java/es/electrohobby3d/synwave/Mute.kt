@@ -15,7 +15,7 @@ import org.json.JSONObject
 enum class Mute { REQUESTED, CONFIRMED, UNCONFIRMED, NO_REPORT, NO_TOKEN, REFUSED, UNKNOWN }
 
 /**
- * The token of this run of the application. It is kept in memory only: it is never written to the storage of the phone,
+ * The token typed for reading, in this run of the application. It is kept in memory only: it is never written to the storage of the phone,
  * so it has to be typed again after the application is closed.
  */
 object SessionToken {

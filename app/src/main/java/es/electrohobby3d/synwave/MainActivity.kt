@@ -5,6 +5,7 @@
 // =============================================================================
 package es.electrohobby3d.synwave
 
+import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -22,6 +23,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.delay
@@ -35,9 +37,24 @@ private const val PROBE_PERIOD_S = 3L
 private const val LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
 private const val LOCAL_NETWORK_SDK = 37
 
+/** One for the whole run, so turning the phone does not sign out. */
+private var sharedAccount: AccountController? = null
+
+private fun accountOf(context: Context): AccountController {
+    sharedAccount?.let { return it }
+    val app = context.applicationContext
+    return AccountController(
+        SynwaveApi(Http { target, url -> openOn(app, Path.valueOf(target.network), url) }),
+        CredentialVault(PreferencesStore(app.getSharedPreferences("sign_in", Context.MODE_PRIVATE)), KeystoreBox("synwave-sign-in")),
+        Executors.newSingleThreadExecutor(),
+    ).also { sharedAccount = it }
+}
+
 class MainActivity : ComponentActivity() {
     private val tracker = LinkTracker()
-    private var settings by mutableStateOf(ServerSettings())
+    private var book by mutableStateOf(ProfileBook())
+    private val settings get() = settingsOf(book.current)
+    private lateinit var account: AccountController
     private var now by mutableLongStateOf(0L)
     private var localNetworkDenied by mutableStateOf(false)
     private var themeSetting by mutableStateOf(DEFAULT_THEME)
@@ -49,7 +66,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val store = SettingsStore(this)
-        settings = store.load()
+        book = store.loadBook()
+        account = accountOf(this)
         themeSetting = store.loadTheme()
         setContent {
             val theme = resolveTheme(themeSetting, isSystemInDarkTheme())
@@ -59,6 +77,7 @@ class MainActivity : ComponentActivity() {
                 val bars = if (theme.light) SystemBarStyle.light(clear, clear) else SystemBarStyle.dark(clear)
                 enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
             }
+            var page by rememberSaveable { mutableStateOf(Page.MAIN) }
             MaterialTheme(colorScheme = theme.colorScheme()) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     LaunchedEffect(Unit) {
@@ -67,23 +86,31 @@ class MainActivity : ComponentActivity() {
                             delay(1_000)
                         }
                     }
-                    ConnectionScreen(
-                        view = tracker.view(endpoints(settings).isNotEmpty(), now),
-                        saved = settings,
-                        localNetworkDenied = localNetworkDenied,
-                        theme = themeSetting,
-                        onTheme = { chosen ->
-                            store.saveTheme(chosen)
-                            themeSetting = chosen
-                        },
-                        onSave = { changed ->
-                            store.save(changed)
-                            // In this order, so no attempt with the old settings is taken for one with the new ones.
-                            settings = changed
-                            tracker.reset()
-                            askForLocalNetwork()
-                        },
-                    )
+                    if (page == Page.MAIN) {
+                        ConnectionScreen(
+                            view = tracker.view(endpoints(settings).isNotEmpty(), now),
+                            book = book,
+                            account = account,
+                            localNetworkDenied = localNetworkDenied,
+                            theme = themeSetting,
+                            onTheme = { chosen ->
+                                store.saveTheme(chosen)
+                                themeSetting = chosen
+                            },
+                            onBook = { changed ->
+                                store.saveBook(changed)
+                                // In this order, so no attempt with the old settings is taken for one with the new ones.
+                                book = changed
+                                tracker.reset()
+                                val places = endpoints(settings).map(::targetOf)
+                                if (account.session?.target !in places) account.drop()
+                                askForLocalNetwork()
+                            },
+                            onOpen = { page = it },
+                        )
+                    } else {
+                        SubPage(page, account, endpoints(settings).map(::targetOf)) { page = Page.MAIN }
+                    }
                 }
             }
         }
@@ -118,7 +145,13 @@ class MainActivity : ComponentActivity() {
         val places = endpoints(settings)
         // An unexpected fault must not stop the following attempts.
         val result = try {
-            probeAll(places) { place -> probe(place, SessionToken.value) { path, url -> openOn(this, path, url) } }
+            probeAll(places) { place ->
+                // The session goes only to the place that gave it; anywhere else gets the token typed for reading.
+                val session = account.session?.takeIf { it.target == targetOf(place) }
+                val answer = probe(place, session?.token ?: SessionToken.value) { path, url -> openOn(this, path, url) }
+                if (session != null && answer is Attempt.Ok && answer.answer.mute == Mute.REFUSED && account.session === session) account.drop()
+                answer
+            }
         } catch (_: RuntimeException) {
             Attempt.Failed(Failure.UNREACHABLE)
         }
