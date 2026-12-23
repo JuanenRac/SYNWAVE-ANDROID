@@ -8,6 +8,10 @@ All notable changes to this project are documented here.
 
 - Manual workflow `APK build (manual)` (`.github/workflows/apk-build.yml`): builds the release APK unsigned, twice, with `SHA256SUMS`, a build manifest and a build provenance attestation. No signing key is in the workflow; the APK is signed on the maintainer's machine. It creates no release.
 
+### Fixed
+
+- The release build failed: lint refused the old `androidx.fragment` that the Wear OS Data Layer brings; the app now asks for 1.8.9.
+
 ## [0.0.1] - First release
 
 - Repository skeleton: Jetpack Compose application that shows it is not connected, in eight languages; unit test.
