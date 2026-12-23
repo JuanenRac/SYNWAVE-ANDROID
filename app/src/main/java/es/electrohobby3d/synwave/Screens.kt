@@ -53,9 +53,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 
-enum class Page { MAIN, ACCOUNT, UPDATES, BACKUP, HELP, ABOUT }
+enum class Page { MAIN, ACCOUNT, UPDATES, BACKUP, HELP, ABOUT, STATUS, PROGRAMME, ALARMS, SETTINGS, SYSTEM }
 
-private fun noticeText(notice: Notice): Int = when (notice) {
+internal fun noticeText(notice: Notice): Int = when (notice) {
     Notice.CODE_REQUIRED -> R.string.notice_code_required
     Notice.WRONG_LOGIN -> R.string.notice_wrong_login
     Notice.TOO_MANY -> R.string.notice_too_many
@@ -71,6 +71,9 @@ private fun noticeText(notice: Notice): Int = when (notice) {
     Notice.UP_TO_DATE -> R.string.notice_up_to_date
     Notice.PLAN_READY -> R.string.notice_plan_ready
     Notice.STARTED -> R.string.notice_started
+    Notice.DOWNGRADE -> R.string.failure_downgrade
+    Notice.DONE -> R.string.notice_done
+    Notice.NOT_OFFERED -> R.string.notice_not_offered
 }
 
 /** A field that hides what is typed, with an eye to show it and hide it again. */
@@ -99,7 +102,7 @@ fun SecretField(value: String, onChange: (String) -> Unit, label: String, hint: 
 }
 
 @Composable
-private fun PlainField(value: String, onChange: (String) -> Unit, label: String) {
+fun PlainField(value: String, onChange: (String) -> Unit, label: String) {
     OutlinedTextField(
         value = value,
         onValueChange = onChange,
@@ -111,7 +114,7 @@ private fun PlainField(value: String, onChange: (String) -> Unit, label: String)
 }
 
 @Composable
-private fun Confirm(text: String, onYes: () -> Unit, onNo: () -> Unit) {
+fun Confirm(text: String, onYes: () -> Unit, onNo: () -> Unit) {
     AlertDialog(
         onDismissRequest = onNo,
         text = { Text(text) },
@@ -157,11 +160,20 @@ fun ProfileRow(book: ProfileBook, onBook: (ProfileBook) -> Unit) {
 
 /** The ways into the other pages. Updates and backup appear only for an account that may use them. */
 @Composable
-fun Menu(account: AccountController, onOpen: (Page) -> Unit) {
+fun Menu(account: AccountController, canRead: Boolean, onOpen: (Page) -> Unit) {
     val rights = account.rights
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         val session = account.session
         if (session != null) Text(stringResource(R.string.signed_in_as, session.name, stringResource(roleText(session.role))))
+        if (canRead) {
+            listOf(
+                Page.STATUS to R.string.page_status,
+                Page.PROGRAMME to R.string.page_programme,
+                Page.ALARMS to R.string.page_alarms,
+                Page.SETTINGS to R.string.page_settings,
+                Page.SYSTEM to R.string.page_system,
+            ).forEach { (page, label) -> OutlinedButton(onClick = { onOpen(page) }) { Text(stringResource(label)) } }
+        }
         OutlinedButton(onClick = { onOpen(Page.ACCOUNT) }) { Text(stringResource(if (session == null) R.string.sign_in else R.string.account)) }
         if (Right.SEE_UPDATES in rights) OutlinedButton(onClick = { onOpen(Page.UPDATES) }) { Text(stringResource(R.string.updates)) }
         if (Right.BACKUP in rights) OutlinedButton(onClick = { onOpen(Page.BACKUP) }) { Text(stringResource(R.string.backup)) }
@@ -174,9 +186,10 @@ fun Menu(account: AccountController, onOpen: (Page) -> Unit) {
 
 /** Every page but the first one. */
 @Composable
-fun SubPage(page: Page, account: AccountController, targets: List<Target>, onBack: () -> Unit) {
+fun SubPage(page: Page, account: AccountController, targets: List<Target>, station: StationController, onBack: () -> Unit) {
     val back = {
         account.clearNotice()
+        station.clearNotice()
         onBack()
     }
     BackHandler(onBack = back)
@@ -191,6 +204,11 @@ fun SubPage(page: Page, account: AccountController, targets: List<Target>, onBac
             Page.UPDATES -> R.string.updates
             Page.BACKUP -> R.string.backup
             Page.HELP -> R.string.help
+            Page.STATUS -> R.string.page_status
+            Page.PROGRAMME -> R.string.page_programme
+            Page.ALARMS -> R.string.page_alarms
+            Page.SETTINGS -> R.string.page_settings
+            Page.SYSTEM -> R.string.page_system
             else -> R.string.about
         }
         Text(stringResource(title), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
@@ -201,6 +219,7 @@ fun SubPage(page: Page, account: AccountController, targets: List<Target>, onBac
             Page.UPDATES -> UpdatesPage(account)
             Page.BACKUP -> BackupPage(account)
             Page.HELP -> HelpPage()
+            Page.STATUS, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM -> StationPage(page, station)
             else -> AboutPage()
         }
     }
@@ -389,7 +408,7 @@ private fun BackupPage(account: AccountController) {
 
 @Composable
 private fun HelpPage() {
-    listOf(R.string.help_connect, R.string.help_sign_in, R.string.help_roles, R.string.help_updates, R.string.help_backup, R.string.help_rf)
+    listOf(R.string.help_connect, R.string.help_sign_in, R.string.help_roles, R.string.help_updates, R.string.help_backup, R.string.help_station, R.string.help_rf)
         .forEach { Text(stringResource(it), modifier = Modifier.fillMaxWidth()) }
 }
 

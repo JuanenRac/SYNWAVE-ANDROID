@@ -1,0 +1,297 @@
+// =============================================================================
+// SYNWAVE - StationController.kt
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// What the pages of the station show and ask. No order is kept to be sent later.
+package es.electrohobby3d.synwave
+
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import org.json.JSONObject
+import java.net.URLEncoder
+import java.util.concurrent.Executor
+
+/** Where the pages ask, and with what: a signed in account, or a typed token that only reads. */
+data class Access(val target: Target, val bearer: String, val signedIn: Boolean)
+
+fun accessOf(session: Session?, token: String, fallback: Target?): Access? = when {
+    session != null -> Access(session.target, session.token, true)
+    fallback != null && isToken(token) -> Access(fallback, token, false)
+    else -> null
+}
+
+enum class Data { STATION, PROGRAMME, ALARMS, SETTINGS, SYSTEM }
+
+class StationController(
+    private val api: StationApi,
+    private val work: Executor,
+    private val clock: () -> Long,
+    private val expired: () -> Unit,
+) {
+    private var access by mutableStateOf<Access?>(null)
+
+    /** True when there is nothing to ask with: signed out and no token. */
+    val signedOut: Boolean get() = access == null
+
+    var me by mutableStateOf<Me?>(null)
+        private set
+    var station by mutableStateOf<StationState?>(null)
+        private set
+    private var stationAt by mutableStateOf<Long?>(null)
+    var readings by mutableStateOf<List<Reading>>(emptyList())
+        private set
+    var alarms by mutableStateOf<List<Alarm>>(emptyList())
+        private set
+    var events by mutableStateOf<List<Event>>(emptyList())
+        private set
+    var programme by mutableStateOf<Programme?>(null)
+        private set
+    var preview by mutableStateOf<List<Change>>(emptyList())
+        private set
+    var timetable by mutableStateOf<Timetable?>(null)
+        private set
+    var settings by mutableStateOf<Map<String, String>?>(null)
+        private set
+    var transaction by mutableStateOf<Transaction?>(null)
+        private set
+    var info by mutableStateOf<SystemInfo?>(null)
+        private set
+    var log by mutableStateOf<List<String>>(emptyList())
+        private set
+    var audit by mutableStateOf<List<String>>(emptyList())
+        private set
+    var notice by mutableStateOf<Notice?>(null)
+        private set
+    var detail by mutableStateOf("")
+        private set
+    var busy by mutableStateOf(false)
+        private set
+
+    /** Kept until the server has the transaction, so that asking again cannot create a second one. */
+    private var txnId = newTxnId()
+
+    @Volatile
+    private var epoch = 0
+    private var reading = false
+
+    private fun newTxnId() = "android-" + newIdentifier().take(16)
+
+    /** Another server, account or token: nothing read from the old one is kept. */
+    @Synchronized
+    fun use(next: Access?) {
+        if (next == access) return
+        access = next
+        epoch++
+        me = null
+        station = null
+        stationAt = null
+        readings = emptyList()
+        alarms = emptyList()
+        events = emptyList()
+        programme = null
+        preview = emptyList()
+        timetable = null
+        settings = null
+        transaction = null
+        info = null
+        log = emptyList()
+        audit = emptyList()
+        busy = false
+        reading = false
+        txnId = newTxnId()
+        clearNotice()
+    }
+
+    fun clearNotice() {
+        notice = null
+        detail = ""
+    }
+
+    /** What the screen may offer. The server decides again on every request. */
+    fun may(permission: String): Boolean {
+        val who = me ?: return false
+        return permission in who.permissions && (permission == READ || access?.signedIn == true)
+    }
+
+    /** The server program is only for a signed in administrator. */
+    val administrator: Boolean get() = access?.signedIn == true && me?.role == "administrator"
+
+    /** False when the last reading of the transmitter is too old to act on. */
+    fun fresh(): Boolean = stationAt?.let { clock() - it <= STALE_AFTER_MS } == true
+
+    private fun <T> done(mine: Int, answered: Answered<T>, ok: (T) -> Unit): Boolean {
+        synchronized(this) {
+            if (mine != epoch) return false
+            when (answered) {
+                is Answered.Ok -> {
+                    ok(answered.value)
+                    return true
+                }
+                Answered.Expired -> notice = Notice.EXPIRED
+                Answered.Forbidden -> notice = Notice.FORBIDDEN
+                is Answered.Refused -> if (answered.reason == "NOT_FOUND") notice = Notice.NOT_OFFERED else {
+                    detail = answered.reason
+                    notice = Notice.REFUSED
+                }
+                is Answered.None -> notice = when (answered.reason) {
+                    Lost.UNREACHABLE -> Notice.UNREACHABLE
+                    Lost.CERTIFICATE -> Notice.CERTIFICATE
+                    Lost.NO_NETWORK -> Notice.NO_NETWORK
+                    Lost.TOO_LARGE -> Notice.TOO_LARGE
+                    Lost.DOWNGRADE -> Notice.DOWNGRADE
+                }
+            }
+            Unit
+        }
+        if (answered == Answered.Expired && access?.signedIn == true) expired()
+        return false
+    }
+
+    private fun get(at: Access, mine: Int, route: String, keep: (Envelope) -> Unit): Boolean =
+        mine == epoch && done(mine, api.read(at.target, at.bearer, route), keep)
+
+    /** Reads what a page shows. One reading at a time: a slow server is not asked again on top. */
+    fun refresh(what: Data) {
+        val at: Access
+        val mine: Int
+        synchronized(this) {
+            at = access ?: return
+            if (reading) return
+            reading = true
+            mine = epoch
+        }
+        work.execute {
+            try {
+                if (me == null && !get(at, mine, "/api/v1/me") { me = meOf(it.data) }) return@execute
+                load(at, mine, what)
+            } catch (_: RuntimeException) {
+                synchronized(this) { if (mine == epoch) notice = Notice.UNEXPECTED }
+            } finally {
+                synchronized(this) { if (mine == epoch) reading = false }
+            }
+        }
+    }
+
+    private fun load(at: Access, mine: Int, what: Data) {
+        val alive = get(at, mine, "/api/v1/system") {
+            station = stationOf(it.data)
+            stationAt = clock()
+            // A reading that works again takes away the word that it did not.
+            if (notice == Notice.UNREACHABLE || notice == Notice.NO_NETWORK) clearNotice()
+        }
+        if (!alive) return
+        when (what) {
+            Data.STATION -> {
+                get(at, mine, "/api/v1/telemetry") { readings = readingsOf(it.data) }
+                get(at, mine, "/api/v1/alarms") { alarms = alarmsOf(it.data) }
+            }
+            Data.PROGRAMME -> {
+                get(at, mine, "/api/v1/programme") { programme = programmeOf(it.data) }
+                get(at, mine, "/api/v1/programme/timetable") { timetable = timetableOf(it.data) }
+                get(at, mine, "/api/v1/programme/preview?days=7") { preview = previewOf(it.data) }
+            }
+            Data.ALARMS -> {
+                var boot = ""
+                get(at, mine, "/api/v1/alarms") {
+                    alarms = alarmsOf(it.data)
+                    boot = it.bootId
+                }
+                if (boot.isNotEmpty()) {
+                    get(at, mine, "/api/v1/events?boot_id=${URLEncoder.encode(boot, "UTF-8")}&sequence=0") { events = eventsOf(it.data) }
+                }
+            }
+            Data.SETTINGS -> {
+                get(at, mine, "/api/v1/configs") { settings = currentSettingsOf(it.data) }
+                val open = transaction?.takeIf { stepsFor(it.state).isNotEmpty() } ?: return
+                get(at, mine, "/api/v1/config-transactions/${URLEncoder.encode(open.id, "UTF-8")}") { transaction = transactionOf(it.data) }
+            }
+            Data.SYSTEM -> {
+                if (administrator) {
+                    get(at, mine, "/api/admin/system") { info = systemInfoOf(it.data) }
+                    get(at, mine, "/api/admin/system/logs") { log = linesOf(it.data).takeLast(100) }
+                }
+                if (may(AUDIT)) get(at, mine, "/api/v1/audit/events") { audit = auditOf(it.data).takeLast(100) }
+            }
+        }
+    }
+
+    /**
+     * Sends one order, now or not at all. [urgent] is the request to mute: it does not wait for another order or for a
+     * fresh reading.
+     */
+    private fun order(command: Command, permission: String, after: Data, urgent: Boolean = false, ok: (JSONObject) -> Unit = {}) {
+        val at = access ?: return
+        val actor = me?.actor ?: return
+        if (!may(permission) || (!urgent && (busy || !fresh()))) return
+        val mine = epoch
+        busy = true
+        clearNotice()
+        work.execute {
+            val answered = runCatching { api.send(at.target, at.bearer, actor, command) }.getOrElse { Answered.Refused("") }
+            val sent = done(mine, answered) {
+                notice = Notice.DONE
+                it.data.optJSONObject("resource")?.let(ok)
+            }
+            synchronized(this) { if (mine == epoch) busy = false }
+            if (sent) refresh(after)
+        }
+    }
+
+    /** Asks to mute. It can only take RF away. */
+    fun requestMute() = order(muteCommand(), INHIBIT, Data.STATION, urgent = true)
+
+    fun acknowledge(alarm: Alarm) {
+        if (alarm.active && alarm.acknowledgedBy == null) order(acknowledgeCommand(alarm.id), ACKNOWLEDGE, Data.ALARMS)
+    }
+
+    fun clearFault(alarm: Alarm) {
+        if (alarm.active && alarm.latched) order(clearFaultCommand(alarm.id), CLEAR_FAULT, Data.ALARMS)
+    }
+
+    fun override(fields: Fields, minutes: Int?) {
+        if (!fields.isEmpty && (minutes == null || minutes in 1..10_080)) order(overrideCommand(fields, minutes), PROGRAMME, Data.PROGRAMME)
+    }
+
+    fun release() = order(releaseCommand(), PROGRAMME, Data.PROGRAMME)
+
+    /** [table] is the timetable the edit was made on: the server refuses it when another one is in force. */
+    fun save(table: Timetable, entry: Entry, remove: Boolean = false) {
+        if (!remove && !isComplete(entry)) return
+        order(timetableCommand(table.revision, table.with(entry, remove)), CONFIGURE, Data.PROGRAMME)
+    }
+
+    fun create(rows: List<SettingRow>): Boolean {
+        val values = settingsFrom(rows) ?: return false
+        val generation = station?.generation ?: return false
+        order(createCommand(txnId, generation, values), CONFIGURE, Data.SETTINGS) { transaction = transactionOf(it) }
+        return true
+    }
+
+    fun step(step: String) {
+        val open = transaction ?: return
+        if (step !in stepsFor(open.state)) return
+        order(stepCommand(open.id, step), CONFIGURE, Data.SETTINGS) { transaction = transactionOf(it) }
+    }
+
+    /** Leaves a finished transaction and allows a new one. */
+    fun nextTransaction() {
+        if (transaction?.let { stepsFor(it.state).isEmpty() } != true) return
+        transaction = null
+        txnId = newTxnId()
+    }
+
+    fun restart() {
+        val at = access ?: return
+        if (!administrator || info?.restartAvailable != true || busy || !fresh()) return
+        val mine = epoch
+        busy = true
+        clearNotice()
+        work.execute {
+            val answered = runCatching { api.restart(at.target, at.bearer) }.getOrElse { Answered.Refused("") }
+            done(mine, answered) { notice = Notice.DONE }
+            synchronized(this) { if (mine == epoch) busy = false }
+        }
+    }
+}

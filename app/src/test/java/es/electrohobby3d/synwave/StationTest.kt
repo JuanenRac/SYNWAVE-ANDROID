@@ -1,0 +1,187 @@
+// =============================================================================
+// SYNWAVE - StationTest.kt
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// Tests of the pages of the station: plain http rules, what the server says, what is sent and who may send it.
+package es.electrohobby3d.synwave
+
+import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+private val PIN = "ab".repeat(32)
+
+private class FakeApi(var role: String = "operator", var permissions: String = """["read","acknowledge","inhibit","programme"]""") :
+    StationApi(Http { _, _ -> null }) {
+    val sent = mutableListOf<Command>()
+    var restarts = 0
+
+    override fun read(target: Target, bearer: String, route: String): Answered<Envelope> {
+        val data = when (route) {
+            "/api/v1/me" -> """{"actor":"maria","role":"$role","permissions":$permissions}"""
+            "/api/v1/system" -> """{"health":"ONLINE","config_generation":4,"simulated":true,"transmitter":{"state":"STOPPED","rf_condition":"MUTED"}}"""
+            else -> "{}"
+        }
+        return Answered.Ok(Envelope(JSONObject(data), "boot"))
+    }
+
+    override fun send(target: Target, bearer: String, actor: String, command: Command): Answered<Envelope> {
+        sent.add(command)
+        return Answered.Ok(Envelope(JSONObject("{}"), "boot"))
+    }
+
+    override fun restart(target: Target, bearer: String): Answered<Envelope> {
+        restarts++
+        return Answered.Ok(Envelope(JSONObject("{}"), "boot"))
+    }
+}
+
+class StationTest {
+    private var now = 0L
+    private val alarm = Alarm("a1", "X", "CRITICAL", "2030-01-01T00:00:00Z", active = true, latched = true, acknowledgedBy = null)
+
+    private fun controller(api: FakeApi, signedIn: Boolean = true): StationController {
+        val controller = StationController(api, { it.run() }, { now }, {})
+        controller.use(Access(Target("https://192.168.1.2:443"), "t", signedIn))
+        controller.refresh(Data.STATION)
+        return controller
+    }
+
+    @Test
+    fun plainHttpOnlyToPrivateAddresses() {
+        listOf("10.0.0.1", "172.16.0.1", "172.31.255.1", "192.168.0.180", "127.0.0.1", "localhost").forEach { assertTrue(it, isPrivateLanHost(it)) }
+        listOf("8.8.8.8", "172.32.0.1", "192.169.0.1", "010.0.0.1", "10.example.com", "synwave.local", "").forEach { assertFalse(it, isPrivateLanHost(it)) }
+        assertEquals(Address("192.168.0.5", HTTP_PORT, false), parseAddress("http://192.168.0.5"))
+        assertEquals("http://10.0.0.2:8470/api/health", parseAddress("http://10.0.0.2:8470")!!.url("/api/health"))
+        assertNull(parseAddress("http://example.com"))
+        assertTrue(parseAddress("192.168.0.5")!!.secure)
+    }
+
+    @Test
+    fun aFingerprintLeavesOutPlainHttp() {
+        val settings = ServerSettings("http://192.168.0.5", "http://192.168.4.1")
+        assertEquals(listOf(Path.ETHERNET, Path.SCREEN_WIFI), endpoints(settings).map { it.path })
+        assertTrue(endpoints(settings.copy(fingerprint = PIN)).isEmpty())
+    }
+
+    @Test
+    fun aHostReachedOverHttpsIsNeverSentPlainHttp() {
+        var known = emptySet<String>()
+        val memory = SchemeMemory({ known }, { known = it })
+        memory.sawHttps("192.168.0.5")
+        val http = Http(memory) { _, _ -> null }
+        assertEquals(Reply.None(Lost.DOWNGRADE), http.send(Target("http://192.168.0.5:80"), "GET", "/api/health"))
+        assertEquals(Reply.None(Lost.NO_NETWORK), http.send(Target("http://192.168.0.6:80"), "GET", "/api/health"))
+        assertEquals(Reply.None(Lost.CERTIFICATE), http.send(Target("http://8.8.8.8:80"), "GET", "/api/health"))
+        assertEquals(Attempt.Failed(Failure.DOWNGRADE), probe(Endpoint(Path.ETHERNET, Address("192.168.0.5", 80, false), null), memory = memory) { _, _ -> null })
+        memory.forget(setOf("192.168.0.5"))
+        assertFalse(memory.refusesPlain("192.168.0.5"))
+    }
+
+    @Test
+    fun theTransmitterAsTheServerSaysIt() {
+        val state = stationOf(
+            JSONObject(
+                """{"health":"ONLINE","config_generation":2,"transmitter":{"state":"STOPPED","rf_condition":"ACTIVE",
+                "blockers":["ARMED"],"mute_request":{"status":"CONFIRMED"},"local_only":{"locked":false,"readable":false}}}""",
+            ),
+        )
+        // A confirmation is not repeated against the RF condition, and a lock that cannot be read is not "off".
+        assertEquals(Mute.UNCONFIRMED, state.mute)
+        assertEquals("UNREADABLE", state.localOnly)
+        assertEquals(listOf("ARMED"), state.blockers)
+        assertNull(state.reference)
+    }
+
+    @Test
+    fun anEditSendsBackTheRestOfTheTimetable() {
+        val table = timetableOf(
+            JSONObject(
+                """{"revision":7,"timetable":{"time_zone":"UTC","defaults":{"service_label":"One"},
+                "weekly":[{"id":"a","name":"A","days":[1],"start":"08:00","end":"09:00","changes":{}}],"events":[]}}""",
+            ),
+        )
+        val added = table.with(Entry(WEEKLY, "b", "B", listOf(2, 1), "10:00", "24:00", Fields(mapOf("dls" to "x"), listOf("news"))))
+        assertEquals(2, added.getJSONArray("weekly").length())
+        assertEquals("[1,2]", added.getJSONArray("weekly").getJSONObject(1).getJSONArray("days").toString())
+        assertEquals("One", added.getJSONObject("defaults").getString("service_label"))
+        assertEquals(0, table.with(table.entries(WEEKLY).single(), remove = true).getJSONArray("weekly").length())
+        assertFalse(isComplete(Entry(WEEKLY, "c", "C", emptyList(), "10:00", "11:00")))
+        assertTrue(isComplete(Entry(EVENTS, "e", "E", start = "2030-06-01T20:00", end = "2030-06-01T23:00")))
+    }
+
+    @Test
+    fun settingsOfTheRows() {
+        val made = settingsFrom(listOf(SettingRow("a.b", SettingType.NUMBER, "3"), SettingRow("on", SettingType.BOOLEAN, "true")))
+        assertNotNull(made)
+        assertEquals(3, made!!.getInt("a.b"))
+        assertNull(settingsFrom(listOf(SettingRow("A", SettingType.TEXT, "x"))))
+        assertNull(settingsFrom(listOf(SettingRow("a", SettingType.NUMBER, "NaN"))))
+        assertNull(settingsFrom(listOf(SettingRow("a", SettingType.TEXT, "1"), SettingRow("a", SettingType.TEXT, "2"))))
+    }
+
+    @Test
+    fun anOrderNamesItsUserActionAndTarget() {
+        val body = JSONObject(acknowledgeCommand("a1").body("maria", "id1", "2030-01-01T00:00:00Z"))
+        assertEquals("alarm.acknowledge", body.getString("action"))
+        assertEquals("a1", body.getString("target"))
+        assertEquals("maria", body.getString("actor"))
+        assertFalse(body.has("parameters"))
+    }
+
+    @Test
+    fun theReasonOfARefusal() {
+        val body = """{"status":"error","error":{"code":"INTERLOCK_OPEN","details":{"blockers":["DISARMED"]}}}"""
+        assertEquals(Answered.Refused("INTERLOCK_OPEN, DISARMED"), answer(Reply.Got(423, body)))
+        assertEquals(Answered.Expired, answer(Reply.Got(401, "")))
+        assertEquals(Answered.Refused("NOT_FOUND"), answer(Reply.Got(404, "")))
+    }
+
+    @Test
+    fun onlyWhatTheServerAllowsIsSent() {
+        val api = FakeApi()
+        val controller = controller(api)
+        controller.acknowledge(alarm)
+        controller.clearFault(alarm)
+        controller.requestMute()
+        assertEquals(listOf("alarm.acknowledge", "rf.inhibit"), api.sent.map { it.action })
+        assertFalse(controller.may(CONFIGURE))
+        assertFalse(controller.create(emptyList()))
+    }
+
+    @Test
+    fun aTokenOnlyReads() {
+        val api = FakeApi()
+        val controller = controller(api, signedIn = false)
+        controller.requestMute()
+        controller.acknowledge(alarm)
+        assertTrue(api.sent.isEmpty())
+        assertTrue(controller.may(READ))
+        assertFalse(controller.may(INHIBIT))
+    }
+
+    @Test
+    fun anOldReadingHoldsOrdersButNotTheRequestToMute() {
+        val api = FakeApi()
+        val controller = controller(api)
+        now = STALE_AFTER_MS + 1
+        controller.acknowledge(alarm)
+        assertTrue(api.sent.isEmpty())
+        controller.requestMute()
+        assertEquals(listOf("rf.inhibit"), api.sent.map { it.action })
+    }
+
+    @Test
+    fun anotherServerForgetsWhatWasRead() {
+        val controller = controller(FakeApi())
+        assertNotNull(controller.station)
+        controller.use(Access(Target("https://192.168.1.3:443"), "t", true))
+        assertNull(controller.station)
+        assertNull(controller.me)
+    }
+}

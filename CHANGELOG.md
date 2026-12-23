@@ -6,6 +6,10 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Pages for a signed in account, matching SYNWAVE-STUDIO and the server API: status (health, transmitter, RF, mute request, time reference, telemetry and alarms), the programme in force grouped as audio, DAB and RDS with the next change and the seven days ahead, the manual override and the editing of the timetable, alarms with acknowledge and clear fault and the recent events, settings with the configuration transaction, and the server program with its log, the audit and a restart. Each role is offered only what the server says it may do; a typed token only reads. Every order is confirmed, none starts or enables a transmission, and none is kept to be sent later. Eight languages and tests. Not tried against a real installation or on a device.
+- A request to mute RF can be sent from the status page, after a confirmation, by the roles the server allows.
+- Plain HTTP for a private network IPv4 address (or localhost) typed with `http://`, with a warning that nothing is encrypted; anywhere else only HTTPS. It is left out when a certificate fingerprint is given, never goes through a proxy, and is refused for a host that has already answered over HTTPS until that saved server is deleted.
+
 - Send the signed in session to the watch (SYNWAVE-WATCH-ANDROID) through the Data Layer of Wear OS, after a confirmation: address, certificate fingerprint and session token, never the password. Signing out erases it on the watch. Both packages must be signed with the same key. Eight languages and tests. Not tried on real devices.
 - Sign-in with the user name and password of SYNWAVE-SERVER, with the one-time code (or a recovery code, showing how many are left) when the account asks for it; the role is shown and decides what is offered. The session is kept in memory only, goes only to the address and certificate it came from, and with it the request to mute can be read without a token.
 - "Remember me", off by default: the user and the password are sealed with a key of the Android Keystore, for one server each; the one-time code is never kept.

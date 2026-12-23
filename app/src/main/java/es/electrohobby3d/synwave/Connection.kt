@@ -8,7 +8,7 @@ package es.electrohobby3d.synwave
 enum class Connection { NOT_CONFIGURED, CONNECTING, CONNECTED, STALE, NOT_CONNECTED }
 
 /** Why the last attempt did not get an answer. */
-enum class Failure { UNREACHABLE, CERTIFICATE, NOT_SYNWAVE, NO_WIFI }
+enum class Failure { UNREACHABLE, CERTIFICATE, NOT_SYNWAVE, NO_WIFI, DOWNGRADE }
 
 /** A critical order is sent only over a live connection; it is never kept to be sent later. */
 fun canSendCritical(connection: Connection): Boolean = connection == Connection.CONNECTED
