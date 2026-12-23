@@ -20,11 +20,13 @@ private class FakeApi(var role: String = "operator", var permissions: String = "
     StationApi(Http { _, _ -> null }) {
     val sent = mutableListOf<Command>()
     var restarts = 0
+    var alarmList = "[]"
 
     override fun read(target: Target, bearer: String, route: String): Answered<Envelope> {
         val data = when (route) {
             "/api/v1/me" -> """{"actor":"maria","role":"$role","permissions":$permissions}"""
             "/api/v1/system" -> """{"health":"ONLINE","config_generation":4,"simulated":true,"transmitter":{"state":"STOPPED","rf_condition":"MUTED"}}"""
+            "/api/v1/alarms" -> """{"alarms":$alarmList}"""
             else -> "{}"
         }
         return Answered.Ok(Envelope(JSONObject(data), "boot"))
@@ -152,6 +154,45 @@ class StationTest {
         assertEquals(listOf("alarm.acknowledge", "rf.inhibit"), api.sent.map { it.action })
         assertFalse(controller.may(CONFIGURE))
         assertFalse(controller.create(emptyList()))
+    }
+
+    @Test
+    fun aClosedAlarmKeepsItsTimeAndCanStillBeAcknowledged() {
+        val api = FakeApi()
+        api.alarmList = """[{"alarm_id":"a2","code":"Y","severity":"ERROR","started_at":"2030-01-01T00:00:00Z",""" +
+            """"updated_at":"2030-01-01T00:05:00Z","active":false,"latched":false}]"""
+        val controller = controller(api)
+        assertEquals("2030-01-01T00:05:00Z", controller.alarms.single().updatedAt)
+        controller.acknowledge(controller.alarms.single())
+        assertEquals(listOf("alarm.acknowledge"), api.sent.map { it.action })
+    }
+
+    @Test
+    fun onlyNewActiveUnacknowledgedErrorsAreTold() {
+        val news = NewAlarms()
+        val old = alarm.copy(id = "old")
+        val warning = alarm.copy(id = "w", severity = "WARNING")
+        val closed = alarm.copy(id = "c", active = false)
+        val taken = alarm.copy(id = "t", acknowledgedBy = "maria")
+        assertTrue(news.take(false, emptyList()).isEmpty())
+        assertTrue(news.take(true, listOf(old)).isEmpty())
+        assertEquals(listOf("a1"), news.take(true, listOf(old, warning, closed, taken, alarm)).map { it.id })
+        assertTrue(news.take(true, listOf(old, alarm)).isEmpty())
+        // Another server: what it already has is not new.
+        assertTrue(news.take(false, emptyList()).isEmpty())
+        assertTrue(news.take(true, listOf(alarm)).isEmpty())
+    }
+
+    @Test
+    fun watchingReadsTheAlarms() {
+        val api = FakeApi()
+        val controller = StationController(api, { it.run() }, { now }, {})
+        controller.use(Access(Target("https://192.168.1.2:443"), "t", false))
+        assertFalse(controller.alarmsRead)
+        controller.watchAlarms()
+        assertTrue(controller.alarmsRead)
+        controller.use(null)
+        assertFalse(controller.alarmsRead)
     }
 
     @Test

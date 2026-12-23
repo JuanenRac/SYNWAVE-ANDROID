@@ -298,4 +298,10 @@
     <string name="step_prepare">準備</string>
     <string name="step_commit">確定</string>
     <string name="step_abort">中止</string>
+    <string name="closed_at">終了: %1$s</string>
+    <string name="notify_alarms">新しいアラームを通知する</string>
+    <string name="notify_hint">新しいエラーまたは重大アラームごとに、アプリを開いて接続している間だけ通知します。</string>
+    <string name="notify_refused">通知が許可されていません。端末の設定で許可してください。</string>
+    <string name="notice_title">SYNWAVE アラーム</string>
+    <string name="notice_channel">アラーム</string>
 </resources>

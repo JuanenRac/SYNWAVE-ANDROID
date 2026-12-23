@@ -33,6 +33,7 @@ import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
 
 private const val PROBE_PERIOD_S = 3L
+private const val NOTICE_PERIOD_MS = 10_000L
 
 /** Asked from Android 17 on before an application may reach the local network. */
 private const val LOCAL_NETWORK = "android.permission.ACCESS_LOCAL_NETWORK"
@@ -83,6 +84,7 @@ class MainActivity : ComponentActivity() {
     private var localNetworkDenied by mutableStateOf(false)
     private var themeSetting by mutableStateOf(DEFAULT_THEME)
     private var worker: ScheduledExecutorService? = null
+    private val newAlarms = NewAlarms()
     private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         localNetworkDenied = !granted
     }
@@ -95,6 +97,7 @@ class MainActivity : ComponentActivity() {
         station = controllerOf(this, account)
         schemes = schemesOf(this)
         themeSetting = store.loadTheme()
+        AlarmNoticeSetting.load(this)
         setContent {
             val theme = resolveTheme(themeSetting, isSystemInDarkTheme())
             // The icons of the system bars have to stay readable over the page of the theme.
@@ -110,6 +113,24 @@ class MainActivity : ComponentActivity() {
                         while (true) {
                             now = SystemClock.elapsedRealtime()
                             delay(1_000)
+                        }
+                    }
+                    val places = endpoints(settings).map(::targetOf)
+                    // The address that last answered; a typed token is only for reading.
+                    val last = tracker.view(places.isNotEmpty(), now).path
+                    val access = accessOf(account.session, SessionToken.value, places.firstOrNull { it.network == last?.name } ?: places.firstOrNull())
+                    val notify = AlarmNoticeSetting.on
+                    SideEffect { if (page != Page.MAIN || notify) station.use(access) }
+                    if (notify) {
+                        LaunchedEffect(Unit) {
+                            while (true) {
+                                // Only while the application is on screen, as the probe.
+                                if (worker != null) station.watchAlarms()
+                                delay(NOTICE_PERIOD_MS)
+                            }
+                        }
+                        LaunchedEffect(station.alarmsRead, station.alarms) {
+                            newAlarms.take(station.alarmsRead, station.alarms).forEach { showAlarmNotice(this@MainActivity, it) }
                         }
                     }
                     if (page == Page.MAIN) {
@@ -136,11 +157,6 @@ class MainActivity : ComponentActivity() {
                             onOpen = { page = it },
                         )
                     } else {
-                        val places = endpoints(settings).map(::targetOf)
-                        // The address that last answered; a typed token is only for reading.
-                        val last = tracker.view(places.isNotEmpty(), now).path
-                        val access = accessOf(account.session, SessionToken.value, places.firstOrNull { it.network == last?.name } ?: places.firstOrNull())
-                        SideEffect { station.use(access) }
                         SubPage(page, account, places, station) { page = Page.MAIN }
                     }
                 }

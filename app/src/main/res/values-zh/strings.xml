@@ -298,4 +298,10 @@
     <string name="step_prepare">准备</string>
     <string name="step_commit">提交</string>
     <string name="step_abort">中止</string>
+    <string name="closed_at">关闭于 %1$s</string>
+    <string name="notify_alarms">有新告警时通知我</string>
+    <string name="notify_hint">每个新的错误或严重告警发出一条通知，仅在应用打开并已连接时有效。</string>
+    <string name="notify_refused">未允许通知。请在手机设置中允许。</string>
+    <string name="notice_title">SYNWAVE 告警</string>
+    <string name="notice_channel">告警</string>
 </resources>

@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Closed alarms show when they closed, and can be acknowledged after closing.
+- Optional phone notices of new error and critical alarms in eight languages, off by default and only while the application is open. Not tried on a device.
+
 ## [0.0.1] - First release
 
 - Repository skeleton: Jetpack Compose application that shows it is not connected, in eight languages; unit test.

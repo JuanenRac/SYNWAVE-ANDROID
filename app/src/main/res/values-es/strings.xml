@@ -298,4 +298,10 @@
     <string name="step_prepare">Preparar</string>
     <string name="step_commit">Aplicar el cambio</string>
     <string name="step_abort">Anular</string>
+    <string name="closed_at">Cerrada: %1$s</string>
+    <string name="notify_alarms">Avisarme de alarmas nuevas</string>
+    <string name="notify_hint">Un aviso por cada alarma nueva de error o crítica, solo mientras la aplicación esté abierta y conectada.</string>
+    <string name="notify_refused">Los avisos no están permitidos. Permítalos en los ajustes del teléfono.</string>
+    <string name="notice_title">Alarma de SYNWAVE</string>
+    <string name="notice_channel">Alarmas</string>
 </resources>

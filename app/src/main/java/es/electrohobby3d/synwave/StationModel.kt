@@ -99,6 +99,8 @@ data class Alarm(
     val active: Boolean,
     val latched: Boolean,
     val acknowledgedBy: String?,
+    /** For a closed alarm, when it was closed. */
+    val updatedAt: String = "",
 )
 
 private val SEVERITY_RANK = listOf("INFO", "WARNING", "ERROR", "CRITICAL")
@@ -107,7 +109,7 @@ private val SEVERITY_RANK = listOf("INFO", "WARNING", "ERROR", "CRITICAL")
 fun alarmsOf(data: JSONObject): List<Alarm> = data.optJSONArray("alarms").map {
     Alarm(
         it.optString("alarm_id"), it.optString("code"), it.optString("severity"), it.optString("started_at"),
-        it.optBoolean("active"), it.optBoolean("latched"), it.textOrNull("acknowledged_by"),
+        it.optBoolean("active"), it.optBoolean("latched"), it.textOrNull("acknowledged_by"), it.optString("updated_at"),
     )
 }.sortedWith(
     compareByDescending<Alarm> { it.active }.thenByDescending { SEVERITY_RANK.indexOf(it.severity) }.thenByDescending { it.startedAt },
