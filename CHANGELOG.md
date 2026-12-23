@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.1] - First release
+
+- Repository skeleton: Jetpack Compose application that shows it is not connected, in eight languages; unit test.
+
 ### Added
 
 - Pages for a signed in account, matching SYNWAVE-STUDIO and the server API: status (health, transmitter, RF, mute request, time reference, telemetry and alarms), the programme in force grouped as audio, DAB and RDS with the next change and the seven days ahead, the manual override and the editing of the timetable, alarms with acknowledge and clear fault and the recent events, settings with the configuration transaction, and the server program with its log, the audit and a restart. Each role is offered only what the server says it may do; a typed token only reads. Every order is confirmed, none starts or enables a transmission, and none is kept to be sent later. Eight languages and tests. Not tried against a real installation or on a device.
@@ -29,7 +33,3 @@ All notable changes to this project are documented here.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
 - The workflows use the newer pinned versions of the actions they call.
-
-## [0.0.1]
-
-- Repository skeleton: Jetpack Compose application that shows it is not connected, in eight languages; unit test.
