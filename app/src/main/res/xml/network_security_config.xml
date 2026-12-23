@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plain http is allowed here because an installation on the home network may have no certificate: the application itself
+     only lets it go to a private IPv4 address (isPrivateLanHost). HTTPS is checked against the authorities of the system,
+     or against the certificate fingerprint of the equipment. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

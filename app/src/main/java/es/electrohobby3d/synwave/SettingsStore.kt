@@ -11,12 +11,17 @@ import android.content.Context
 class SettingsStore(context: Context) {
     private val preferences = context.getSharedPreferences("server", Context.MODE_PRIVATE)
 
-    fun load(): ServerSettings = ServerSettings(
-        ethernetAddress = preferences.getString("ethernet", "").orEmpty(),
-        screenWifiAddress = preferences.getString("screen_wifi", "").orEmpty(),
-        fingerprint = preferences.getString("fingerprint", "").orEmpty(),
-        choice = PathChoice.entries.firstOrNull { it.name == preferences.getString("path", null) } ?: PathChoice.AUTO,
-    )
+    /** The saved servers; the single one of an earlier version becomes the first. */
+    fun loadBook(): ProfileBook = preferences.getString("book", null)?.let(ProfileBook::decode)
+        ?: ProfileBook(
+            listOf(
+                Profile("", listOf("ethernet", "screen_wifi", "fingerprint", "path").associateWith { preferences.getString(it, "").orEmpty() }),
+            ),
+        )
+
+    fun saveBook(book: ProfileBook) {
+        preferences.edit().putString("book", book.encode()).remove("ethernet").remove("screen_wifi").remove("fingerprint").remove("path").apply()
+    }
 
     /** The chosen theme; the main one when nothing or something unknown is stored. */
     fun loadTheme(): String = themeChoice(preferences.getString("theme", null))
@@ -24,13 +29,16 @@ class SettingsStore(context: Context) {
     fun saveTheme(choice: String) {
         preferences.edit().putString("theme", choice).apply()
     }
-
-    fun save(settings: ServerSettings) {
-        preferences.edit()
-            .putString("ethernet", settings.ethernetAddress)
-            .putString("screen_wifi", settings.screenWifiAddress)
-            .putString("fingerprint", settings.fingerprint)
-            .putString("path", settings.choice.name)
-            .apply()
-    }
 }
+
+fun settingsOf(profile: Profile): ServerSettings = ServerSettings(
+    ethernetAddress = profile.values["ethernet"].orEmpty(),
+    screenWifiAddress = profile.values["screen_wifi"].orEmpty(),
+    fingerprint = profile.values["fingerprint"].orEmpty(),
+    choice = PathChoice.entries.firstOrNull { it.name == profile.values["path"] } ?: PathChoice.AUTO,
+)
+
+fun profileOf(name: String, settings: ServerSettings): Profile = Profile(
+    name,
+    mapOf("ethernet" to settings.ethernetAddress, "screen_wifi" to settings.screenWifiAddress, "fingerprint" to settings.fingerprint, "path" to settings.choice.name),
+)

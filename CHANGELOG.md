@@ -6,10 +6,33 @@ All notable changes to this project are documented here.
 
 ### Documentation
 
-- The screenshots of the README files are taken again on the emulator, with the colour themes.
+- The screenshots of the README files are taken again on the emulator, with the current first screen (server name and choice of server).
 
 ### Added
 
+- Manual workflow `APK build (manual)` (`.github/workflows/apk-build.yml`): builds the release APK unsigned, twice, with `SHA256SUMS`, a build manifest and a build provenance attestation. No signing key is in the workflow; the APK is signed on the maintainer's machine. It creates no release.
+- Closed alarms show when they closed, and can be acknowledged after closing.
+- Optional phone notices of new error and critical alarms in eight languages, off by default and only while the application is open. Not tried on a device.
+
+### Fixed
+
+- The release build failed: lint refused the old `androidx.fragment` that the Wear OS Data Layer brings; the app now asks for 1.8.9.
+
+## [0.0.1] - First release
+
+- Repository skeleton: Jetpack Compose application that shows it is not connected, in eight languages; unit test.
+
+### Added
+
+- Pages for a signed in account, matching SYNWAVE-STUDIO and the server API: status (health, transmitter, RF, mute request, time reference, telemetry and alarms), the programme in force grouped as audio, DAB and RDS with the next change and the seven days ahead, the manual override and the editing of the timetable, alarms with acknowledge and clear fault and the recent events, settings with the configuration transaction, and the server program with its log, the audit and a restart. Each role is offered only what the server says it may do; a typed token only reads. Every order is confirmed, none starts or enables a transmission, and none is kept to be sent later. Eight languages and tests. Not tried against a real installation or on a device.
+- A request to mute RF can be sent from the status page, after a confirmation, by the roles the server allows.
+- Plain HTTP for a private network IPv4 address (or localhost) typed with `http://`, with a warning that nothing is encrypted; anywhere else only HTTPS. It is left out when a certificate fingerprint is given, never goes through a proxy, and is refused for a host that has already answered over HTTPS until that saved server is deleted.
+
+- Send the signed in session to the watch (SYNWAVE-WATCH-ANDROID) through the Data Layer of Wear OS, after a confirmation: address, certificate fingerprint and session token, never the password. Signing out erases it on the watch. Both packages must be signed with the same key. Eight languages and tests. Not tried on real devices.
+- Sign-in with the user name and password of SYNWAVE-SERVER, with the one-time code (or a recovery code, showing how many are left) when the account asks for it; the role is shown and decides what is offered. The session is kept in memory only, goes only to the address and certificate it came from, and with it the request to mute can be read without a token.
+- "Remember me", off by default: the user and the password are sealed with a key of the Android Keystore, for one server each; the one-time code is never kept.
+- For an administrator: the state of the updates, checking GitHub and sending a signed package when the server has each switched on, and installing or going back only after two confirmations, sent to the server as its two steps; the role `service` sees and orders updates too; and an encrypted backup saved to a file. Nothing here starts a transmission.
+- Several saved servers, an eye to show what is typed in the secret fields, and help and about pages. Eight languages and tests. Not tried against a real installation or on a device.
 - Screenshots in the README files (`docs/screenshots`), with `tools/screenshots.py` and the `Screenshots` workflow that take them again. The data shown is simulated.
 - The same themes as SYNWAVE-STUDIO, with a choice that follows the light or dark setting of the system, picked at the foot of the screen and kept on the device. The main theme keeps the white, silver, red and black of the logo and banner; there are dark, light and high-contrast ones. A theme only changes colours, and every state is still told in words. Tests check that the catalogue matches the one of Studio and the WCAG AA contrast of every theme. Eight languages.
 - With an optional access token the application reads the request to mute from the server and shows it as requested, confirmed by a reading or not confirmed. Without a token, with a server that does not report it, with old data or with any failure it says so, never that it is confirmed. The token is kept in memory only, goes only to the transmitter route with the same certificate check as the connection, and no order is sent. Eight languages and tests.
@@ -24,7 +47,3 @@ All notable changes to this project are documented here.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
 - The workflows use the newer pinned versions of the actions they call.
-
-## [0.0.1]
-
-- Repository skeleton: Jetpack Compose application that shows it is not connected, in eight languages; unit test.

@@ -1,0 +1,498 @@
+// =============================================================================
+// SYNWAVE - StationScreens.kt
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// Status, programme, alarms, settings and system. Every state is told in words.
+package es.electrohobby3d.synwave
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+
+private const val PAGE_PERIOD_MS = 3_000L
+
+private val CODES = mapOf(
+    "health" to mapOf(
+        "UNKNOWN" to R.string.state_unknown, "STARTING" to R.string.health_starting, "ONLINE" to R.string.health_online,
+        "DEGRADED" to R.string.health_degraded, "WARNING" to R.string.sev_warning, "ERROR" to R.string.sev_error,
+        "CRITICAL" to R.string.sev_critical, "MAINTENANCE" to R.string.health_maintenance, "OFFLINE" to R.string.health_offline,
+    ),
+    "tx" to mapOf(
+        "STOPPED" to R.string.tx_stopped, "VALIDATING" to R.string.tx_validating, "PREPARING" to R.string.tx_preparing,
+        "READY_MUTED" to R.string.tx_ready_muted, "TX_ACTIVE" to R.string.tx_active, "STOPPING" to R.string.tx_stopping,
+        "FAULT_MUTED" to R.string.rf_fault_muted, "RECOVERY_REQUIRED" to R.string.tx_recovery,
+    ),
+    "rf" to mapOf(
+        "MUTED" to R.string.rf_muted, "ACTIVE" to R.string.rf_active, "FAULT-MUTED" to R.string.rf_fault_muted, "UNKNOWN" to R.string.state_unknown,
+    ),
+    "sev" to mapOf("INFO" to R.string.sev_info, "WARNING" to R.string.sev_warning, "ERROR" to R.string.sev_error, "CRITICAL" to R.string.sev_critical),
+    "quality" to mapOf(
+        "VALID" to R.string.q_valid, "STALE" to R.string.q_stale, "INVALID" to R.string.q_invalid, "UNAVAILABLE" to R.string.q_unavailable,
+        "SENSOR_FAULT" to R.string.q_sensor_fault, "OUT_OF_RANGE" to R.string.q_out_of_range, "SATURATED" to R.string.q_saturated,
+    ),
+    "lock" to mapOf("OFF" to R.string.lock_off, "SET" to R.string.lock_set, "UNREADABLE" to R.string.lock_unreadable),
+    "cfg" to mapOf(
+        "CREATED" to R.string.cfg_created, "STAGED" to R.string.cfg_staged, "VALIDATED" to R.string.cfg_validated,
+        "PREPARED" to R.string.cfg_prepared, "COMMITTED" to R.string.cfg_committed, "COMPLETE" to R.string.cfg_complete,
+        "REJECTED" to R.string.cfg_rejected, "ABORTED" to R.string.cfg_aborted, "EXPIRED" to R.string.cfg_expired,
+        "ROLLBACK_REQUIRED" to R.string.cfg_rollback,
+    ),
+    "step" to mapOf(
+        "stage" to R.string.step_stage, "validate" to R.string.step_validate, "prepare" to R.string.step_prepare,
+        "commit" to R.string.step_commit, "abort" to R.string.step_abort,
+    ),
+    "field" to mapOf(
+        "service_label" to R.string.field_service_label, "short_label" to R.string.field_short_label, "radiotext" to R.string.field_radiotext,
+        "dls" to R.string.field_dls, "audio_source" to R.string.field_audio_source, "announcements" to R.string.field_announcements,
+    ),
+    "an" to mapOf(
+        "road_traffic" to R.string.an_road_traffic, "transport" to R.string.an_transport, "warning" to R.string.sev_warning,
+        "news" to R.string.an_news, "weather" to R.string.an_weather, "event" to R.string.an_event, "special_event" to R.string.an_special_event,
+        "programme_information" to R.string.an_programme_information, "sport" to R.string.an_sport, "financial" to R.string.an_financial,
+    ),
+    "type" to mapOf("NUMBER" to R.string.type_number, "TEXT" to R.string.type_text, "BOOLEAN" to R.string.type_boolean),
+)
+
+/** A code of the server in words; one this version does not know is shown as it is. */
+@Composable
+private fun said(group: String, code: String): String = CODES[group]?.get(code)?.let { stringResource(it) } ?: code
+
+@Composable
+private fun Line(label: Int, value: String) {
+    Text(stringResource(label) + ": " + value, modifier = Modifier.fillMaxWidth())
+}
+
+@Composable
+private fun Heading(label: Int) {
+    HorizontalDivider()
+    Text(stringResource(label), style = MaterialTheme.typography.titleMedium, modifier = Modifier.fillMaxWidth())
+}
+
+@Composable
+private fun Tick(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().toggleable(value = checked, role = Role.Checkbox, onValueChange = onChange),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.padding(12.dp))
+        Text(label)
+    }
+}
+
+/** Reads again while the page is on the screen. */
+@Composable
+fun StationPage(page: Page, station: StationController) {
+    val what = when (page) {
+        Page.PROGRAMME -> Data.PROGRAMME
+        Page.ALARMS -> Data.ALARMS
+        Page.SETTINGS -> Data.SETTINGS
+        Page.SYSTEM -> Data.SYSTEM
+        else -> Data.STATION
+    }
+    var now by remember { mutableStateOf(0) }
+    LaunchedEffect(what) {
+        while (true) {
+            station.refresh(what)
+            delay(PAGE_PERIOD_MS)
+            // So that a reading that gets old is shown as old also when nothing arrives.
+            now++
+        }
+    }
+    if (station.signedOut) {
+        Text(stringResource(R.string.notice_expired))
+        return
+    }
+    station.notice?.let { Text(stringResource(noticeText(it), station.detail), color = MaterialTheme.colorScheme.error) }
+    if (station.busy) Text(stringResource(R.string.working))
+    val fresh = now >= 0 && station.fresh()
+    if (!fresh) Text(stringResource(R.string.data_old), color = MaterialTheme.colorScheme.error)
+    if (station.station?.simulated == true) Text(stringResource(R.string.simulated_data))
+    when (what) {
+        Data.STATION -> StatusBody(station, fresh)
+        Data.PROGRAMME -> ProgrammeBody(station, fresh)
+        Data.ALARMS -> AlarmsBody(station, fresh)
+        Data.SETTINGS -> SettingsBody(station, fresh)
+        Data.SYSTEM -> SystemBody(station, fresh)
+    }
+}
+
+@Composable
+private fun StatusBody(station: StationController, fresh: Boolean) {
+    val state = station.station ?: return
+    var asking by remember { mutableStateOf(false) }
+    Line(R.string.health, said("health", if (fresh) state.health else "UNKNOWN"))
+    Line(R.string.tx_state, if (fresh) said("tx", state.state) else "—")
+    Line(R.string.rf_condition, said("rf", if (fresh) state.rfCondition else "UNKNOWN"))
+    Line(R.string.mute_request_title, muteWords(if (fresh) state.mute else Mute.UNKNOWN))
+    if (fresh) {
+        state.reference?.let { Line(R.string.reference, it) }
+        state.localOnly?.let { Line(R.string.local_only, said("lock", it)) }
+        if (state.blockers.isNotEmpty()) Line(R.string.blockers, state.blockers.joinToString(", "))
+    }
+    if (station.may(INHIBIT)) Button(onClick = { asking = true }) { Text(stringResource(R.string.ask_mute)) }
+    if (asking) {
+        Confirm(stringResource(R.string.ask_mute_confirm), {
+            asking = false
+            station.requestMute()
+        }, { asking = false })
+    }
+    Heading(R.string.telemetry)
+    station.readings.forEach { reading ->
+        val quality = if (!fresh && reading.quality == "VALID") "STALE" else reading.quality
+        val value = reading.value?.let { "$it ${reading.unit}" } ?: "—"
+        Text("${reading.metric}: $value (${said("quality", quality)})", modifier = Modifier.fillMaxWidth())
+    }
+    Heading(R.string.active_alarms)
+    val active = station.alarms.filter { it.active }
+    if (active.isEmpty()) Text(stringResource(R.string.no_alarms))
+    active.forEach { Text("${said("sev", it.severity)}: ${it.code}", modifier = Modifier.fillMaxWidth()) }
+}
+
+@Composable
+private fun muteWords(mute: Mute): String = stringResource(
+    when (mute) {
+        Mute.REQUESTED -> R.string.mute_requested
+        Mute.CONFIRMED -> R.string.mute_confirmed
+        Mute.UNCONFIRMED -> R.string.mute_unconfirmed
+        Mute.NO_REPORT -> R.string.mute_no_report
+        Mute.NO_TOKEN -> R.string.mute_no_token
+        Mute.REFUSED -> R.string.mute_refused
+        Mute.UNKNOWN -> R.string.mute_unknown
+    },
+)
+
+@Composable
+private fun FieldLines(fields: Fields, names: List<String>) {
+    names.forEach { name ->
+        val value = if (name == "announcements") {
+            fields.announcements.map { said("an", it) }.joinToString(", ")
+        } else {
+            fields.texts[name].orEmpty()
+        }
+        Text(said("field", name) + ": " + value.ifEmpty { "—" }, modifier = Modifier.fillMaxWidth())
+    }
+}
+
+@Composable
+private fun summary(fields: Fields): String {
+    val texts = fields.texts.map { said("field", it.key) + ": " + it.value }
+    val kinds = fields.announcements.map { said("an", it) }
+    return (texts + kinds).joinToString(" · ").ifEmpty { "—" }
+}
+
+@Composable
+private fun FieldEditor(fields: Fields, onChange: (Fields) -> Unit) {
+    TEXT_LIMITS.forEach { (name, limit) ->
+        PlainField(fields.texts[name].orEmpty(), { typed ->
+            val value = typed.take(limit)
+            onChange(fields.copy(texts = if (value.isEmpty()) fields.texts - name else fields.texts + (name to value)))
+        }, said("field", name))
+    }
+    Text(stringResource(R.string.field_announcements), modifier = Modifier.fillMaxWidth())
+    ANNOUNCEMENTS.forEach { kind ->
+        Tick(said("an", kind), kind in fields.announcements) { on ->
+            onChange(fields.copy(announcements = if (on) fields.announcements + kind else fields.announcements - kind))
+        }
+    }
+}
+
+@Composable
+private fun ProgrammeBody(station: StationController, fresh: Boolean) {
+    val programme = station.programme ?: return
+    val free = fresh && !station.busy
+    var override by remember { mutableStateOf<Fields?>(null) }
+    var minutes by remember { mutableStateOf("") }
+    // The entry being edited and the timetable it was read from.
+    var editing by remember { mutableStateOf<Pair<Timetable, Entry>?>(null) }
+    var removing by remember { mutableStateOf<Pair<Timetable, Entry>?>(null) }
+
+    val edited = editing
+    if (edited != null) {
+        val (table, entry) = edited
+        EntryEditor(entry, free, { editing = table to it }, {
+            station.save(table, entry)
+            editing = null
+        }, { editing = null })
+        return
+    }
+
+    Text(stringResource(R.string.programme_not_linked), modifier = Modifier.fillMaxWidth())
+    Line(R.string.local_time, programme.localNow + " (" + programme.zone + ")")
+    Heading(R.string.section_audio)
+    FieldLines(programme.inForce, AUDIO_FIELDS)
+    Heading(R.string.section_dab)
+    FieldLines(programme.inForce, DAB_FIELDS)
+    Heading(R.string.section_rds)
+    FieldLines(programme.inForce, RDS_FIELDS)
+
+    Heading(R.string.next_change)
+    Text(programme.nextAt?.let { it + " — " + summary(programme.next) } ?: stringResource(R.string.nothing_scheduled), modifier = Modifier.fillMaxWidth())
+
+    programme.override?.let { active ->
+        Heading(R.string.override_title)
+        Text(stringResource(R.string.override_active, active.actor, active.until ?: stringResource(R.string.until_released)))
+        if (station.may(PROGRAMME)) OutlinedButton(enabled = free, onClick = station::release) { Text(stringResource(R.string.release)) }
+    }
+    if (station.may(PROGRAMME)) {
+        val draft = override
+        if (draft == null) {
+            OutlinedButton(onClick = { override = Fields() }) { Text(stringResource(R.string.override_title)) }
+        } else {
+            Heading(R.string.override_title)
+            FieldEditor(draft) { override = it }
+            PlainField(minutes, { minutes = it.filter(Char::isDigit).take(5) }, stringResource(R.string.minutes))
+            val wrong = minutes.isNotEmpty() && minutes.toInt() !in 1..10_080
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(enabled = free && !draft.isEmpty && !wrong, onClick = {
+                    station.override(draft, minutes.toIntOrNull())
+                    override = null
+                }) { Text(stringResource(R.string.apply)) }
+                TextButton(onClick = { override = null }) { Text(stringResource(R.string.cancel)) }
+            }
+        }
+    }
+
+    Heading(R.string.preview_week)
+    if (station.preview.isEmpty()) Text(stringResource(R.string.nothing_scheduled))
+    station.preview.take(40).forEach { Text(it.local + " — " + summary(it.fields), modifier = Modifier.fillMaxWidth()) }
+
+    val table = station.timetable ?: return
+    val mayEdit = station.may(CONFIGURE)
+    if (mayEdit) OutlinedButton(onClick = { editing = table to table.defaults() }) { Text(stringResource(R.string.defaults)) }
+    listOf(WEEKLY to R.string.weekly_grid, EVENTS to R.string.one_off_events).forEach { (kind, title) ->
+        Heading(title)
+        val entries = table.entries(kind)
+        entries.forEach { entry ->
+            val days = if (kind == WEEKLY) entry.days.map { dayName(it) }.joinToString(" ") + " " else ""
+            Text(entry.name + " · " + days + entry.start + " – " + entry.end + " · " + summary(entry.fields), modifier = Modifier.fillMaxWidth())
+            if (mayEdit) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextButton(onClick = { editing = table to entry }) { Text(stringResource(R.string.edit)) }
+                    TextButton(enabled = free, onClick = { removing = table to entry }) { Text(stringResource(R.string.remove)) }
+                }
+            }
+        }
+        if (mayEdit && entries.size < ENTRIES_MAX) {
+            TextButton(onClick = {
+                editing = table to Entry(kind, kind.take(1) + "-" + newIdentifier().take(12), days = if (kind == WEEKLY) listOf(1, 2, 3, 4, 5) else emptyList())
+            }) { Text(stringResource(R.string.add)) }
+        }
+    }
+    removing?.let { (from, entry) ->
+        Confirm(stringResource(R.string.remove_confirm, entry.name), {
+            station.save(from, entry, remove = true)
+            removing = null
+        }, { removing = null })
+    }
+}
+
+@Composable
+private fun dayName(day: Int): String = stringResource(
+    listOf(R.string.day_1, R.string.day_2, R.string.day_3, R.string.day_4, R.string.day_5, R.string.day_6, R.string.day_7)[(day - 1).coerceIn(0, 6)],
+)
+
+@Composable
+private fun EntryEditor(entry: Entry, free: Boolean, onChange: (Entry) -> Unit, onSave: () -> Unit, onCancel: () -> Unit) {
+    if (entry.kind == DEFAULTS) {
+        Heading(R.string.defaults)
+        PlainField(entry.zone, { onChange(entry.copy(zone = it.take(64))) }, stringResource(R.string.time_zone))
+    } else {
+        PlainField(entry.name, { onChange(entry.copy(name = it.take(64))) }, stringResource(R.string.entry_name))
+        if (entry.kind == WEEKLY) {
+            (1..7).forEach { day ->
+                Tick(dayName(day), day in entry.days) { on -> onChange(entry.copy(days = if (on) entry.days + day else entry.days - day)) }
+            }
+        }
+        val hint = if (entry.kind == WEEKLY) "HH:MM" else "YYYY-MM-DDTHH:MM"
+        PlainField(entry.start, { onChange(entry.copy(start = it.take(16))) }, stringResource(R.string.start_time) + " (" + hint + ")")
+        PlainField(entry.end, { onChange(entry.copy(end = it.take(16))) }, stringResource(R.string.end_time) + " (" + hint + ")")
+    }
+    FieldEditor(entry.fields) { onChange(entry.copy(fields = it)) }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(enabled = free && isComplete(entry), onClick = onSave) { Text(stringResource(R.string.save)) }
+        TextButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) }
+    }
+}
+
+/** Turns the phone notices on or off; from Android 13 on the system is asked first. */
+@Composable
+private fun NoticeSwitch() {
+    val context = LocalContext.current
+    var refused by remember { mutableStateOf(false) }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        refused = !granted
+        AlarmNoticeSetting.save(context, granted)
+    }
+    Tick(stringResource(R.string.notify_alarms), AlarmNoticeSetting.on) { on ->
+        refused = false
+        if (on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            ask.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            AlarmNoticeSetting.save(context, on)
+        }
+    }
+    Text(stringResource(if (refused) R.string.notify_refused else R.string.notify_hint), modifier = Modifier.fillMaxWidth())
+}
+
+@Composable
+private fun AlarmsBody(station: StationController, fresh: Boolean) {
+    var acknowledging by remember { mutableStateOf<Alarm?>(null) }
+    var clearing by remember { mutableStateOf<Alarm?>(null) }
+    val free = fresh && !station.busy
+    NoticeSwitch()
+    listOf(true to R.string.active_alarms, false to R.string.closed_alarms).forEach { (active, title) ->
+        Heading(title)
+        val list = station.alarms.filter { it.active == active }
+        if (list.isEmpty()) Text(stringResource(R.string.no_alarms))
+        list.forEach { alarm ->
+            Column(modifier = Modifier.fillMaxWidth()) {
+                Text("${said("sev", alarm.severity)}: ${alarm.code}")
+                Text(stringResource(R.string.since, alarm.startedAt))
+                if (!alarm.active && alarm.updatedAt.isNotEmpty()) Text(stringResource(R.string.closed_at, alarm.updatedAt))
+                if (alarm.latched) Text(stringResource(R.string.latched))
+                alarm.acknowledgedBy?.let { Text(stringResource(R.string.acknowledged_by, it)) }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (alarm.acknowledgedBy == null && station.may(ACKNOWLEDGE)) {
+                        OutlinedButton(enabled = free, onClick = { acknowledging = alarm }) { Text(stringResource(R.string.acknowledge)) }
+                    }
+                    if (alarm.active && alarm.latched && station.may(CLEAR_FAULT)) {
+                        OutlinedButton(enabled = free, onClick = { clearing = alarm }) { Text(stringResource(R.string.clear_fault)) }
+                    }
+                }
+            }
+        }
+    }
+    acknowledging?.let { alarm ->
+        Confirm(stringResource(R.string.acknowledge_confirm, alarm.code), {
+            station.acknowledge(alarm)
+            acknowledging = null
+        }, { acknowledging = null })
+    }
+    clearing?.let { alarm ->
+        Confirm(stringResource(R.string.clear_fault_confirm, alarm.code), {
+            station.clearFault(alarm)
+            clearing = null
+        }, { clearing = null })
+    }
+    Heading(R.string.recent_events)
+    station.events.forEach { Text("${it.time} ${said("sev", it.severity)} ${it.type}", modifier = Modifier.fillMaxWidth()) }
+}
+
+@Composable
+private fun SettingsBody(station: StationController, fresh: Boolean) {
+    val settings = station.settings ?: return
+    val free = fresh && !station.busy
+    var rows by remember { mutableStateOf(listOf(SettingRow())) }
+    var invalid by remember { mutableStateOf(false) }
+    var committing by remember { mutableStateOf(false) }
+    Line(R.string.generation, station.station?.generation?.toString() ?: "—")
+    Heading(R.string.current_settings)
+    if (settings.isEmpty()) Text(stringResource(R.string.no_settings))
+    settings.forEach { (name, value) -> Text("$name: $value", modifier = Modifier.fillMaxWidth()) }
+    if (!station.may(CONFIGURE)) {
+        Text(stringResource(R.string.no_configure))
+        return
+    }
+    Heading(R.string.new_change)
+    Text(stringResource(R.string.change_note), modifier = Modifier.fillMaxWidth())
+    val open = station.transaction
+    if (open == null) {
+        rows.forEachIndexed { index, row ->
+            fun set(changed: SettingRow) {
+                rows = rows.mapIndexed { at, old -> if (at == index) changed else old }
+            }
+            PlainField(row.name, { set(row.copy(name = it.take(64))) }, stringResource(R.string.setting_name))
+            TextButton(onClick = { set(row.copy(type = SettingType.entries[(row.type.ordinal + 1) % SettingType.entries.size])) }) {
+                Text(stringResource(R.string.setting_type) + ": " + said("type", row.type.name))
+            }
+            PlainField(row.value, { set(row.copy(value = it.take(256))) }, stringResource(R.string.setting_value))
+            if (rows.size > 1) TextButton(onClick = { rows = rows.filterIndexed { at, _ -> at != index } }) { Text(stringResource(R.string.remove)) }
+        }
+        if (invalid) Text(stringResource(R.string.invalid_settings), color = MaterialTheme.colorScheme.error)
+        if (rows.size < SETTINGS_MAX) TextButton(onClick = { rows = rows + SettingRow() }) { Text(stringResource(R.string.add)) }
+        Button(enabled = free, onClick = { invalid = !station.create(rows) }) { Text(stringResource(R.string.create_change)) }
+        return
+    }
+    Text("${open.id}: ${said("cfg", open.state)} (${open.baseGeneration} → ${open.targetGeneration})", modifier = Modifier.fillMaxWidth())
+    open.report.forEach { (rule, result) -> Text("$rule: $result", modifier = Modifier.fillMaxWidth()) }
+    stepsFor(open.state).forEach { step ->
+        OutlinedButton(enabled = free, onClick = { if (step == "commit") committing = true else station.step(step) }) { Text(said("step", step)) }
+    }
+    if (stepsFor(open.state).isEmpty()) {
+        OutlinedButton(onClick = {
+            station.nextTransaction()
+            rows = listOf(SettingRow())
+        }) { Text(stringResource(R.string.new_change)) }
+    }
+    if (committing) {
+        Confirm(stringResource(R.string.commit_confirm), {
+            committing = false
+            station.step("commit")
+        }, { committing = false })
+    }
+}
+
+@Composable
+private fun SystemBody(station: StationController, fresh: Boolean) {
+    var restarting by remember { mutableStateOf(false) }
+    val state = station.station
+    state?.let { Line(R.string.health, said("health", if (fresh) it.health else "UNKNOWN")) }
+    station.me?.let { Text(stringResource(R.string.signed_in_as, it.actor, stringResource(roleText(it.role)))) }
+    val info = station.info
+    if (station.administrator && info != null) {
+        Heading(R.string.server_program)
+        Text(stringResource(R.string.about_version, info.version))
+        Line(R.string.platform, info.platform)
+        Line(R.string.uptime, "${info.uptimeSeconds / 86_400} d ${info.uptimeSeconds / 3600 % 24} h ${info.uptimeSeconds / 60 % 60} min")
+        Line(R.string.free_memory, "${info.freeMemory shr 20} / ${info.totalMemory shr 20} MiB")
+        info.freeDisk?.let { Line(R.string.free_disk, "${it shr 20} MiB") }
+        info.mqttConnected?.let { Line(R.string.mqtt, stringResource(if (it) R.string.connected else R.string.not_connected)) }
+        Line(R.string.active_alarms, "${info.activeAlarms} (${said("sev", "CRITICAL")}: ${info.criticalAlarms})")
+        if (info.restartAvailable) {
+            OutlinedButton(enabled = fresh && !station.busy, onClick = { restarting = true }) { Text(stringResource(R.string.restart_server)) }
+        }
+        if (restarting) {
+            Confirm(stringResource(R.string.restart_confirm), {
+                restarting = false
+                station.restart()
+            }, { restarting = false })
+        }
+        Heading(R.string.server_log)
+        station.log.asReversed().forEach { Text(it, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall) }
+    }
+    if (station.may(AUDIT)) {
+        Heading(R.string.audit_log)
+        station.audit.asReversed().forEach { Text(it, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall) }
+    }
+}

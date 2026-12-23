@@ -15,14 +15,17 @@ enum class Path { ETHERNET, SCREEN_WIFI }
 enum class PathChoice { AUTO, ETHERNET, SCREEN_WIFI }
 
 const val HTTPS_PORT = 443
+const val HTTP_PORT = 80
 
-data class Address(val host: String, val port: Int) {
-    fun url(route: String): String = "https://$host:$port$route"
+/** [secure] is https; plain http only exists for a private network address. */
+data class Address(val host: String, val port: Int, val secure: Boolean = true) {
+    fun url(route: String): String = "${if (secure) "https" else "http"}://$host:$port$route"
 }
 
 /**
- * An address as typed: `host`, `host:port` or `https://host:port`; IPv6 goes in brackets. Only HTTPS: a path,
- * a user, a query or another scheme is refused. Null when the text is not such an address.
+ * An address as typed: `host`, `host:port` or `https://host:port`; IPv6 goes in brackets. Without a scheme it is https.
+ * `http://` is accepted only for a private network IPv4 address (or localhost). A path, a user, a query or another scheme
+ * is refused. Null when the text is not such an address.
  */
 fun parseAddress(text: String): Address? {
     val typed = text.trim()
@@ -34,13 +37,15 @@ fun parseAddress(text: String): Address? {
     }
     val host = uri.host ?: return null
     val plainPath = uri.rawPath.isNullOrEmpty() || uri.rawPath == "/"
-    if (!"https".equals(uri.scheme, ignoreCase = true) || uri.rawUserInfo != null || uri.rawQuery != null || uri.rawFragment != null || !plainPath) {
+    val secure = "https".equals(uri.scheme, ignoreCase = true)
+    val plain = "http".equals(uri.scheme, ignoreCase = true) && isPrivateLanHost(host)
+    if ((!secure && !plain) || uri.rawUserInfo != null || uri.rawQuery != null || uri.rawFragment != null || !plainPath) {
         return null
     }
     // URI reports -1 for "no port", also for "host:" which was not finished.
     if (uri.port == -1 && uri.rawAuthority.endsWith(":")) return null
-    val port = if (uri.port == -1) HTTPS_PORT else uri.port
-    return if (port in 1..65535) Address(host, port) else null
+    val port = if (uri.port != -1) uri.port else if (secure) HTTPS_PORT else HTTP_PORT
+    return if (port in 1..65535) Address(host, port, secure) else null
 }
 
 /** The SHA-256 of a certificate as 64 lower-case hexadecimal digits; colons and spaces are accepted. Null when it is not one. */
@@ -59,18 +64,30 @@ data class ServerSettings(
 
 data class Endpoint(val path: Path, val address: Address, val fingerprint: String?)
 
+/** The same place for the requests of an account: a session is only ever sent back to the one that gave it. */
+fun targetOf(endpoint: Endpoint): Target = Target(endpoint.address.url(""), endpoint.fingerprint, endpoint.path.name)
+
 /**
- * The places to try, in order. A fingerprint that cannot be read leaves none, so a mistake never weakens the check.
- * The Wi-Fi of the screen has no public certificate, so it is only used with a fingerprint.
+ * The places to try, in order. A fingerprint that cannot be read leaves none, and with a fingerprint a plain http address
+ * is left out, so a mistake never weakens the check. The Wi-Fi of the screen has no public certificate, so over https it
+ * is only used with a fingerprint.
  */
 fun endpoints(settings: ServerSettings): List<Endpoint> {
     val pin = if (settings.fingerprint.isBlank()) null else parseFingerprint(settings.fingerprint) ?: return emptyList()
+    fun usable(address: Address, path: Path): Boolean =
+        if (address.secure) path == Path.ETHERNET || pin != null else pin == null
     return buildList {
         if (settings.choice != PathChoice.SCREEN_WIFI) {
-            parseAddress(settings.ethernetAddress)?.let { add(Endpoint(Path.ETHERNET, it, pin)) }
+            parseAddress(settings.ethernetAddress)?.takeIf { usable(it, Path.ETHERNET) }?.let { add(Endpoint(Path.ETHERNET, it, pin)) }
         }
-        if (settings.choice != PathChoice.ETHERNET && pin != null) {
-            parseAddress(settings.screenWifiAddress)?.let { add(Endpoint(Path.SCREEN_WIFI, it, pin)) }
+        if (settings.choice != PathChoice.ETHERNET) {
+            parseAddress(settings.screenWifiAddress)?.takeIf { usable(it, Path.SCREEN_WIFI) }?.let { add(Endpoint(Path.SCREEN_WIFI, it, pin)) }
         }
     }
 }
+
+/** Every host written in the saved servers. */
+fun hostsOf(book: ProfileBook): Set<String> = book.profiles.flatMap { profile ->
+    val settings = settingsOf(profile)
+    listOfNotNull(parseAddress(settings.ethernetAddress)?.host, parseAddress(settings.screenWifiAddress)?.host)
+}.toSet()
