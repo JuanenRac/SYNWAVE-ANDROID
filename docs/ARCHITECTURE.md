@@ -6,10 +6,6 @@ It is a client of SYNWAVE-SERVER with no access to hardware buses. Critical orde
 
 Flow: Phone (Android) -> SYNWAVE-ANDROID (client) -> SYNWAVE-SERVER (public API).
 
-## Today
-
-Server address settings over the equipment network (Ethernet) and over the Wi-Fi of the wall screen, and the connection state with the age of the last answer, over HTTPS, or plain HTTP to a private network address typed with `http://`; the connection screen itself sends no order. With an optional access token, kept in memory only, it also reads whether a request to mute was confirmed. The themes are the ones of SYNWAVE-STUDIO, with the white, silver, red and black of the logo as the main one. Eight languages and unit tests. It builds in GitHub Actions only.
-
 ## Accounts, updates and backup
 
 - Sign-in with user name, password and, when asked, a one-time code. The session token lives in memory and is only sent to the address and certificate that gave it.
@@ -33,5 +29,9 @@ When signed in, the account page can send the session to SYNWAVE-WATCH-ANDROID t
 Both applications have the identifier `es.electrohobby3d.synwave`, and the Data Layer also requires them to be signed with the same key. No release key is configured: a debug build is signed with the debug key of the computer that builds it, so the phone and watch packages must come from the same computer (or be signed afterwards with one key). The packages of two separate GitHub Actions runs have different keys and do not find each other. Both devices need Google Play services.
 
 Tried only with unit tests and a build: not with a real phone and watch.
+
+## Today
+
+Server address settings over the equipment network and over the Wi-Fi of the wall screen, over HTTPS, or plain HTTP only to a private network address, with a warning that nothing is encrypted. Sign-in with user, password and one-time code (or an access token, which only reads), with several saved servers. Pages for status, programme, alarms, settings and the server program; the role decides what is offered and every order is confirmed, among them the request to mute RF, clearing a fault, the manual override and a configuration change. None starts or enables a transmission. An administrator can handle program updates and backups, and the session can be handed to the watch. Eight languages and unit tests. Not tried on a phone or against a running server.
 
 ![Architecture](../images/architecture.svg)

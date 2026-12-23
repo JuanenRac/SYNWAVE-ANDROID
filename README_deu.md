@@ -62,7 +62,7 @@ Sie ist ein Client von SYNWAVE-SERVER ohne Zugriff auf Hardwarebusse. Kritische 
 
 ## 🔧 Was heute vorhanden ist
 
-Einstellungen der Serveradresse über das Gerätenetz (Ethernet) und über das WLAN des Wandbildschirms sowie der Verbindungszustand mit dem Alter der letzten Antwort, nur über HTTPS und ohne gesendete Befehle. Mit einem optionalen Zugriffstoken, das nur im Speicher bleibt, liest sie auch, ob eine Stummschaltanforderung bestätigt wurde. Die Themes sind die von SYNWAVE-STUDIO, mit Weiß, Silber, Rot und Schwarz des Logos als Haupt-Theme. Acht Sprachen und Unit-Tests. Gebaut wird nur in GitHub Actions.
+Einstellungen der Serveradresse über das Gerätenetz und das WLAN des Wandbildschirms, über HTTPS oder unverschlüsseltes HTTP nur zu einer Adresse im privaten Netz, mit dem Hinweis, dass nichts verschlüsselt ist. Anmeldung mit Benutzer, Passwort und Einmalcode (oder Zugriffstoken, das nur liest), mit mehreren gespeicherten Servern. Seiten für Status, Programm, Alarme, Einstellungen und das Serverprogramm; die Rolle bestimmt das Angebot und jeder Befehl wird bestätigt, darunter die Anforderung zum Stummschalten, das Löschen eines Fehlers, die manuelle Übersteuerung und eine Konfigurationsänderung. Keiner startet oder ermöglicht eine Aussendung. Ein Administrator kann Updates und Sicherungen verwalten, und die Sitzung kann an die Uhr übergeben werden. Acht Sprachen und Unit-Tests. Nicht auf einem Telefon oder gegen einen laufenden Server erprobt.
 
 ## 📸 Bildschirmfotos
 

@@ -62,7 +62,7 @@ It is a client of SYNWAVE-SERVER with no access to hardware buses. Critical orde
 
 ## 🔧 What is here today
 
-Server address settings over the equipment network (Ethernet) and over the Wi-Fi of the wall screen, and the connection state with the age of the last answer, over HTTPS only and with no order sent. With an optional access token, kept in memory only, it also reads whether a request to mute was confirmed. The themes are the ones of SYNWAVE-STUDIO, with the white, silver, red and black of the logo as the main one. Eight languages and unit tests. It builds in GitHub Actions only.
+Server address settings over the equipment network and over the Wi-Fi of the wall screen, over HTTPS, or plain HTTP only to a private network address, with a warning that nothing is encrypted. Sign-in with user, password and one-time code (or an access token, which only reads), with several saved servers. Pages for status, programme, alarms, settings and the server program; the role decides what is offered and every order is confirmed, among them the request to mute RF, clearing a fault, the manual override and a configuration change. None starts or enables a transmission. An administrator can handle program updates and backups, and the session can be handed to the watch. Eight languages and unit tests. Not tried on a phone or against a running server.
 
 ## 📸 Screenshots
 
