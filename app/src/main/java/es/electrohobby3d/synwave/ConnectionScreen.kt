@@ -54,6 +54,7 @@ private fun failureText(failure: Failure): Int = when (failure) {
     Failure.CERTIFICATE -> R.string.failure_certificate
     Failure.NOT_SYNWAVE -> R.string.failure_not_synwave
     Failure.NO_WIFI -> R.string.failure_no_wifi
+    Failure.DOWNGRADE -> R.string.failure_downgrade
 }
 
 private fun pathText(path: Path): Int = if (path == Path.ETHERNET) R.string.path_ethernet else R.string.path_screen_wifi
@@ -98,6 +99,7 @@ fun ConnectionScreen(
     val screenWifiWrong = screenWifi.isNotBlank() && parseAddress(screenWifi) == null
     val fingerprintWrong = fingerprint.isNotBlank() && parseFingerprint(fingerprint) == null
     val tokenWrong = token.isNotBlank() && !isToken(token.trim())
+    val plain = listOf(ethernet, screenWifi).mapNotNull(::parseAddress).filter { !it.secure }
 
     Column(
         modifier = Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -125,7 +127,8 @@ fun ConnectionScreen(
         AddressField(ethernet, { ethernet = it }, R.string.ethernet_address, ethernetWrong, R.string.address_wrong)
         AddressField(screenWifi, { screenWifi = it }, R.string.screen_wifi_address, screenWifiWrong, R.string.address_wrong)
         AddressField(fingerprint, { fingerprint = it }, R.string.fingerprint, fingerprintWrong, R.string.fingerprint_wrong)
-        if (screenWifi.isNotBlank() && fingerprint.isBlank()) Text(stringResource(R.string.fingerprint_needed))
+        if (parseAddress(screenWifi)?.secure == true && fingerprint.isBlank()) Text(stringResource(R.string.fingerprint_needed))
+        if (plain.isNotEmpty()) Text(stringResource(if (fingerprint.isBlank()) R.string.plain_http_warning else R.string.plain_http_fingerprint), color = MaterialTheme.colorScheme.error)
 
         SecretField(token, { token = it }, stringResource(R.string.token), stringResource(if (tokenWrong) R.string.token_wrong else R.string.token_hint), tokenWrong)
 
@@ -154,7 +157,7 @@ fun ConnectionScreen(
             },
         ) { Text(stringResource(R.string.save)) }
         ProfileRow(book, onBook)
-        Menu(account, onOpen)
+        Menu(account, account.session != null || (SessionToken.value.isNotEmpty() && endpoints(saved).isNotEmpty()), onOpen)
         ThemePicker(theme, onTheme)
     }
 }

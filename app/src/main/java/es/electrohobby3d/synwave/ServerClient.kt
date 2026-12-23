@@ -8,6 +8,7 @@ package es.electrohobby3d.synwave
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.IOException
+import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLConnection
 import javax.net.ssl.HttpsURLConnection
@@ -39,19 +40,23 @@ fun versionOfHealth(body: String): String? = try {
  * Asks the health route of one endpoint, and with a [token] also reads the transmitter. The health route gets no token,
  * and no order is ever sent. [open] lets the caller choose the network; it returns null when there is no network for that path.
  */
-fun probe(endpoint: Endpoint, token: String = "", open: (Path, URL) -> URLConnection?): Attempt {
-    var connection: HttpsURLConnection? = null
+fun probe(endpoint: Endpoint, token: String = "", memory: SchemeMemory? = null, open: (Path, URL) -> URLConnection?): Attempt {
+    var connection: HttpURLConnection? = null
+    if (!endpoint.address.secure && memory?.refusesPlain(endpoint.address.host) == true) return Attempt.Failed(Failure.DOWNGRADE)
     return try {
         val opened = open(endpoint.path, URL(endpoint.address.url("/api/health")))
             ?: return Attempt.Failed(Failure.NO_WIFI)
-        val https = opened as? HttpsURLConnection ?: return Attempt.Failed(Failure.UNREACHABLE)
+        val https = opened as? HttpURLConnection ?: return Attempt.Failed(Failure.UNREACHABLE)
+        if (endpoint.address.secure && https !is HttpsURLConnection) return Attempt.Failed(Failure.UNREACHABLE)
         connection = https
         https.connectTimeout = TIMEOUT_MS
         https.readTimeout = TIMEOUT_MS
         https.instanceFollowRedirects = false
         https.useCaches = false
-        endpoint.fingerprint?.let { pin(https, it) }
-        if (https.responseCode != 200) return Attempt.Failed(Failure.NOT_SYNWAVE)
+        if (https is HttpsURLConnection) endpoint.fingerprint?.let { pin(https, it) }
+        val status = https.responseCode
+        if (endpoint.address.secure) memory?.sawHttps(endpoint.address.host)
+        if (status != 200) return Attempt.Failed(Failure.NOT_SYNWAVE)
         versionOfHealth(bodyOf(https, ANSWER_MAX))
             ?.let { Attempt.Ok(Answer(endpoint.path, it, readMute(endpoint, token, open))) }
             ?: Attempt.Failed(Failure.NOT_SYNWAVE)
@@ -66,7 +71,7 @@ fun probe(endpoint: Endpoint, token: String = "", open: (Path, URL) -> URLConnec
     }
 }
 
-private fun bodyOf(connection: HttpsURLConnection, limit: Int): String {
+private fun bodyOf(connection: HttpURLConnection, limit: Int): String {
     val buffer = ByteArray(limit)
     var length = 0
     connection.inputStream.use { input ->
@@ -83,15 +88,16 @@ private fun bodyOf(connection: HttpsURLConnection, limit: Int): String {
 private fun readMute(endpoint: Endpoint, token: String, open: (Path, URL) -> URLConnection?): Mute {
     if (token.isEmpty()) return Mute.NO_TOKEN
     if (!isToken(token)) return Mute.REFUSED
-    var connection: HttpsURLConnection? = null
+    var connection: HttpURLConnection? = null
     return try {
-        val https = open(endpoint.path, URL(endpoint.address.url("/api/v1/transmitter"))) as? HttpsURLConnection ?: return Mute.UNKNOWN
+        val https = open(endpoint.path, URL(endpoint.address.url("/api/v1/transmitter"))) as? HttpURLConnection ?: return Mute.UNKNOWN
+        if (endpoint.address.secure && https !is HttpsURLConnection) return Mute.UNKNOWN
         connection = https
         https.connectTimeout = TIMEOUT_MS
         https.readTimeout = TIMEOUT_MS
         https.instanceFollowRedirects = false
         https.useCaches = false
-        endpoint.fingerprint?.let { pin(https, it) }
+        if (https is HttpsURLConnection) endpoint.fingerprint?.let { pin(https, it) }
         https.setRequestProperty("Authorization", "Bearer $token")
         when (https.responseCode) {
             200 -> muteOfTransmitter(bodyOf(https, TRANSMITTER_MAX))

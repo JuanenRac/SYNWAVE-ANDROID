@@ -20,6 +20,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -39,12 +40,30 @@ private const val LOCAL_NETWORK_SDK = 37
 
 /** One for the whole run, so turning the phone does not sign out. */
 private var sharedAccount: AccountController? = null
+private var sharedStation: StationController? = null
+
+private fun schemesOf(context: Context): SchemeMemory {
+    val preferences = context.applicationContext.getSharedPreferences("schemes", Context.MODE_PRIVATE)
+    return SchemeMemory(
+        { preferences.getStringSet("https", emptySet()).orEmpty().toSet() },
+        { preferences.edit().putStringSet("https", it).apply() },
+    )
+}
+
+private fun httpOf(context: Context): Http {
+    val app = context.applicationContext
+    return Http(schemesOf(app)) { target, url -> openOn(app, Path.valueOf(target.network), url) }
+}
+
+private fun controllerOf(context: Context, account: AccountController): StationController =
+    sharedStation ?: StationController(StationApi(httpOf(context)), Executors.newCachedThreadPool(), SystemClock::elapsedRealtime, account::drop)
+        .also { sharedStation = it }
 
 private fun accountOf(context: Context): AccountController {
     sharedAccount?.let { return it }
     val app = context.applicationContext
     return AccountController(
-        SynwaveApi(Http { target, url -> openOn(app, Path.valueOf(target.network), url) }),
+        SynwaveApi(httpOf(app)),
         CredentialVault(PreferencesStore(app.getSharedPreferences("sign_in", Context.MODE_PRIVATE)), KeystoreBox("synwave-sign-in")),
         Executors.newSingleThreadExecutor(),
     ).also {
@@ -58,6 +77,8 @@ class MainActivity : ComponentActivity() {
     private var book by mutableStateOf(ProfileBook())
     private val settings get() = settingsOf(book.current)
     private lateinit var account: AccountController
+    private lateinit var station: StationController
+    private lateinit var schemes: SchemeMemory
     private var now by mutableLongStateOf(0L)
     private var localNetworkDenied by mutableStateOf(false)
     private var themeSetting by mutableStateOf(DEFAULT_THEME)
@@ -71,6 +92,8 @@ class MainActivity : ComponentActivity() {
         val store = SettingsStore(this)
         book = store.loadBook()
         account = accountOf(this)
+        station = controllerOf(this, account)
+        schemes = schemesOf(this)
         themeSetting = store.loadTheme()
         setContent {
             val theme = resolveTheme(themeSetting, isSystemInDarkTheme())
@@ -102,6 +125,7 @@ class MainActivity : ComponentActivity() {
                             },
                             onBook = { changed ->
                                 store.saveBook(changed)
+                                if (changed.profiles.size < book.profiles.size || changed == ProfileBook()) schemes.forget(hostsOf(book) - hostsOf(changed))
                                 // In this order, so no attempt with the old settings is taken for one with the new ones.
                                 book = changed
                                 tracker.reset()
@@ -112,7 +136,12 @@ class MainActivity : ComponentActivity() {
                             onOpen = { page = it },
                         )
                     } else {
-                        SubPage(page, account, endpoints(settings).map(::targetOf)) { page = Page.MAIN }
+                        val places = endpoints(settings).map(::targetOf)
+                        // The address that last answered; a typed token is only for reading.
+                        val last = tracker.view(places.isNotEmpty(), now).path
+                        val access = accessOf(account.session, SessionToken.value, places.firstOrNull { it.network == last?.name } ?: places.firstOrNull())
+                        SideEffect { station.use(access) }
+                        SubPage(page, account, places, station) { page = Page.MAIN }
                     }
                 }
             }
@@ -151,7 +180,7 @@ class MainActivity : ComponentActivity() {
             probeAll(places) { place ->
                 // The session goes only to the place that gave it; anywhere else gets the token typed for reading.
                 val session = account.session?.takeIf { it.target == targetOf(place) }
-                val answer = probe(place, session?.token ?: SessionToken.value) { path, url -> openOn(this, path, url) }
+                val answer = probe(place, session?.token ?: SessionToken.value, schemes) { path, url -> openOn(this, path, url) }
                 if (session != null && answer is Attempt.Ok && answer.answer.mute == Mute.REFUSED && account.session === session) account.drop()
                 answer
             }

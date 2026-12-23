@@ -3,12 +3,13 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
-// Requests over HTTPS with the certificate of the equipment, when one is given.
+// Requests over HTTPS with the certificate of the equipment, when one is given. Plain http goes only to a private address.
 package es.electrohobby3d.synwave
 
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
+import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLConnection
 import java.security.MessageDigest
@@ -27,7 +28,7 @@ data class Target(val base: String, val pin: String? = null, val network: String
 typealias Opener = (Target, URL) -> URLConnection?
 
 /** Why there is no answer. */
-enum class Lost { UNREACHABLE, CERTIFICATE, NO_NETWORK, TOO_LARGE }
+enum class Lost { UNREACHABLE, CERTIFICATE, NO_NETWORK, TOO_LARGE, DOWNGRADE }
 
 sealed interface Reply {
     data class Got(val status: Int, val body: String) : Reply
@@ -74,8 +75,8 @@ internal fun pin(connection: HttpsURLConnection, pin: String) {
 private const val CONNECT_MS = 4_000
 private const val JSON_TYPE = "application/json"
 
-/** One request over HTTPS. No redirect is followed, so a secret never goes anywhere but to the address it was meant for. */
-class Http(private val open: Opener) {
+/** One request. No redirect is followed, so a secret never goes anywhere but to the address it was meant for. */
+class Http(private val memory: SchemeMemory? = null, private val open: Opener) {
     fun send(
         target: Target,
         method: String,
@@ -86,16 +87,23 @@ class Http(private val open: Opener) {
         limit: Int = 65_536,
         readMs: Int = 15_000,
     ): Reply {
-        var connection: HttpsURLConnection? = null
+        var connection: HttpURLConnection? = null
         return try {
-            val opened = open(target, URL(target.base + route)) ?: return Reply.None(Lost.NO_NETWORK)
-            val https = opened as? HttpsURLConnection ?: return Reply.None(Lost.UNREACHABLE)
+            val url = URL(target.base + route)
+            val secure = url.protocol == "https"
+            if (!secure) {
+                if (target.pin != null || !isPrivateLanHost(url.host)) return Reply.None(Lost.CERTIFICATE)
+                if (memory?.refusesPlain(url.host) == true) return Reply.None(Lost.DOWNGRADE)
+            }
+            val opened = open(target, url) ?: return Reply.None(Lost.NO_NETWORK)
+            val https = opened as? HttpURLConnection ?: return Reply.None(Lost.UNREACHABLE)
+            if (secure && https !is HttpsURLConnection) return Reply.None(Lost.UNREACHABLE)
             connection = https
             https.connectTimeout = CONNECT_MS
             https.readTimeout = readMs
             https.instanceFollowRedirects = false
             https.useCaches = false
-            target.pin?.let { pin(https, it) }
+            if (https is HttpsURLConnection) target.pin?.let { pin(https, it) }
             https.requestMethod = method
             if (bearer != null) https.setRequestProperty("Authorization", "Bearer $bearer")
             headers.forEach { (name, value) -> https.setRequestProperty(name, value) }
@@ -107,6 +115,7 @@ class Http(private val open: Opener) {
                 payload.stream().use { input -> https.outputStream.use { input.copyTo(it) } }
             }
             val status = https.responseCode
+            if (secure) memory?.sawHttps(url.host)
             val body = (if (status < 400) https.inputStream else https.errorStream)?.use { readUpTo(it, limit) } ?: ""
             if (body == null) Reply.None(Lost.TOO_LARGE) else Reply.Got(status, body)
         } catch (_: SSLException) {

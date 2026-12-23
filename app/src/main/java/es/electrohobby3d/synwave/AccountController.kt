@@ -14,7 +14,7 @@ import java.util.concurrent.Executor
 /** What the last action ended in. [detail] is the short reason the server gave, when it gave one. */
 enum class Notice {
     CODE_REQUIRED, WRONG_LOGIN, TOO_MANY, NO_ACCOUNTS, UNEXPECTED, EXPIRED, FORBIDDEN, REFUSED, UNREACHABLE, CERTIFICATE, NO_NETWORK, TOO_LARGE,
-    UP_TO_DATE, PLAN_READY, STARTED,
+    UP_TO_DATE, PLAN_READY, STARTED, DOWNGRADE, DONE, NOT_OFFERED,
 }
 
 /**
@@ -196,5 +196,6 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
         Lost.CERTIFICATE -> Notice.CERTIFICATE
         Lost.NO_NETWORK -> Notice.NO_NETWORK
         Lost.TOO_LARGE -> Notice.TOO_LARGE
+        Lost.DOWNGRADE -> Notice.DOWNGRADE
     }
 }
