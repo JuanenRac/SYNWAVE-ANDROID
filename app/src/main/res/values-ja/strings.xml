@@ -90,6 +90,8 @@
     <string name="plan">準備完了：%1$s %2$s → %3$s</string>
     <string name="install">インストール</string>
     <string name="install_confirm">%1$s %2$s をインストールしますか？サーバーが再起動します。</string>
+    <string name="install_again">もう一度確認：%1$s %2$s をインストールします。送信機はその後もミュートのままです。</string>
+    <string name="roll_back_again">もう一度確認：%1$s を前のバージョンに戻します。送信機はその後もミュートのままです。</string>
     <string name="not_installable">このパッケージはスマートフォンからはインストールできません。</string>
     <string name="last_update">前回の更新：%1$s</string>
     <string name="choose_package">パッケージファイルを選択</string>

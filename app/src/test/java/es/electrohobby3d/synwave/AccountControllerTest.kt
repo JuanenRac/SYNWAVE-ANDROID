@@ -36,6 +36,9 @@ private class Fake(var role: String) : ServerApi {
     var login: Login? = null
     var status = UpdateStatus(true, github = true, upload = true, programs = listOf(Program("server", "0.0.1", false)))
     var answer: Answered<Unit> = Answered.Ok(Unit)
+
+    /** What a first step answers; null is a server that acts on it. */
+    var confirmation: String? = null
     val asked = mutableListOf<String>()
 
     override fun rights(role: String) = if (role == "boss") Right.entries.toSet() else emptySet()
@@ -51,13 +54,18 @@ private class Fake(var role: String) : ServerApi {
         asked.add("check $component")
         return Answered.Ok(Checked.UP_TO_DATE)
     }
-    override fun install(session: Session, plan: Plan): Answered<Unit> {
-        asked.add("install ${plan.id}")
-        return answer
-    }
-    override fun rollback(session: Session, component: String): Answered<Unit> {
-        asked.add("rollback $component")
-        return answer
+    override fun install(session: Session, plan: Plan, confirmation: String?) = ordered("install ${plan.id}", confirmation)
+    override fun rollback(session: Session, component: String, confirmation: String?) = ordered("rollback $component", confirmation)
+
+    private fun ordered(what: String, given: String?): Answered<String?> {
+        asked.add(if (given == null) what else "$what $given")
+        return when (val said = answer) {
+            is Answered.Ok -> Answered.Ok(if (given == null) confirmation else null)
+            is Answered.Expired -> said
+            is Answered.Forbidden -> said
+            is Answered.Refused -> said
+            is Answered.None -> said
+        }
     }
     override fun upload(session: Session, upload: Upload) = answer
     override fun backup(session: Session, passphrase: String): Answered<String> = Answered.Ok("{}")
@@ -121,6 +129,27 @@ class AccountControllerTest {
         account.install()
         assertEquals("install p1", api.asked.last())
         assertEquals(Notice.STARTED, account.notice)
+    }
+
+    @Test
+    fun anOrderIsSentAgainOnlyWhenConfirmedAgain() {
+        val api = Fake("boss")
+        api.confirmation = "c1"
+        val account = controller(api)
+        account.signIn(TARGET, "maria", "a long password", "", false)
+        api.status = api.status.copy(plan = Plan("p1", "server", "0.0.2", "0.0.1", true))
+        account.refreshUpdates()
+        account.install()
+        assertEquals("c1", account.order?.confirmation)
+        assertNull(account.notice)
+        account.dropOrder()
+        account.confirmOrder()
+        assertEquals("install p1", api.asked.last())
+        account.install()
+        account.confirmOrder()
+        assertEquals("install p1 c1", api.asked.last())
+        assertEquals(Notice.STARTED, account.notice)
+        assertNull(account.order)
     }
 
     @Test

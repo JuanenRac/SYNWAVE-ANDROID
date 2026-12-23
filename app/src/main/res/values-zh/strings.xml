@@ -90,6 +90,8 @@
     <string name="plan">已就绪：%1$s 从 %2$s 到 %3$s</string>
     <string name="install">安装</string>
     <string name="install_confirm">安装 %1$s %2$s？安装时服务器会重启。</string>
+    <string name="install_again">再次确认：安装 %1$s %2$s。之后发射机保持静音。</string>
+    <string name="roll_back_again">再次确认：将 %1$s 恢复到上一版本。之后发射机保持静音。</string>
     <string name="not_installable">此软件包不能从手机安装。</string>
     <string name="last_update">上次更新：%1$s</string>
     <string name="choose_package">选择软件包文件</string>

@@ -90,6 +90,8 @@
     <string name="plan">Pronto: %1$s de %2$s para %3$s</string>
     <string name="install">Instalar</string>
     <string name="install_confirm">Instalar %1$s %2$s? O servidor reinicia durante a instalação.</string>
+    <string name="install_again">Confirme novamente: instalar %1$s %2$s. O emissor continua silenciado depois.</string>
+    <string name="roll_back_again">Confirme novamente: voltar à versão anterior de %1$s. O emissor continua silenciado depois.</string>
     <string name="not_installable">Este pacote não se instala a partir do telemóvel.</string>
     <string name="last_update">Última atualização: %1$s</string>
     <string name="choose_package">Escolher ficheiro do pacote</string>

@@ -63,6 +63,9 @@ data class UpdateStatus(
 
 enum class Checked { PLAN_READY, UP_TO_DATE }
 
+/** An installation ([plan]) or a return ([plan] null) that the server has heard once and waits to hear again. */
+data class Order(val component: String, val plan: Plan?, val confirmation: String)
+
 /** A package and its signature as chosen on the phone. */
 class Upload(val component: String, val fileName: String, val signature: String, val length: Long, val stream: () -> java.io.InputStream)
 
@@ -86,9 +89,14 @@ interface ServerApi {
 
     fun check(session: Session, component: String): Answered<Checked>
 
-    fun install(session: Session, plan: Plan): Answered<Unit>
+    /**
+     * The two steps of an installation. Without [confirmation] nothing changes and the answer is the identifier to
+     * repeat the order with; null means the order was taken.
+     */
+    fun install(session: Session, plan: Plan, confirmation: String? = null): Answered<String?>
 
-    fun rollback(session: Session, component: String): Answered<Unit>
+    /** Going back, in the same two steps as [install]. */
+    fun rollback(session: Session, component: String, confirmation: String? = null): Answered<String?>
 
     fun upload(session: Session, upload: Upload): Answered<Unit>
 

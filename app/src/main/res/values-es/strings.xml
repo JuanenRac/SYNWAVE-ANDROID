@@ -90,6 +90,8 @@
     <string name="plan">Preparado: %1$s de %2$s a %3$s</string>
     <string name="install">Instalar</string>
     <string name="install_confirm">¿Instalar %1$s %2$s? El servidor se reinicia al hacerlo.</string>
+    <string name="install_again">Confirma otra vez: instalar %1$s %2$s. El transmisor sigue silenciado después.</string>
+    <string name="roll_back_again">Confirma otra vez: volver a la versión anterior de %1$s. El transmisor sigue silenciado después.</string>
     <string name="not_installable">Este paquete no se instala desde el móvil.</string>
     <string name="last_update">Última actualización: %1$s</string>
     <string name="choose_package">Elegir archivo de paquete</string>

@@ -90,6 +90,8 @@
     <string name="plan">Prêt : %1$s de %2$s à %3$s</string>
     <string name="install">Installer</string>
     <string name="install_confirm">Installer %1$s %2$s ? Le serveur redémarre pendant l\'opération.</string>
+    <string name="install_again">Confirmez de nouveau : installer %1$s %2$s. L\'émetteur reste coupé ensuite.</string>
+    <string name="roll_back_again">Confirmez de nouveau : revenir à la version précédente de %1$s. L\'émetteur reste coupé ensuite.</string>
     <string name="not_installable">Ce paquet ne s\'installe pas depuis le téléphone.</string>
     <string name="last_update">Dernière mise à jour : %1$s</string>
     <string name="choose_package">Choisir un fichier de paquet</string>
