@@ -92,6 +92,8 @@
     <string name="plan">Ready: %1$s %2$s to %3$s</string>
     <string name="install">Install</string>
     <string name="install_confirm">Install %1$s %2$s? The server restarts while it does.</string>
+    <string name="install_again">Confirm again: install %1$s %2$s. The transmitter stays muted afterwards.</string>
+    <string name="roll_back_again">Confirm again: go back to the previous version of %1$s. The transmitter stays muted afterwards.</string>
     <string name="not_installable">This package is not installed from the phone.</string>
     <string name="last_update">Last update: %1$s</string>
     <string name="choose_package">Choose a package file</string>

@@ -56,7 +56,12 @@ internal fun statusOf(data: JSONObject): UpdateStatus {
 }
 
 class SynwaveApi(private val http: Http) : ServerApi {
-    override fun rights(role: String): Set<Right> = if (role == "administrator") Right.entries.toSet() else emptySet()
+    override fun rights(role: String): Set<Right> = when (role) {
+        "administrator" -> Right.entries.toSet()
+        // The technician looks after the programs, not after the accounts and their copy.
+        "service" -> setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES, Right.INSTALL_UPDATES)
+        else -> emptySet()
+    }
 
     override fun login(target: Target, user: String, password: String, code: String): Login {
         val body = JSONObject().put("user", user).put("password", password)
@@ -86,11 +91,17 @@ class SynwaveApi(private val http: Http) : ServerApi {
             if (it.optJSONObject("plan")?.optString("change") == "same") Checked.UP_TO_DATE else Checked.PLAN_READY
         }
 
-    override fun install(session: Session, plan: Plan): Answered<Unit> =
-        call(session, "POST", "$UPDATE/install", Payload.json(JSONObject().put("plan_id", plan.id).put("confirm", true).toString())) {}
+    override fun install(session: Session, plan: Plan, confirmation: String?): Answered<String?> =
+        order(session, "install", JSONObject().put("plan_id", plan.id), confirmation)
 
-    override fun rollback(session: Session, component: String): Answered<Unit> =
-        call(session, "POST", "$UPDATE/rollback", Payload.json(JSONObject().put("component", component).put("confirm", true).toString())) {}
+    override fun rollback(session: Session, component: String, confirmation: String?): Answered<String?> =
+        order(session, "rollback", JSONObject().put("component", component), confirmation)
+
+    private fun order(session: Session, action: String, body: JSONObject, confirmation: String?): Answered<String?> {
+        body.put("confirm", true)
+        if (confirmation != null) body.put("confirmation", confirmation)
+        return call(session, "POST", "$UPDATE/$action", Payload.json(body.toString())) { it.optJSONObject("confirmation")?.text("id") }
+    }
 
     override fun upload(session: Session, upload: Upload): Answered<Unit> = call(
         session, "POST", "$UPDATE/upload", Payload("application/octet-stream", upload.length, upload.stream),

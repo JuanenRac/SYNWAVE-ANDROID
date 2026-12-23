@@ -90,6 +90,8 @@
     <string name="plan">Bereit: %1$s von %2$s auf %3$s</string>
     <string name="install">Installieren</string>
     <string name="install_confirm">%1$s %2$s installieren? Der Server startet dabei neu.</string>
+    <string name="install_again">Noch einmal bestätigen: %1$s %2$s installieren. Der Sender bleibt danach stummgeschaltet.</string>
+    <string name="roll_back_again">Noch einmal bestätigen: zur vorherigen Version von %1$s zurückkehren. Der Sender bleibt danach stummgeschaltet.</string>
     <string name="not_installable">Dieses Paket wird nicht vom Telefon installiert.</string>
     <string name="last_update">Letzte Aktualisierung: %1$s</string>
     <string name="choose_package">Paketdatei wählen</string>

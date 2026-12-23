@@ -297,6 +297,11 @@ private fun UpdatesPage(account: AccountController) {
             }, { installing = false })
         }
     }
+    account.order?.let { order ->
+        val again = order.plan?.let { stringResource(R.string.install_again, it.component, it.version) }
+            ?: stringResource(R.string.roll_back_again, order.component)
+        Confirm(again, { account.confirmOrder() }, { account.dropOrder() })
+    }
     status.report?.let { Text(stringResource(R.string.last_update, it)) }
     if (mayInstall && status.upload) PackageUpload(account, free)
 }

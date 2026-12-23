@@ -33,6 +33,10 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
     var updates by mutableStateOf<UpdateStatus?>(null)
         private set
 
+    /** An order the server waits to hear a second time. */
+    var order by mutableStateOf<Order?>(null)
+        private set
+
     /** A backup received and not yet saved to a file. */
     var backup by mutableStateOf<String?>(null)
         private set
@@ -97,6 +101,7 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
         epoch++
         session = null
         updates = null
+        order = null
         backup = null
         busy = false
         clearNotice()
@@ -139,12 +144,33 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
     fun install() {
         val plan = updates?.plan ?: return
         if (Right.INSTALL_UPDATES !in rights || !plan.installable) return
-        asked({ api.install(it, plan) }) { refreshUpdates(Notice.STARTED) }
+        order = null
+        asked({ api.install(it, plan) }) { heard(plan.component, plan, it) }
     }
 
     fun rollback(component: String) {
         if (Right.INSTALL_UPDATES !in rights || updates?.programs?.any { it.id == component && it.canRestore } != true) return
-        asked({ api.rollback(it, component) }) { refreshUpdates(Notice.STARTED) }
+        order = null
+        asked({ api.rollback(it, component) }) { heard(component, null, it) }
+    }
+
+    private fun heard(component: String, plan: Plan?, confirmation: String?) {
+        if (confirmation == null) refreshUpdates(Notice.STARTED) else order = Order(component, plan, confirmation)
+    }
+
+    /** The second step. It is sent once: after a refusal the order starts again from the first one. */
+    fun confirmOrder() {
+        val waiting = order ?: return
+        if (busy || Right.INSTALL_UPDATES !in rights) return
+        order = null
+        asked({
+            if (waiting.plan == null) api.rollback(it, waiting.component, waiting.confirmation)
+            else api.install(it, waiting.plan, waiting.confirmation)
+        }) { refreshUpdates(Notice.STARTED) }
+    }
+
+    fun dropOrder() {
+        order = null
     }
 
     fun upload(upload: Upload) {

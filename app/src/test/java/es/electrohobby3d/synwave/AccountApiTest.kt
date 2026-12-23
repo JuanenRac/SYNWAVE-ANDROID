@@ -17,9 +17,10 @@ class AccountApiTest {
     private val session = Session(Target("https://192.0.2.10:443"), "t", "maria", "administrator", false)
 
     @Test
-    fun onlyAnAdministratorUpdatesAndBacksUp() {
+    fun whoUpdatesAndWhoBacksUp() {
         assertEquals(Right.entries.toSet(), api.rights("administrator"))
-        listOf("viewer", "operator", "engineer", "service", "").forEach { assertTrue(it, api.rights(it).isEmpty()) }
+        assertEquals(setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES, Right.INSTALL_UPDATES), api.rights("service"))
+        listOf("viewer", "operator", "engineer", "").forEach { assertTrue(it, api.rights(it).isEmpty()) }
     }
 
     @Test
