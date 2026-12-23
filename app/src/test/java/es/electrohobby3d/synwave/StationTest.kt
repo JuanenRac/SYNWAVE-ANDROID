@@ -21,8 +21,12 @@ private class FakeApi(var role: String = "operator", var permissions: String = "
     val sent = mutableListOf<Command>()
     var restarts = 0
     var alarmList = "[]"
+    var check: Answered<Envelope>? = null
+    val asked = mutableListOf<String>()
 
     override fun read(target: Target, bearer: String, route: String): Answered<Envelope> {
+        asked.add(route)
+        if (route == "/api/v1/audit/verify") check?.let { return it }
         val data = when (route) {
             "/api/v1/me" -> """{"actor":"maria","role":"$role","permissions":$permissions}"""
             "/api/v1/system" -> """{"health":"ONLINE","config_generation":4,"simulated":true,"transmitter":{"state":"STOPPED","rf_condition":"MUTED"}}"""
@@ -83,6 +87,30 @@ class StationTest {
         assertEquals(Attempt.Failed(Failure.DOWNGRADE), probe(Endpoint(Path.ETHERNET, Address("192.168.0.5", 80, false), null), memory = memory) { _, _ -> null })
         memory.forget(setOf("192.168.0.5"))
         assertFalse(memory.refusesPlain("192.168.0.5"))
+    }
+
+    @Test
+    fun anAuditorAsksOnlyForTheAudit() {
+        val api = FakeApi(AUDITOR, """["audit"]""")
+        val controller = controller(api)
+        assertTrue(controller.auditOnly)
+        controller.refresh(Data.SYSTEM)
+        controller.watchAlarms()
+        assertEquals(listOf("/api/v1/me", "/api/v1/audit/events", "/api/v1/audit/verify"), api.asked)
+        api.check = Answered.Ok(Envelope(JSONObject("""{"intact":false,"entries":4,"unsealed":1,"broken_at":2}"""), "boot"))
+        controller.refresh(Data.SYSTEM)
+        assertEquals(AuditCheck(intact = false, entries = 4, unsealed = 1, brokenAt = 2), controller.auditCheck)
+        api.check = Answered.Refused("NOT_FOUND")
+        controller.refresh(Data.SYSTEM)
+        assertNull(controller.auditCheck)
+        assertTrue(controller.auditUnchecked)
+        assertNull(controller.notice)
+    }
+
+    @Test
+    fun aCheckThatSaysNothingIsNotIntact() {
+        assertEquals(AuditCheck(intact = false, entries = 0, unsealed = 0, brokenAt = null), auditCheckOf(JSONObject("{}")))
+        assertTrue("SIGNAL_READY" in TX_CONDITIONS)
     }
 
     @Test

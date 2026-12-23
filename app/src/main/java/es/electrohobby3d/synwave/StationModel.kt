@@ -18,6 +18,15 @@ const val CLEAR_FAULT = "clear_fault"
 const val AUDIT = "audit"
 const val PROGRAMME = "programme"
 
+/** The role that reads the audit and nothing else: the transmitter and every other route are closed to it. */
+const val AUDITOR = "auditor"
+
+/** The conditions to transmit, in the order of the contract; the server sends those not met. */
+val TX_CONDITIONS = listOf(
+    "TX_REQUEST", "SYSTEM_READY", "CONFIG_VALID", "SIGNAL_READY", "FPGA_READY", "DAC_READY", "CLOCKS_VALID", "REFERENCE_OK", "PA_READY",
+    "COOLING_OK", "RF_PATH_VALID", "WATCHDOG_OK", "INTERLOCK_OK", "NO_LATCHED_FAULT",
+)
+
 val ANNOUNCEMENTS = listOf(
     "road_traffic", "transport", "warning", "news", "weather", "event", "special_event", "programme_information", "sport", "financial",
 )
@@ -314,6 +323,14 @@ fun linesOf(data: JSONObject): List<String> = data.optJSONArray("entries").map {
 fun auditOf(data: JSONObject): List<String> = data.optJSONArray("entries").map {
     "${it.optString("timestamp_utc")} ${it.optString("actor")} ${it.optString("action")} ${it.optString("target")} ${it.optString("outcome")}"
 }
+
+/** Where the hash chain of the audit breaks; [brokenAt] counts lines from 0. */
+data class AuditCheck(val intact: Boolean, val entries: Int, val unsealed: Int, val brokenAt: Int?)
+
+/** An answer that does not say the chain is intact is not taken as intact. */
+fun auditCheckOf(data: JSONObject): AuditCheck = AuditCheck(
+    data.optBoolean("intact"), data.optInt("entries"), data.optInt("unsealed"), if (data.isNull("broken_at")) null else data.optInt("broken_at"),
+)
 
 /** The short reason of a refusal: the code, the reason and what holds it back, as far as the server said. */
 fun refusalOf(body: String): String {

@@ -12,6 +12,8 @@ All notable changes to this project are documented here.
 
 - Manual workflow `APK build (manual)` (`.github/workflows/apk-build.yml`): builds the release APK unsigned, twice, with `SHA256SUMS`, a build manifest and a build provenance attestation. No signing key is in the workflow; the APK is signed on the maintainer's machine. It creates no release.
 - Closed alarms show when they closed, and can be acknowledged after closing.
+- The role `auditor`: signed in with it, the application offers the system page only, reads nothing but the audit and keeps the session although the transmitter is closed to it.
+- The audit log says whether its hash chain is intact or at which line it breaks (`GET /api/v1/audit/verify`); an older server is told as such. The transmit conditions not met, `SIGNAL_READY` among them, are shown in words. Eight languages and tests.
 - Optional phone notices of new error and critical alarms in eight languages, off by default and only while the application is open. Not tried on a device.
 
 ### Fixed

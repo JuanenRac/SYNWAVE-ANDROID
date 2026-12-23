@@ -65,6 +65,12 @@ class StationController(
         private set
     var audit by mutableStateOf<List<String>>(emptyList())
         private set
+    var auditCheck by mutableStateOf<AuditCheck?>(null)
+        private set
+
+    /** True when the server has no check of the audit chain. */
+    var auditUnchecked by mutableStateOf(false)
+        private set
     var notice by mutableStateOf<Notice?>(null)
         private set
     var detail by mutableStateOf("")
@@ -104,6 +110,8 @@ class StationController(
         info = null
         log = emptyList()
         audit = emptyList()
+        auditCheck = null
+        auditUnchecked = false
         busy = false
         reading = false
         txnId = newTxnId()
@@ -120,6 +128,9 @@ class StationController(
         val who = me ?: return false
         return permission in who.permissions && (permission == READ || access?.signedIn == true)
     }
+
+    /** The account reads the audit and may not read the status. */
+    val auditOnly: Boolean get() = me?.permissions?.let { AUDIT in it && READ !in it } == true
 
     /** The server program is only for a signed in administrator. */
     val administrator: Boolean get() = access?.signedIn == true && me?.role == "administrator"
@@ -186,7 +197,7 @@ class StationController(
         val mine: Int
         synchronized(this) {
             at = access ?: return
-            if (watching) return
+            if (watching || auditOnly) return
             watching = true
             mine = epoch
         }
@@ -206,7 +217,30 @@ class StationController(
         alarmsRead = true
     }
 
+    private fun readAudit(at: Access, mine: Int) {
+        if (!may(AUDIT) || mine != epoch) return
+        get(at, mine, "/api/v1/audit/events") { audit = auditOf(it.data).takeLast(100) }
+        val answered = api.read(at.target, at.bearer, "/api/v1/audit/verify")
+        if (answered is Answered.Refused && answered.reason == "NOT_FOUND") {
+            synchronized(this) {
+                if (mine == epoch) {
+                    auditCheck = null
+                    auditUnchecked = true
+                }
+            }
+        } else {
+            done(mine, answered) {
+                auditCheck = auditCheckOf(it.data)
+                auditUnchecked = false
+            }
+        }
+    }
+
     private fun load(at: Access, mine: Int, what: Data) {
+        if (auditOnly) {
+            if (what == Data.SYSTEM) readAudit(at, mine)
+            return
+        }
         val alive = get(at, mine, "/api/v1/system") {
             station = stationOf(it.data)
             stationAt = clock()
@@ -244,7 +278,7 @@ class StationController(
                     get(at, mine, "/api/admin/system") { info = systemInfoOf(it.data) }
                     get(at, mine, "/api/admin/system/logs") { log = linesOf(it.data).takeLast(100) }
                 }
-                if (may(AUDIT)) get(at, mine, "/api/v1/audit/events") { audit = auditOf(it.data).takeLast(100) }
+                readAudit(at, mine)
             }
         }
     }
