@@ -62,7 +62,7 @@ SYNWAVE è un progetto di trasmettitore ed eccitatore digitale FM (87-108 MHz) e
 
 ## 🔧 Cosa c'è oggi
 
-Impostazioni dell'indirizzo del server tramite la rete dell'apparato (Ethernet) e tramite il Wi-Fi dello schermo a parete, e stato della connessione con l'età dell'ultima risposta, solo su HTTPS e senza inviare comandi. Con un token di accesso facoltativo, tenuto solo in memoria, legge anche se una richiesta di silenziamento è stata confermata. I temi sono quelli di SYNWAVE-STUDIO, con il bianco, argento, rosso e nero del logo come principale. Otto lingue e test unitari. Si compila solo in GitHub Actions.
+Impostazioni dell'indirizzo del server sulla rete dell'apparato e sul Wi-Fi dello schermo a parete, in HTTPS, o in HTTP in chiaro solo verso un indirizzo di rete privata, con l'avviso che nulla è cifrato. Accesso con utente, password e codice monouso (o un token di accesso, di sola lettura), con più server salvati. Pagine di stato, programmazione, allarmi, impostazioni e programma del server; il ruolo decide cosa è offerto e ogni comando è confermato, tra cui la richiesta di silenziare la RF, la cancellazione di un guasto, la forzatura manuale e una modifica di configurazione. Nessuno avvia né abilita una trasmissione. Un amministratore può gestire aggiornamenti e backup, e la sessione si può passare all'orologio. Otto lingue e test unitari. Non provata su un telefono né con un server in funzione. Gli allarmi chiusi mostrano quando si sono chiusi, e si possono attivare avvisi sul telefono per i nuovi allarmi gravi mentre l'app è aperta.
 
 ## 📸 Schermate
 

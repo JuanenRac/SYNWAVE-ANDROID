@@ -62,7 +62,7 @@ C'est un client de SYNWAVE-SERVER sans accès aux bus matériels. Les ordres cri
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Réglage de l'adresse du serveur par le réseau de l'équipement (Ethernet) et par le Wi-Fi de l'écran mural, et état de la connexion avec l'âge de la dernière réponse, uniquement en HTTPS et sans envoyer d'ordre. Avec un jeton d'accès facultatif, gardé seulement en mémoire, elle lit aussi si une demande de coupure a été confirmée. Les thèmes sont ceux de SYNWAVE-STUDIO, le principal reprenant le blanc, l'argent, le rouge et le noir du logo. Huit langues et des tests unitaires. Compilation uniquement dans GitHub Actions.
+Réglages de l'adresse du serveur par le réseau de l'équipement et par le Wi-Fi de l'écran mural, en HTTPS, ou en HTTP non chiffré seulement vers une adresse de réseau privé, avec un avertissement que rien n'est chiffré. Connexion avec utilisateur, mot de passe et code à usage unique (ou un jeton d'accès, en lecture seule), avec plusieurs serveurs enregistrés. Pages d'état, de programmation, d'alarmes, de réglages et du programme serveur ; le rôle décide de ce qui est proposé et chaque ordre est confirmé, dont la demande de coupure RF, l'effacement d'un défaut, le forçage manuel et un changement de configuration. Aucun ne lance ni n'autorise une émission. Un administrateur peut gérer les mises à jour et les sauvegardes, et la session peut être transmise à la montre. Huit langues et tests unitaires. Pas essayée sur un téléphone ni avec un serveur en marche. Les alarmes closes indiquent quand elles se sont terminées, et des avis sur le téléphone pour les nouvelles alarmes graves peuvent être activés tant que l'application est ouverte.
 
 ## 📸 Captures d'écran
 
