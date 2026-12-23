@@ -6,6 +6,11 @@
 // Status, programme, alarms, settings and system. Every state is told in words.
 package es.electrohobby3d.synwave
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,6 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -337,11 +343,34 @@ private fun EntryEditor(entry: Entry, free: Boolean, onChange: (Entry) -> Unit, 
     }
 }
 
+/** Turns the phone notices on or off; from Android 13 on the system is asked first. */
+@Composable
+private fun NoticeSwitch() {
+    val context = LocalContext.current
+    var refused by remember { mutableStateOf(false) }
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        refused = !granted
+        AlarmNoticeSetting.save(context, granted)
+    }
+    Tick(stringResource(R.string.notify_alarms), AlarmNoticeSetting.on) { on ->
+        refused = false
+        if (on && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            ask.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            AlarmNoticeSetting.save(context, on)
+        }
+    }
+    Text(stringResource(if (refused) R.string.notify_refused else R.string.notify_hint), modifier = Modifier.fillMaxWidth())
+}
+
 @Composable
 private fun AlarmsBody(station: StationController, fresh: Boolean) {
     var acknowledging by remember { mutableStateOf<Alarm?>(null) }
     var clearing by remember { mutableStateOf<Alarm?>(null) }
     val free = fresh && !station.busy
+    NoticeSwitch()
     listOf(true to R.string.active_alarms, false to R.string.closed_alarms).forEach { (active, title) ->
         Heading(title)
         val list = station.alarms.filter { it.active == active }
@@ -350,10 +379,11 @@ private fun AlarmsBody(station: StationController, fresh: Boolean) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text("${said("sev", alarm.severity)}: ${alarm.code}")
                 Text(stringResource(R.string.since, alarm.startedAt))
+                if (!alarm.active && alarm.updatedAt.isNotEmpty()) Text(stringResource(R.string.closed_at, alarm.updatedAt))
                 if (alarm.latched) Text(stringResource(R.string.latched))
                 alarm.acknowledgedBy?.let { Text(stringResource(R.string.acknowledged_by, it)) }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (alarm.active && alarm.acknowledgedBy == null && station.may(ACKNOWLEDGE)) {
+                    if (alarm.acknowledgedBy == null && station.may(ACKNOWLEDGE)) {
                         OutlinedButton(enabled = free, onClick = { acknowledging = alarm }) { Text(stringResource(R.string.acknowledge)) }
                     }
                     if (alarm.active && alarm.latched && station.may(CLEAR_FAULT)) {

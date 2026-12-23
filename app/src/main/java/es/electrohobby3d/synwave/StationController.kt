@@ -46,6 +46,9 @@ class StationController(
         private set
     var events by mutableStateOf<List<Event>>(emptyList())
         private set
+    /** False until the alarms of the current server have been read. */
+    var alarmsRead by mutableStateOf(false)
+        private set
     var programme by mutableStateOf<Programme?>(null)
         private set
     var preview by mutableStateOf<List<Change>>(emptyList())
@@ -75,6 +78,7 @@ class StationController(
     @Volatile
     private var epoch = 0
     private var reading = false
+    private var watching = false
 
     private fun newTxnId() = "android-" + newIdentifier().take(16)
 
@@ -89,6 +93,8 @@ class StationController(
         stationAt = null
         readings = emptyList()
         alarms = emptyList()
+        alarmsRead = false
+        watching = false
         events = emptyList()
         programme = null
         preview = emptyList()
@@ -174,6 +180,32 @@ class StationController(
         }
     }
 
+    /** Reads only the alarms, for the notices. A failure says nothing: the pages tell what cannot be reached. */
+    fun watchAlarms() {
+        val at: Access
+        val mine: Int
+        synchronized(this) {
+            at = access ?: return
+            if (watching) return
+            watching = true
+            mine = epoch
+        }
+        work.execute {
+            val answered = runCatching { api.read(at.target, at.bearer, "/api/v1/alarms") }.getOrNull()
+            synchronized(this) {
+                if (mine == epoch) {
+                    if (answered is Answered.Ok) keepAlarms(answered.value)
+                    watching = false
+                }
+            }
+        }
+    }
+
+    private fun keepAlarms(envelope: Envelope) {
+        alarms = alarmsOf(envelope.data)
+        alarmsRead = true
+    }
+
     private fun load(at: Access, mine: Int, what: Data) {
         val alive = get(at, mine, "/api/v1/system") {
             station = stationOf(it.data)
@@ -185,7 +217,7 @@ class StationController(
         when (what) {
             Data.STATION -> {
                 get(at, mine, "/api/v1/telemetry") { readings = readingsOf(it.data) }
-                get(at, mine, "/api/v1/alarms") { alarms = alarmsOf(it.data) }
+                get(at, mine, "/api/v1/alarms") { keepAlarms(it) }
             }
             Data.PROGRAMME -> {
                 get(at, mine, "/api/v1/programme") { programme = programmeOf(it.data) }
@@ -195,7 +227,7 @@ class StationController(
             Data.ALARMS -> {
                 var boot = ""
                 get(at, mine, "/api/v1/alarms") {
-                    alarms = alarmsOf(it.data)
+                    keepAlarms(it)
                     boot = it.bootId
                 }
                 if (boot.isNotEmpty()) {
@@ -243,7 +275,7 @@ class StationController(
     fun requestMute() = order(muteCommand(), INHIBIT, Data.STATION, urgent = true)
 
     fun acknowledge(alarm: Alarm) {
-        if (alarm.active && alarm.acknowledgedBy == null) order(acknowledgeCommand(alarm.id), ACKNOWLEDGE, Data.ALARMS)
+        if (alarm.acknowledgedBy == null) order(acknowledgeCommand(alarm.id), ACKNOWLEDGE, Data.ALARMS)
     }
 
     fun clearFault(alarm: Alarm) {

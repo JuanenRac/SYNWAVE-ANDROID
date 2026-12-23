@@ -4,13 +4,15 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
-### Changed
+### Documentation
 
-- README (eight languages) brought up to date from the shared sources: what is here today and the features row of the status table now say what is in the repository.
+- The screenshots of the README files are taken again on the emulator, with the current first screen (server name and choice of server).
 
 ### Added
 
 - Manual workflow `APK build (manual)` (`.github/workflows/apk-build.yml`): builds the release APK unsigned, twice, with `SHA256SUMS`, a build manifest and a build provenance attestation. No signing key is in the workflow; the APK is signed on the maintainer's machine. It creates no release.
+- Closed alarms show when they closed, and can be acknowledged after closing.
+- Optional phone notices of new error and critical alarms in eight languages, off by default and only while the application is open. Not tried on a device.
 
 ### Fixed
 
