@@ -300,4 +300,10 @@
     <string name="step_prepare">Prepare</string>
     <string name="step_commit">Commit</string>
     <string name="step_abort">Abort</string>
+    <string name="closed_at">Closed: %1$s</string>
+    <string name="notify_alarms">Notify me of new alarms</string>
+    <string name="notify_hint">A notice for each new error or critical alarm, only while the application is open and connected.</string>
+    <string name="notify_refused">Notices are not allowed. Allow them in the settings of the phone.</string>
+    <string name="notice_title">SYNWAVE alarm</string>
+    <string name="notice_channel">Alarms</string>
 </resources>

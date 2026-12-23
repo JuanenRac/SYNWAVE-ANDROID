@@ -7,6 +7,8 @@ All notable changes to this project are documented here.
 ### Added
 
 - Manual workflow `APK build (manual)` (`.github/workflows/apk-build.yml`): builds the release APK unsigned, twice, with `SHA256SUMS`, a build manifest and a build provenance attestation. No signing key is in the workflow; the APK is signed on the maintainer's machine. It creates no release.
+- Closed alarms show when they closed, and can be acknowledged after closing.
+- Optional phone notices of new error and critical alarms in eight languages, off by default and only while the application is open. Not tried on a device.
 
 ### Fixed
 

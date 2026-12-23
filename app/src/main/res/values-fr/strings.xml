@@ -298,4 +298,10 @@
     <string name="step_prepare">Préparer</string>
     <string name="step_commit">Appliquer</string>
     <string name="step_abort">Abandonner</string>
+    <string name="closed_at">Fermée : %1$s</string>
+    <string name="notify_alarms">M\'avertir des nouvelles alarmes</string>
+    <string name="notify_hint">Un avis par nouvelle alarme d\'erreur ou critique, seulement tant que l\'application est ouverte et connectée.</string>
+    <string name="notify_refused">Les avis ne sont pas autorisés. Autorisez-les dans les réglages du téléphone.</string>
+    <string name="notice_title">Alarme SYNWAVE</string>
+    <string name="notice_channel">Alarmes</string>
 </resources>

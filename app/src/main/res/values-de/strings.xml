@@ -298,4 +298,10 @@
     <string name="step_prepare">Vorbereiten</string>
     <string name="step_commit">Übernehmen</string>
     <string name="step_abort">Abbrechen</string>
+    <string name="closed_at">Geschlossen: %1$s</string>
+    <string name="notify_alarms">Bei neuen Alarmen benachrichtigen</string>
+    <string name="notify_hint">Eine Meldung je neuem Fehler- oder kritischem Alarm, nur solange die App offen und verbunden ist.</string>
+    <string name="notify_refused">Benachrichtigungen sind nicht erlaubt. Erlauben Sie sie in den Einstellungen des Telefons.</string>
+    <string name="notice_title">SYNWAVE-Alarm</string>
+    <string name="notice_channel">Alarme</string>
 </resources>

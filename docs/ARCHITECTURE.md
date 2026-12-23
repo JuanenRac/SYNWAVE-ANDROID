@@ -20,7 +20,7 @@ Server address settings over the equipment network (Ethernet) and over the Wi-Fi
 
 ## Station pages
 
-Status, programme, alarms, settings and system read `/api/v1` (and `/api/admin/system` for an administrator) again every three seconds while the page is open. What is offered comes from the permissions of `GET /api/v1/me`; the server decides again on every request. With a typed token instead of a session they only read. Orders are sent once, never queued, and need a reading no older than ten seconds, except the request to mute. No order starts or enables a transmission. User administration, passwords and the second factor, restoring a backup and the diagnostics file are left to SYNWAVE-STUDIO.
+Status, programme, alarms, settings and system read `/api/v1` (and `/api/admin/system` for an administrator) again every three seconds while the page is open. What is offered comes from the permissions of `GET /api/v1/me`; the server decides again on every request. With a typed token instead of a session they only read. Orders are sent once, never queued, and need a reading no older than ten seconds, except the request to mute. No order starts or enables a transmission. Phone notices of new error and critical alarms are off until asked for on the alarms page; while the application is on screen the alarms are read every ten seconds, and nothing runs in the background. A notice with no application open needs the signed webhook of SYNWAVE-SERVER. User administration, passwords and the second factor, restoring a backup and the diagnostics file are left to SYNWAVE-STUDIO.
 
 The server has no DAB, RDS or audio readings yet: the application shows the programme information (labels, texts, audio source and announcements), which is not linked to an encoder.
 
