@@ -17,6 +17,7 @@ fun roleText(role: String): Int = when (role) {
     "engineer" -> R.string.role_engineer
     "service" -> R.string.role_service
     "administrator" -> R.string.role_administrator
+    "auditor" -> R.string.role_auditor
     else -> R.string.role_unknown
 }
 

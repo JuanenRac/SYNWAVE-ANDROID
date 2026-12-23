@@ -166,13 +166,15 @@ fun Menu(account: AccountController, canRead: Boolean, onOpen: (Page) -> Unit) {
         val session = account.session
         if (session != null) Text(stringResource(R.string.signed_in_as, session.name, stringResource(roleText(session.role))))
         if (canRead) {
-            listOf(
+            // An auditor has only the audit, which is on the system page.
+            val pages = listOf(
                 Page.STATUS to R.string.page_status,
                 Page.PROGRAMME to R.string.page_programme,
                 Page.ALARMS to R.string.page_alarms,
                 Page.SETTINGS to R.string.page_settings,
                 Page.SYSTEM to R.string.page_system,
-            ).forEach { (page, label) -> OutlinedButton(onClick = { onOpen(page) }) { Text(stringResource(label)) } }
+            )
+            pages.filter { session?.role != AUDITOR || it.first == Page.SYSTEM }.forEach { (page, label) -> OutlinedButton(onClick = { onOpen(page) }) { Text(stringResource(label)) } }
         }
         OutlinedButton(onClick = { onOpen(Page.ACCOUNT) }) { Text(stringResource(if (session == null) R.string.sign_in else R.string.account)) }
         if (Right.SEE_UPDATES in rights) OutlinedButton(onClick = { onOpen(Page.UPDATES) }) { Text(stringResource(R.string.updates)) }

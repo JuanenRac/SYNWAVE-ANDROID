@@ -20,7 +20,7 @@ class AccountApiTest {
     fun whoUpdatesAndWhoBacksUp() {
         assertEquals(Right.entries.toSet(), api.rights("administrator"))
         assertEquals(setOf(Right.SEE_UPDATES, Right.CHECK_UPDATES, Right.INSTALL_UPDATES), api.rights("service"))
-        listOf("viewer", "operator", "engineer", "").forEach { assertTrue(it, api.rights(it).isEmpty()) }
+        listOf("viewer", "operator", "engineer", AUDITOR, "").forEach { assertTrue(it, api.rights(it).isEmpty()) }
     }
 
     @Test

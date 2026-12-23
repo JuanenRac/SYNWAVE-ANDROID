@@ -79,6 +79,13 @@ private val CODES = mapOf(
         "news" to R.string.an_news, "weather" to R.string.an_weather, "event" to R.string.an_event, "special_event" to R.string.an_special_event,
         "programme_information" to R.string.an_programme_information, "sport" to R.string.an_sport, "financial" to R.string.an_financial,
     ),
+    "cond" to mapOf(
+        "TX_REQUEST" to R.string.cond_tx_request, "SYSTEM_READY" to R.string.cond_system_ready, "CONFIG_VALID" to R.string.cond_config_valid,
+        "SIGNAL_READY" to R.string.cond_signal_ready, "FPGA_READY" to R.string.cond_fpga_ready, "DAC_READY" to R.string.cond_dac_ready,
+        "CLOCKS_VALID" to R.string.cond_clocks_valid, "REFERENCE_OK" to R.string.cond_reference_ok, "PA_READY" to R.string.cond_pa_ready,
+        "COOLING_OK" to R.string.cond_cooling_ok, "RF_PATH_VALID" to R.string.cond_rf_path_valid, "WATCHDOG_OK" to R.string.cond_watchdog_ok,
+        "INTERLOCK_OK" to R.string.cond_interlock_ok, "NO_LATCHED_FAULT" to R.string.cond_no_latched_fault,
+    ),
     "type" to mapOf("NUMBER" to R.string.type_number, "TEXT" to R.string.type_text, "BOOLEAN" to R.string.type_boolean),
 )
 
@@ -134,7 +141,8 @@ fun StationPage(page: Page, station: StationController) {
     station.notice?.let { Text(stringResource(noticeText(it), station.detail), color = MaterialTheme.colorScheme.error) }
     if (station.busy) Text(stringResource(R.string.working))
     val fresh = now >= 0 && station.fresh()
-    if (!fresh) Text(stringResource(R.string.data_old), color = MaterialTheme.colorScheme.error)
+    // An auditor gets no status, so none is called old.
+    if (!fresh && !station.auditOnly) Text(stringResource(R.string.data_old), color = MaterialTheme.colorScheme.error)
     if (station.station?.simulated == true) Text(stringResource(R.string.simulated_data))
     when (what) {
         Data.STATION -> StatusBody(station, fresh)
@@ -156,7 +164,11 @@ private fun StatusBody(station: StationController, fresh: Boolean) {
     if (fresh) {
         state.reference?.let { Line(R.string.reference, it) }
         state.localOnly?.let { Line(R.string.local_only, said("lock", it)) }
-        if (state.blockers.isNotEmpty()) Line(R.string.blockers, state.blockers.joinToString(", "))
+        if (state.blockers.isNotEmpty()) {
+            // The words are looked up first: joinToString does not take a composable.
+            val words = state.blockers.map { said("cond", it) }
+            Line(R.string.blockers, words.joinToString(", "))
+        }
     }
     if (station.may(INHIBIT)) Button(onClick = { asking = true }) { Text(stringResource(R.string.ask_mute)) }
     if (asking) {
@@ -493,6 +505,15 @@ private fun SystemBody(station: StationController, fresh: Boolean) {
     }
     if (station.may(AUDIT)) {
         Heading(R.string.audit_log)
+        if (station.auditUnchecked) Text(stringResource(R.string.audit_no_check))
+        station.auditCheck?.let { check ->
+            if (check.intact) {
+                Text(stringResource(R.string.audit_intact))
+            } else {
+                Text(stringResource(R.string.audit_broken, check.brokenAt?.let { (it + 1).toString() } ?: "—"), color = MaterialTheme.colorScheme.error)
+            }
+            Text(stringResource(R.string.audit_counts, check.entries, check.unsealed))
+        }
         station.audit.asReversed().forEach { Text(it, modifier = Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall) }
     }
 }

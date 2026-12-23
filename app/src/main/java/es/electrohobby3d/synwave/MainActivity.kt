@@ -196,7 +196,9 @@ class MainActivity : ComponentActivity() {
             probeAll(places) { place ->
                 // The session goes only to the place that gave it; anywhere else gets the token typed for reading.
                 val session = account.session?.takeIf { it.target == targetOf(place) }
-                val answer = probe(place, session?.token ?: SessionToken.value, schemes) { path, url -> openOn(this, path, url) }
+                // The transmitter is closed to an auditor: asked with that token, the refusal would end the session.
+                val bearer = if (session?.role == AUDITOR) "" else session?.token ?: SessionToken.value
+                val answer = probe(place, bearer, schemes) { path, url -> openOn(this, path, url) }
                 if (session != null && answer is Attempt.Ok && answer.answer.mute == Mute.REFUSED && account.session === session) account.drop()
                 answer
             }
