@@ -47,7 +47,10 @@ private fun accountOf(context: Context): AccountController {
         SynwaveApi(Http { target, url -> openOn(app, Path.valueOf(target.network), url) }),
         CredentialVault(PreferencesStore(app.getSharedPreferences("sign_in", Context.MODE_PRIVATE)), KeystoreBox("synwave-sign-in")),
         Executors.newSingleThreadExecutor(),
-    ).also { sharedAccount = it }
+    ).also {
+        it.watch = HandoffController(WearGateway(app), Executors.newSingleThreadExecutor(), System::currentTimeMillis)
+        sharedAccount = it
+    }
 }
 
 class MainActivity : ComponentActivity() {

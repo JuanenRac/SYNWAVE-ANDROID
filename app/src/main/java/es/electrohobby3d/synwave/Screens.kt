@@ -214,6 +214,7 @@ private fun AccountPage(account: AccountController, targets: List<Target>) {
         Text(session.target.base)
         Text(stringResource(if (session.twoFactor) R.string.two_factor_on else R.string.two_factor_off))
         session.recoveryLeft?.let { Text(stringResource(R.string.recovery_codes_left, it)) }
+        account.watch?.let { WatchSection(it, session) }
         Button(onClick = account::signOut) { Text(stringResource(R.string.sign_out)) }
         return
     }

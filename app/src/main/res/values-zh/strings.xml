@@ -138,4 +138,13 @@
     <string name="role_administrator">管理员</string>
     <string name="help_roles">角色：查看者、操作员、工程师和维护人员可读取。只有管理员能看到更新和备份。</string>
     <string name="recovery_codes_left">已使用一个恢复码。剩余：%1$d</string>
+    <string name="watch_send">将此会话发送到手表</string>
+    <string name="watch_looking">正在查找手表…</string>
+    <string name="watch_confirm">%1$s 将收到地址 %2$s、证书指纹和此会话（绝不包含密码），并在您退出登录之前以您的身份读取服务器。</string>
+    <string name="watch_sending">正在发送到手表…</string>
+    <string name="watch_sent">手表已收到会话</string>
+    <string name="watch_failed">手表未保存会话</string>
+    <string name="watch_none">附近没有装有本应用的手表</string>
+    <string name="watch_unavailable">此手机无法与手表通信（Google Play 服务）</string>
+    <string name="watch_needs_fingerprint">要将会话发送到手表，请保存服务器的证书指纹并重新登录</string>
 </resources>

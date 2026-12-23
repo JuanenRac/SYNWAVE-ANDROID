@@ -138,4 +138,13 @@
     <string name="role_administrator">amministratore</string>
     <string name="help_roles">Ruoli: osservatore, operatore, ingegnere e assistenza leggono. Solo un amministratore vede aggiornamenti e backup.</string>
     <string name="recovery_codes_left">È stato usato un codice di recupero. Rimasti: %1$d</string>
+    <string name="watch_send">Invia questa sessione all\'orologio</string>
+    <string name="watch_looking">Ricerca dell\'orologio…</string>
+    <string name="watch_confirm">%1$s riceverà l\'indirizzo %2$s, l\'impronta del certificato e questa sessione (mai la password) e leggerà il server a tuo nome finché non esci.</string>
+    <string name="watch_sending">Invio all\'orologio…</string>
+    <string name="watch_sent">L\'orologio ha la sessione</string>
+    <string name="watch_failed">L\'orologio non ha conservato la sessione</string>
+    <string name="watch_none">Nessun orologio con l\'app a portata</string>
+    <string name="watch_unavailable">Questo telefono non può comunicare con gli orologi (Google Play Services)</string>
+    <string name="watch_needs_fingerprint">Per inviare la sessione all\'orologio, salva l\'impronta del certificato del server ed accedi di nuovo</string>
 </resources>

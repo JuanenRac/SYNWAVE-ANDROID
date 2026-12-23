@@ -138,4 +138,13 @@
     <string name="role_administrator">管理者</string>
     <string name="help_roles">役割：閲覧者、オペレーター、エンジニア、サービス担当は参照できます。更新とバックアップは管理者のみに表示されます。</string>
     <string name="recovery_codes_left">リカバリーコードを使用しました。残り：%1$d</string>
+    <string name="watch_send">このセッションを時計に送る</string>
+    <string name="watch_looking">時計を探しています…</string>
+    <string name="watch_confirm">%1$s にアドレス %2$s、証明書のフィンガープリント、このセッションを送ります（パスワードは送りません）。サインアウトするまで、時計はあなたとしてサーバーを読み取ります。</string>
+    <string name="watch_sending">時計に送信しています…</string>
+    <string name="watch_sent">時計がセッションを受け取りました</string>
+    <string name="watch_failed">時計はセッションを保存しませんでした</string>
+    <string name="watch_none">アプリを入れた時計が近くにありません</string>
+    <string name="watch_unavailable">この電話は時計と通信できません（Google Play 開発者サービス）</string>
+    <string name="watch_needs_fingerprint">時計にセッションを送るには、サーバー証明書のフィンガープリントを保存してから、もう一度サインインしてください</string>
 </resources>

@@ -22,6 +22,9 @@ enum class Notice {
  * remembered sign-in, and only when the person asked. An answer that arrives after signing out is dropped.
  */
 class AccountController(private val api: ServerApi, private val vault: CredentialVault, private val work: Executor) {
+    /** Null where there is no watch to hand the session to. */
+    var watch: HandoffController? = null
+
     var session by mutableStateOf<Session?>(null)
         private set
     var busy by mutableStateOf(false)
@@ -99,6 +102,7 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
     @Synchronized
     fun drop() {
         epoch++
+        if (session != null) watch?.ended()
         session = null
         updates = null
         order = null
