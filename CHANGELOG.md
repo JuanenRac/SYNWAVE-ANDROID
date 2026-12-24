@@ -9,6 +9,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- README (eight languages): the quick facts give the number of automated tests.
 - The test run names every test in its log.
 
 ## [0.0.1] - Live readings, inputs and the emission page

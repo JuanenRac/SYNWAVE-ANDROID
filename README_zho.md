@@ -45,6 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | 技术栈 | Kotlin, Jetpack Compose |
 | 目标环境 | Android 手机和平板 |
 | 许可证 | GPL-3.0-or-later |
+| 测试 | 84 (`gradle test`) |
 
 ## 📡 项目简介
 

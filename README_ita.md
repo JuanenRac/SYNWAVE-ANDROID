@@ -45,6 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Tecnologie | Kotlin, Jetpack Compose |
 | Destinazione | Telefoni e tablet Android |
 | Licenza | GPL-3.0-or-later |
+| Test | 84 (`gradle test`) |
 
 ## 📡 Che cos'è
 
