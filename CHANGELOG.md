@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Status page: without the time reference, whoever may arm can renew the time left, for FM only, after a confirmation, in the eight languages. The server refuses it while DAB is enabled; nothing is armed or transmitted. It needs a server with that route.
+
 ## [0.0.1] - Live readings, inputs and the emission page
 
 - Repository skeleton: Jetpack Compose application that shows it is not connected, in eight languages; unit test.

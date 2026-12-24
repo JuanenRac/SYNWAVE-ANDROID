@@ -384,4 +384,6 @@
     <string name="cst_tx_active">送信中</string>
     <string name="cst_fault_latched">故障ラッチ</string>
     <string name="cst_recovery_check">復旧確認中</string>
+    <string name="holdover_renew">猶予を更新（FM のみ）</string>
+    <string name="holdover_renew_confirm">基準なしの新しい猶予を始めますか。FM のみです。アームも送信もしません。DAB が有効な間は拒否されます。</string>
 </resources>

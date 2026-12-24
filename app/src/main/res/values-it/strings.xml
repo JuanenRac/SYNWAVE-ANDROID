@@ -384,4 +384,6 @@
     <string name="cst_tx_active">In onda</string>
     <string name="cst_fault_latched">Guasto bloccato</string>
     <string name="cst_recovery_check">Controllo di ripristino</string>
+    <string name="holdover_renew">Rinnova il tempo (solo FM)</string>
+    <string name="holdover_renew_confirm">Iniziare un nuovo periodo senza riferimento? Solo FM. Non arma e non trasmette nulla. Rifiutato se il DAB è attivo.</string>
 </resources>

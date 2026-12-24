@@ -386,4 +386,6 @@
     <string name="cst_tx_active">On air</string>
     <string name="cst_fault_latched">Latched fault</string>
     <string name="cst_recovery_check">Recovery check</string>
+    <string name="holdover_renew">Renew the time (FM only)</string>
+    <string name="holdover_renew_confirm">Start a new period without a reference? FM only. It arms and transmits nothing. Refused while DAB is enabled.</string>
 </resources>

@@ -473,6 +473,11 @@ class StationController(
     /** Asks to mute. It can only take RF away. */
     fun requestMute() = order(muteCommand(), INHIBIT, Data.STATION, urgent = true)
 
+    /** The order of a person, once confirmed. The server refuses it while a DAB channel is enabled. */
+    fun renewHoldover() {
+        if (station?.referenceLost == true) order(renewHoldoverCommand(), ARM, Data.STATION)
+    }
+
     fun acknowledge(alarm: Alarm) {
         if (alarm.acknowledgedBy == null) order(acknowledgeCommand(alarm.id), ACKNOWLEDGE, Data.ALARMS)
     }

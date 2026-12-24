@@ -384,4 +384,6 @@
     <string name="cst_tx_active">À l\'antenne</string>
     <string name="cst_fault_latched">Défaut verrouillé</string>
     <string name="cst_recovery_check">Contrôle de reprise</string>
+    <string name="holdover_renew">Renouveler le délai (FM seule)</string>
+    <string name="holdover_renew_confirm">Commencer un nouveau délai sans référence ? FM seule. Cela n\'arme et n\'émet rien. Refusé tant que le DAB est activé.</string>
 </resources>

@@ -384,4 +384,6 @@
     <string name="cst_tx_active">正在发射</string>
     <string name="cst_fault_latched">故障锁定</string>
     <string name="cst_recovery_check">恢复检查</string>
+    <string name="holdover_renew">延长时限（仅限 FM）</string>
+    <string name="holdover_renew_confirm">是否开始一个新的无基准时限？仅限 FM。不会解锁，也不会发射。DAB 启用时会被拒绝。</string>
 </resources>

@@ -171,6 +171,7 @@ fun StationPage(page: Page, station: StationController) {
 private fun StatusBody(station: StationController, fresh: Boolean) {
     val state = station.station ?: return
     var asking by remember { mutableStateOf(false) }
+    var renewing by remember { mutableStateOf(false) }
     Line(R.string.health, said("health", if (fresh) state.health else "UNKNOWN"))
     // The canonical state is the one to show; an older server only has the other.
     val words = if (state.canonical.isEmpty()) said("tx", state.state) else said("cst", state.canonical)
@@ -184,6 +185,15 @@ private fun StatusBody(station: StationController, fresh: Boolean) {
             // The words are looked up first: joinToString does not take a composable.
             val words = state.blockers.map { said("cond", it) }
             Line(R.string.blockers, words.joinToString(", "))
+        }
+    }
+    if (fresh && state.referenceLost && station.may(ARM)) {
+        Button(onClick = { renewing = true }) { Text(stringResource(R.string.holdover_renew)) }
+        if (renewing) {
+            Confirm(stringResource(R.string.holdover_renew_confirm), {
+                renewing = false
+                station.renewHoldover()
+            }, { renewing = false })
         }
     }
     if (station.may(INHIBIT)) Button(onClick = { asking = true }) { Text(stringResource(R.string.ask_mute)) }
