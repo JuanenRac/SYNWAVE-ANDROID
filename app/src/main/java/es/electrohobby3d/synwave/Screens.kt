@@ -53,7 +53,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 
-enum class Page { MAIN, ACCOUNT, UPDATES, BACKUP, HELP, ABOUT, STATUS, PROGRAMME, ALARMS, SETTINGS, SYSTEM }
+enum class Page { MAIN, ACCOUNT, UPDATES, BACKUP, HELP, ABOUT, STATUS, BROADCAST, PROGRAMME, ALARMS, SETTINGS, SYSTEM }
 
 internal fun noticeText(notice: Notice): Int = when (notice) {
     Notice.CODE_REQUIRED -> R.string.notice_code_required
@@ -169,6 +169,7 @@ fun Menu(account: AccountController, canRead: Boolean, onOpen: (Page) -> Unit) {
             // An auditor has only the audit, which is on the system page.
             val pages = listOf(
                 Page.STATUS to R.string.page_status,
+                Page.BROADCAST to R.string.page_broadcast,
                 Page.PROGRAMME to R.string.page_programme,
                 Page.ALARMS to R.string.page_alarms,
                 Page.SETTINGS to R.string.page_settings,
@@ -195,35 +196,48 @@ fun SubPage(page: Page, account: AccountController, targets: List<Target>, stati
         onBack()
     }
     BackHandler(onBack = back)
-    Column(
-        modifier = Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        TextButton(onClick = back) { Text(stringResource(R.string.back)) }
-        val title = when (page) {
-            Page.ACCOUNT -> R.string.account
-            Page.UPDATES -> R.string.updates
-            Page.BACKUP -> R.string.backup
-            Page.HELP -> R.string.help
-            Page.STATUS -> R.string.page_status
-            Page.PROGRAMME -> R.string.page_programme
-            Page.ALARMS -> R.string.page_alarms
-            Page.SETTINGS -> R.string.page_settings
-            Page.SYSTEM -> R.string.page_system
-            else -> R.string.about
+    // The stop button is under the scrolling part: always on the broadcast page, and on the others while there is something to stop.
+    val stationPage = page in setOf(Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM)
+    Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+        Column(
+            modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            SubPageBody(page, account, targets, station, back)
         }
-        Text(stringResource(title), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
-        account.notice?.let { Text(stringResource(noticeText(it), account.detail)) }
-        if (account.busy) Text(stringResource(R.string.working))
-        when (page) {
-            Page.ACCOUNT -> AccountPage(account, targets)
-            Page.UPDATES -> UpdatesPage(account)
-            Page.BACKUP -> BackupPage(account)
-            Page.HELP -> HelpPage()
-            Page.STATUS, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM -> StationPage(page, station)
-            else -> AboutPage()
+        if (page == Page.BROADCAST || (stationPage && station.air.live)) {
+            Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) { StopBar(station) }
         }
+    }
+}
+
+@Composable
+private fun SubPageBody(page: Page, account: AccountController, targets: List<Target>, station: StationController, back: () -> Unit) {
+    TextButton(onClick = back) { Text(stringResource(R.string.back)) }
+    val title = when (page) {
+        Page.ACCOUNT -> R.string.account
+        Page.UPDATES -> R.string.updates
+        Page.BACKUP -> R.string.backup
+        Page.HELP -> R.string.help
+        Page.STATUS -> R.string.page_status
+        Page.BROADCAST -> R.string.page_broadcast
+        Page.PROGRAMME -> R.string.page_programme
+        Page.ALARMS -> R.string.page_alarms
+        Page.SETTINGS -> R.string.page_settings
+        Page.SYSTEM -> R.string.page_system
+        else -> R.string.about
+    }
+    Text(stringResource(title), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+    account.notice?.let { Text(stringResource(noticeText(it), account.detail)) }
+    if (account.busy) Text(stringResource(R.string.working))
+    when (page) {
+        Page.ACCOUNT -> AccountPage(account, targets)
+        Page.UPDATES -> UpdatesPage(account)
+        Page.BACKUP -> BackupPage(account)
+        Page.HELP -> HelpPage()
+        Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM -> StationPage(page, station)
+        else -> AboutPage()
     }
 }
 

@@ -51,6 +51,13 @@ private val CODES = mapOf(
         "READY_MUTED" to R.string.tx_ready_muted, "TX_ACTIVE" to R.string.tx_active, "STOPPING" to R.string.tx_stopping,
         "FAULT_MUTED" to R.string.rf_fault_muted, "RECOVERY_REQUIRED" to R.string.tx_recovery,
     ),
+    "cst" to mapOf(
+        "BOOT_SAFE" to R.string.cst_boot_safe, "DISCOVERY" to R.string.cst_discovery, "SELF_TEST" to R.string.cst_self_test,
+        "DISARMED_READY" to R.string.cst_disarmed_ready, "CONFIG_STAGING" to R.string.cst_config_staging, "CONFIG_VALIDATING" to R.string.cst_config_validating,
+        "CONFIG_PREPARING" to R.string.cst_config_preparing, "CONFIG_COMMITTING" to R.string.cst_config_committing, "ARM_PENDING" to R.string.cst_arm_pending,
+        "ARMED_MUTED" to R.string.cst_armed_muted, "TX_ACTIVE" to R.string.cst_tx_active, "FAULT_LATCHED" to R.string.cst_fault_latched,
+        "RECOVERY_CHECK" to R.string.cst_recovery_check,
+    ),
     "rf" to mapOf(
         "MUTED" to R.string.rf_muted, "ACTIVE" to R.string.rf_active, "FAULT-MUTED" to R.string.rf_fault_muted, "UNKNOWN" to R.string.state_unknown,
     ),
@@ -124,6 +131,7 @@ private fun Tick(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
 @Composable
 fun StationPage(page: Page, station: StationController) {
     val what = when (page) {
+        Page.BROADCAST -> Data.BROADCAST
         Page.PROGRAMME -> Data.PROGRAMME
         Page.ALARMS -> Data.ALARMS
         Page.SETTINGS -> Data.SETTINGS
@@ -151,6 +159,7 @@ fun StationPage(page: Page, station: StationController) {
     if (station.station?.simulated == true) Text(stringResource(R.string.simulated_data))
     when (what) {
         Data.STATION -> StatusBody(station, fresh)
+        Data.BROADCAST -> BroadcastBody(station, fresh)
         Data.PROGRAMME -> ProgrammeBody(station, fresh)
         Data.ALARMS -> AlarmsBody(station, fresh)
         Data.SETTINGS -> SettingsBody(station, fresh)
@@ -163,7 +172,9 @@ private fun StatusBody(station: StationController, fresh: Boolean) {
     val state = station.station ?: return
     var asking by remember { mutableStateOf(false) }
     Line(R.string.health, said("health", if (fresh) state.health else "UNKNOWN"))
-    Line(R.string.tx_state, if (fresh) said("tx", state.state) else "—")
+    // The canonical state is the one to show; an older server only has the other.
+    val words = if (state.canonical.isEmpty()) said("tx", state.state) else said("cst", state.canonical)
+    Line(R.string.tx_state, if (fresh) words else "—")
     Line(R.string.rf_condition, said("rf", if (fresh) state.rfCondition else "UNKNOWN"))
     Line(R.string.mute_request_title, muteWords(if (fresh) state.mute else Mute.UNKNOWN))
     if (fresh) {

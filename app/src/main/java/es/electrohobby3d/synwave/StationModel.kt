@@ -17,6 +17,8 @@ const val INHIBIT = "inhibit"
 const val CLEAR_FAULT = "clear_fault"
 const val AUDIT = "audit"
 const val PROGRAMME = "programme"
+const val ARM = "arm"
+const val TRANSMIT = "transmit"
 
 /** The role that reads the audit and nothing else: the transmitter and every other route are closed to it. */
 const val AUDITOR = "auditor"
@@ -63,6 +65,7 @@ data class StationState(
     val mute: Mute,
     val reference: String?,
     val localOnly: String?,
+    val canonical: String = "",
 )
 
 /** A confirmation of the mute is not repeated against the RF condition. */
@@ -83,6 +86,7 @@ fun stationOf(data: JSONObject): StationState {
     return StationState(
         health = data.optString("health", "UNKNOWN"),
         state = transmitter.optString("state"),
+        canonical = transmitter.optString("canonical_state"),
         rfCondition = transmitter.optString("rf_condition", "UNKNOWN"),
         blockers = transmitter.optJSONArray("blockers").strings(),
         generation = data.optLong("config_generation"),

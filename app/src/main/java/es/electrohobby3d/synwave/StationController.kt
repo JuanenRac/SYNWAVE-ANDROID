@@ -22,7 +22,7 @@ fun accessOf(session: Session?, token: String, fallback: Target?): Access? = whe
     else -> null
 }
 
-enum class Data { STATION, PROGRAMME, ALARMS, SETTINGS, SYSTEM }
+enum class Data { STATION, BROADCAST, PROGRAMME, ALARMS, SETTINGS, SYSTEM }
 
 class StationController(
     private val api: StationApi,
@@ -40,6 +40,24 @@ class StationController(
     var station by mutableStateOf<StationState?>(null)
         private set
     private var stationAt by mutableStateOf<Long?>(null)
+    /** The transmitter as the broadcast page shows it, from the same reading as [station]. */
+    var air by mutableStateOf(Air())
+        private set
+    /** True only when the server says that arming is switched on. */
+    var armOffered by mutableStateOf(false)
+        private set
+    private var sent by mutableStateOf<AirOrder?>(null)
+    private var sending by mutableStateOf(false)
+    /** A stop on its way, or one the server did not take; null when the reading tells how it goes. */
+    var stopPhase by mutableStateOf<Phase?>(null)
+        private set
+
+    @Volatile
+    private var stops = 0
+
+    /** How the last order to arm or to go on air goes: what this phone knows first, then what the server says. */
+    val lastOrder: AirOrder? get() = sent ?: air.order
+
     var readings by mutableStateOf<List<Reading>>(emptyList())
         private set
     var fm by mutableStateOf<List<FmChannel>>(emptyList())
@@ -106,6 +124,11 @@ class StationController(
         me = null
         station = null
         stationAt = null
+        air = Air()
+        armOffered = false
+        sent = null
+        sending = false
+        stopPhase = null
         readings = emptyList()
         fm = emptyList()
         dab = emptyList()
@@ -290,12 +313,14 @@ class StationController(
         }
         val alive = get(at, mine, "/api/v1/system") {
             station = stationOf(it.data)
+            air = airOf(it.data.optJSONObject("transmitter") ?: JSONObject(), it.bootId)
             stationAt = clock()
             // A reading that works again takes away the word that it did not.
             if (notice == Notice.UNREACHABLE || notice == Notice.NO_NETWORK) clearNotice()
         }
         if (!alive) return
         when (what) {
+            Data.BROADCAST -> getOffered(at, mine, "/api/v1/capabilities") { armOffered = it.data.optBoolean("arm") }
             Data.STATION -> {
                 readLive(at, mine)
                 get(at, mine, "/api/v1/alarms") { keepAlarms(it) }
@@ -350,6 +375,99 @@ class StationController(
             synchronized(this) { if (mine == epoch) busy = false }
             if (sent) refresh(after)
         }
+    }
+
+    /** True when there is a session to stop with. The server decides again on the request. */
+    val mayStop: Boolean get() = access?.signedIn == true && (me == null || may(INHIBIT))
+
+    fun canArm(): Boolean = may(ARM) && armOffered && fresh() && !sending && air.state == DISARMED_READY && air.order?.phase != Phase.REQUESTED
+
+    fun canActivate(arming: Arming): Boolean =
+        may(TRANSMIT) && armOffered && fresh() && !sending && air.order?.phase != Phase.REQUESTED &&
+            air.arming?.let { it.id == arming.id && it.digest == arming.digest } == true
+
+    /** The first step, on a person's confirmation. */
+    fun requestArm(destination: Destination) {
+        val generation = station?.generation ?: return
+        if (canArm()) airOrder(OrderKind.ARM, armCommand(generation, air.bootId, destination))
+    }
+
+    /** The second step: confirms the arming that the person has read, if it is still the one in force. */
+    fun requestActivate(arming: Arming) {
+        if (canActivate(arming)) airOrder(OrderKind.ACTIVATE, activateCommand(arming))
+    }
+
+    /** Sends one order to arm or to go on air, once. Without an answer it stays unconfirmed: it is never sent again. */
+    private fun airOrder(kind: OrderKind, command: Command) {
+        val at = access ?: return
+        val actor = me?.actor ?: return
+        val mine = epoch
+        val before = stops
+        sending = true
+        sent = AirOrder(kind, Phase.REQUESTED)
+        stopPhase = null
+        clearNotice()
+        work.execute {
+            val answered = runCatching { api.send(at.target, at.bearer, actor, command) }.getOrElse { Answered.None(Lost.UNREACHABLE) }
+            synchronized(this) {
+                if (mine == epoch) {
+                    sending = false
+                    sent = when (answered) {
+                        is Answered.Ok -> {
+                            air = airOf(answered.value.data.optJSONObject("resource") ?: JSONObject(), air.bootId)
+                            null
+                        }
+                        is Answered.Refused -> AirOrder(kind, Phase.REFUSED, answered.reason)
+                        is Answered.None -> AirOrder(kind, Phase.UNCONFIRMED)
+                        else -> AirOrder(kind, Phase.REFUSED)
+                    }
+                }
+            }
+            done(mine, answered) {}
+            // A stop pressed while this order was on its way may have arrived first: it is asked again.
+            if (stops != before) sendStop(at, actor, mine)
+            refresh(Data.BROADCAST)
+        }
+    }
+
+    /** Stops: no confirmation, no wait for another order or for a fresh reading. It can only take RF away. */
+    fun stopEmission() {
+        val at = access ?: return
+        if (!mayStop) return
+        val known = me?.actor
+        val mine = epoch
+        stops++
+        sent = null
+        stopPhase = Phase.REQUESTED
+        clearNotice()
+        work.execute {
+            var actor = known
+            if (actor == null) get(at, mine, "/api/v1/me") { actor = meOf(it.data).actor }
+            val name = actor
+            if (name == null) {
+                synchronized(this) { if (mine == epoch) stopPhase = Phase.UNCONFIRMED }
+            } else {
+                sendStop(at, name, mine)
+            }
+            refresh(Data.BROADCAST)
+        }
+    }
+
+    private fun sendStop(at: Access, actor: String, mine: Int) {
+        val answered = runCatching { api.send(at.target, at.bearer, actor, stopCommand()) }.getOrElse { Answered.None(Lost.UNREACHABLE) }
+        synchronized(this) {
+            if (mine == epoch) {
+                stopPhase = when (answered) {
+                    is Answered.Ok -> {
+                        air = airOf(answered.value.data.optJSONObject("resource") ?: JSONObject(), air.bootId)
+                        null
+                    }
+                    is Answered.None -> Phase.UNCONFIRMED
+                    else -> Phase.REFUSED
+                }
+            }
+        }
+        done(mine, answered) {}
     }
 
     /** Asks to mute. It can only take RF away. */
