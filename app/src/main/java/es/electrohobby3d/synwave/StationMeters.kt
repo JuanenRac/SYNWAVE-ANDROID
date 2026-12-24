@@ -66,6 +66,24 @@ private fun Meter(name: String, peak: Double?, rms: Double?, at: Long) {
     }
 }
 
+/** One level in dBFS as a studio bar with the same zones; nothing drawn when the server gave none. */
+@Composable
+internal fun LevelMeter(name: String, db: Double?) {
+    val fill by animateFloatAsState(meterFill(db), tween(400), label = "level")
+    val words = db?.let { String.format(Locale.getDefault(), "%.0f dBFS", it) } ?: stringResource(R.string.stations_no_level)
+    Text("$name · $words", style = MaterialTheme.typography.bodySmall)
+    Canvas(Modifier.fillMaxWidth().height(14.dp).clip(RoundedCornerShape(3.dp)).clearAndSetSemantics { }) {
+        val edges = listOf(0f, meterFill(METER_AMBER_DB), meterFill(METER_RED_DB), 1f)
+        listOf(GREEN, AMBER, RED).forEachIndexed { index, colour ->
+            val from = edges[index]
+            val to = edges[index + 1]
+            drawRect(colour.copy(alpha = 0.22f), Offset(size.width * from, 0f), Size(size.width * (to - from), size.height))
+            val lit = minOf(fill, to)
+            if (lit > from) drawRect(colour, Offset(size.width * from, 0f), Size(size.width * (lit - from), size.height))
+        }
+    }
+}
+
 /** The dBFS numbers under a pair of meters. */
 @Composable
 private fun Scale() {

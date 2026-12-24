@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Optional lock with the phone (fingerprint, face, PIN, pattern or password): to open the application, before orders that change something, and how long one check counts. Both off by factory; a phone without a screen lock is never shut out, the locked screen offers signing in again with the password, and the stop button stays under it. Stopping a transmission is never held back by it.
+- History of a reading (1 h, 6 h, 24 h, 7 days) with its band of lowest and highest values and CSV export, monthly report, checks before going on air and the list of nodes, as SYNWAVE-SERVER gives them. Read only; simulated data is marked.
+- Level meters on the FM inputs and on the DAB services of the status page.
+- The last page of the bar is grouped (monitoring, station, application) and every new section can be switched off on the phone. Eight languages and tests. Not tried on a device.
+
 ## [0.0.2] - New sign-in, logo at start, live readings and emission page
 
 - Spectrum page: live spectrum with average and maximum held, waterfall, up to four markers set by tapping, the signals found with their band or DAB block, and tuning of the receiver for an engineer or administrator, over the analyzer routes of SYNWAVE-SERVER. Reception only; simulated data is marked and levels are dBFS, not calibrated. Eight languages and tests. Not tried on a device or against a real receiver.

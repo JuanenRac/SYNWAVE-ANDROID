@@ -33,6 +33,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -76,6 +77,12 @@ private const val LOCAL_NETWORK_SDK = 37
 private var sharedAccount: AccountController? = null
 private var sharedStation: StationController? = null
 private var sharedAnalyzer: AnalyzerController? = null
+private var sharedRecords: RecordsController? = null
+
+/** The lock of the phone: the rules of the run, the screen over everything and the phone's question of this activity. */
+private var sharedPolicy: LockPolicy? = null
+private var currentPhone: PhoneLock? = null
+private var appLocked by mutableStateOf(false)
 
 /** The splash is shown once for each start of the application. */
 private var splashShown = false
@@ -106,6 +113,9 @@ private fun controllerOf(context: Context, account: AccountController): StationC
 private fun analyzerControllerOf(context: Context): AnalyzerController =
     sharedAnalyzer ?: AnalyzerController(StationApi(httpOf(context)), Executors.newSingleThreadExecutor()).also { sharedAnalyzer = it }
 
+private fun recordsControllerOf(context: Context): RecordsController =
+    sharedRecords ?: RecordsController(StationApi(httpOf(context)), Executors.newSingleThreadExecutor()).also { sharedRecords = it }
+
 private fun accountOf(context: Context): AccountController {
     sharedAccount?.let { return it }
     val app = context.applicationContext
@@ -127,6 +137,8 @@ class SynwaveActivity : ComponentActivity() {
     private lateinit var account: AccountController
     private lateinit var station: StationController
     private lateinit var schemes: SchemeMemory
+    private lateinit var gate: LockGate
+    private lateinit var features: AppFeatures
     private var now by mutableLongStateOf(0L)
     private var localNetworkDenied by mutableStateOf(false)
     private var themeSetting by mutableStateOf(DEFAULT_THEME)
@@ -143,6 +155,16 @@ class SynwaveActivity : ComponentActivity() {
         account = accountOf(this)
         station = controllerOf(this, account)
         schemes = schemesOf(this)
+        val choices = PreferencesStore(getSharedPreferences("app_choices", Context.MODE_PRIVATE))
+        features = AppFeatures(choices)
+        val settingsOfLock = LockSettings(choices)
+        val phone = PhoneLock(this)
+        currentPhone = phone
+        val first = sharedPolicy == null
+        val policy = sharedPolicy ?: LockPolicy(settingsOfLock, { currentPhone?.availability() ?: LockAvailability.None }).also { sharedPolicy = it }
+        gate = LockGate(policy, settingsOfLock, phone)
+        // A new run of the application starts locked when the person chose so, also when the activity is being restored.
+        if (first) appLocked = policy.openRequired()
         themeSetting = store.loadTheme()
         AlarmNoticeSetting.load(this)
         if (savedInstanceState == null) restoreSession()
@@ -159,6 +181,7 @@ class SynwaveActivity : ComponentActivity() {
             var browsing by rememberSaveable { mutableStateOf(false) }
             var splash by remember { mutableStateOf(!splashShown) }
             MaterialTheme(colorScheme = theme.colorScheme()) {
+                CompositionLocalProvider(LocalLockGate provides gate, LocalFeatures provides features) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     LaunchedEffect(Unit) {
                         while (true) {
@@ -200,6 +223,11 @@ class SynwaveActivity : ComponentActivity() {
                     if (account.session != null && browsing) browsing = false
                     StopFrame(station, station.stopOn(page)) {
                         when {
+                            // The stop button stays under it: stopping is never behind the lock.
+                            appLocked -> LockScreen(gate, onUnlocked = { appLocked = false }, onPasswordInstead = {
+                                passwordInstead()
+                                browsing = false
+                            })
                             account.restoring -> RestoringScreen()
                             entry -> LoginScreen(view, book, account, localNetworkDenied, onBook = ::useBook, onBrowse = { browsing = true })
                             else -> Shell(
@@ -227,6 +255,7 @@ class SynwaveActivity : ComponentActivity() {
                             splash = false
                         }
                     }
+                }
                 }
             }
         }
@@ -305,11 +334,30 @@ class SynwaveActivity : ComponentActivity() {
                             SpectrumPage(analyzer, access?.signedIn == true && (station.may("configure") || station.may("administer")))
                         }
                         Page.SERVER -> ServerPage(book, ::useBook)
+                        Page.APP -> AppPage()
+                        Page.HISTORY, Page.CHECKS, Page.NODES -> {
+                            val records = recordsControllerOf(this@SynwaveActivity)
+                            SideEffect { records.use(access) }
+                            when (page) {
+                                Page.HISTORY -> HistoryPage(records, featureOn(Feature.REPORT))
+                                Page.CHECKS -> ChecksPage(records)
+                                else -> NodesPage(records)
+                            }
+                        }
                         else -> PageBody(page, account, station)
                     }
                 }
             }
         }
+    }
+
+    /** The person cannot give the phone's lock: everything that would sign in by itself is forgotten and the sign-in asks for the password. */
+    private fun passwordInstead() {
+        account.signOut()
+        account.drop()
+        listOf("sessions", "sign_in").forEach { getSharedPreferences(it, Context.MODE_PRIVATE).edit().clear().apply() }
+        SessionToken.value = ""
+        appLocked = false
     }
 
     /** The saved servers changed: what was read and who was signed in belong to the old ones. */
@@ -339,6 +387,7 @@ class SynwaveActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        if (sharedPolicy?.returned() == true) appLocked = true
         if (Build.VERSION.SDK_INT >= LOCAL_NETWORK_SDK && checkSelfPermission(LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED) {
             localNetworkDenied = false
         }
@@ -352,6 +401,7 @@ class SynwaveActivity : ComponentActivity() {
         worker?.shutdownNow()
         worker = null
         station.stopListening()
+        if (!isChangingConfigurations) sharedPolicy?.left()
         super.onStop()
     }
 
