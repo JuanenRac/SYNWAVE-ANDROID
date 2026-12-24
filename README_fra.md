@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Technologies | Kotlin, Jetpack Compose |
 | Cible | Téléphones et tablettes Android |
 | Licence | GPL-3.0-or-later |
-| Tests | 89 (`gradle test`) |
+| Tests | 94 (`gradle test`) |
 
 ## 📡 De quoi il s'agit
 
@@ -63,7 +63,7 @@ C'est un client de SYNWAVE-SERVER sans accès aux bus matériels. Les ordres cri
 
 ## 🔧 Ce qui existe aujourd'hui
 
-Réglages de l'adresse du serveur par le réseau de l'équipement et par le Wi-Fi de l'écran mural, en HTTPS, ou en HTTP non chiffré seulement vers une adresse de réseau privé, avec un avertissement que rien n'est chiffré. Connexion avec utilisateur, mot de passe et code à usage unique (ou un jeton d'accès, en lecture seule), avec plusieurs serveurs enregistrés. Pages d'état, de programmation, d'alarmes, de réglages et du programme serveur ; le rôle décide de ce qui est proposé et chaque ordre est confirmé, dont la demande de coupure RF, l'effacement d'un défaut, le forçage manuel et un changement de configuration. Seule la page d'émission mène à émettre : armer puis émettre, deux ordres confirmés du rôle opérateur, sur un serveur où l'armement est activé (aujourd'hui avec un superviseur simulé uniquement) ; aucun d'eux n'est renvoyé de lui-même, et un bouton d'arrêt sans confirmation reste en vue. Un administrateur peut gérer les mises à jour et les sauvegardes, et la session peut être transmise à la montre. Huit langues et tests unitaires. Pas essayée sur un téléphone ni avec un serveur en marche. Les alarmes closes indiquent quand elles se sont terminées, et des avis sur le téléphone pour les nouvelles alarmes graves peuvent être activés tant que l'application est ouverte.
+Réglages de l'adresse du serveur par le réseau de l'équipement et par le Wi-Fi de l'écran mural, en HTTPS, ou en HTTP non chiffré seulement vers une adresse de réseau privé, avec un avertissement que rien n'est chiffré. Connexion avec utilisateur, mot de passe et code à usage unique (ou un jeton d'accès, en lecture seule), avec plusieurs serveurs enregistrés. Pages d'état, de programmation, d'alarmes, de réglages et du programme serveur ; le rôle décide de ce qui est proposé et chaque ordre est confirmé, dont la demande de coupure RF, l'effacement d'un défaut, le forçage manuel et un changement de configuration. Seule la page d'émission mène à émettre : armer puis émettre, deux ordres confirmés du rôle opérateur, sur un serveur où l'armement est activé (aujourd'hui avec un superviseur simulé uniquement) ; aucun d'eux n'est renvoyé de lui-même, et un bouton d'arrêt sans confirmation reste en vue. Un administrateur peut gérer les mises à jour et les sauvegardes, et la session peut être transmise à la montre. Huit langues et tests unitaires. Pas essayée sur un téléphone ni avec un serveur en marche. Les alarmes closes indiquent quand elles se sont terminées, et des avis sur le téléphone pour les nouvelles alarmes graves peuvent être activés tant que l'application est ouverte. Une page des stations DAB+ montre chaque station en streaming du serveur avec sa source, ses textes, ses vumètres et ses alarmes, et en joue une sur le téléphone tant que la page est ouverte ; les stations s'ajoutent et se modifient dans SYNWAVE-STUDIO.
 
 ## 📸 Captures d'écran
 
