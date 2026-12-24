@@ -32,7 +32,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Estado real:** Este repositório é um esqueleto. Não há nada implementado além do indicado abaixo e nada foi executado em hardware real SYNWAVE.
+**Estado real:** Este repositório está numa fase inicial. Só está implementado o indicado abaixo e nada foi executado em hardware real SYNWAVE.
 
 ---
 
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 | | |
 |---|---|
 | Versão | `0.0.1` |
-| Maturidade | Esqueleto |
+| Maturidade | Fase inicial |
 | Tecnologia | Kotlin, Jetpack Compose |
 | Destino | Telemóveis e tablets Android |
 | Licença | GPL-3.0-or-later |
@@ -96,7 +96,7 @@ Obtidas da aplicação em execução num emulador Android com `tools/screenshots
 
 | Item | Estado |
 |---|---|
-| Esqueleto, testes e CI | 🟡 |
+| Estrutura, testes e CI | 🟡 |
 | Funcionalidades | 🟡 |
 | Validação em hardware real | 🔴 |
 
@@ -168,6 +168,7 @@ Nada emite por omissão. Armar é distinto de configurar, a inibição de RF por
 * **[SYNWAVE-STUDIO](https://github.com/JuanenRac/SYNWAVE-STUDIO)** - A aplicação web para configurar e operar o SYNWAVE a partir de um computador.
 * **[SYNWAVE-HMI](https://github.com/JuanenRac/SYNWAVE-HMI)** - A consola local do equipamento, num ecrã tátil ESP32-P4.
 * **SYNWAVE-ANDROID** (este repositório) - A aplicação Android para supervisionar e controlar o SYNWAVE a partir de um telemóvel ou tablet.
+* **[SYNWAVE-IOS](https://github.com/JuanenRac/SYNWAVE-IOS)** - A aplicação para iPhone para supervisionar e controlar o SYNWAVE, uma adaptação da versão Android.
 * **[SYNWAVE-WATCH-ANDROID](https://github.com/JuanenRac/SYNWAVE-WATCH-ANDROID)** - A aplicação Wear OS para alertas e um resumo breve do estado no pulso.
 * **[SYNWAVE-MEDIA](https://github.com/JuanenRac/SYNWAVE-MEDIA)** - Ingestão de média: fontes, buffers, reamostragem e metadados antes da codificação.
 * **[SYNWAVE-ENCODER](https://github.com/JuanenRac/SYNWAVE-ENCODER)** - Os motores de codificação do SYNWAVE, desenvolvidos pelo projeto.
