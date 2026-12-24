@@ -14,6 +14,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- Workflow `Release APK starts` (`.github/workflows/release-smoke.yml`, with `tools/release_smoke.sh`): builds the release APK, signs it with a throwaway key made in the run, starts it twice in an emulator and fails when the app closes. It runs on pull requests that change the app or its build, and by hand. No release key is in it.
 - Manual workflow `APK build (manual)` (`.github/workflows/apk-build.yml`): builds the release APK unsigned, twice, with `SHA256SUMS`, a build manifest and a build provenance attestation. No signing key is in the workflow; the APK is signed on the maintainer's machine. It creates no release.
 - Closed alarms show when they closed, and can be acknowledged after closing.
 - The role `auditor`: signed in with it, the application offers the system page only, reads nothing but the audit and keeps the session although the transmitter is closed to it.
