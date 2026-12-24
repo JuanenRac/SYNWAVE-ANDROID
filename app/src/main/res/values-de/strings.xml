@@ -323,4 +323,27 @@
     <string name="notify_refused">Benachrichtigungen sind nicht erlaubt. Erlauben Sie sie in den Einstellungen des Telefons.</string>
     <string name="notice_title">SYNWAVE-Alarm</string>
     <string name="notice_channel">Alarme</string>
+    <string name="catalog_language">de</string>
+    <string name="not_available">nicht verfügbar</string>
+    <string name="simulated_mark">simuliert</string>
+    <string name="answer_yes">ja</string>
+    <string name="answer_no">nein</string>
+    <string name="fm_channel">UKW-Kanal %1$d</string>
+    <string name="dab_channel">DAB-Kanal %1$d</string>
+    <string name="frequency">Frequenz</string>
+    <string name="on_air">Auf Sendung</string>
+    <string name="audio_input">Audioeingang</string>
+    <string name="preemphasis">Preemphase</string>
+    <string name="stereo">Stereo</string>
+    <string name="limiter">Begrenzer</string>
+    <string name="dab_block">Block</string>
+    <string name="ensemble">Ensemble</string>
+    <string name="dab_services">Dienste</string>
+    <string name="msc_uncorrected">Nicht korrigierte MSC-Fehler</string>
+    <string name="output_active">Aktiv</string>
+    <string name="frames">Rahmen</string>
+    <string name="crc_errors">CRC-Fehler</string>
+    <string name="destination">Ziel</string>
+    <string name="packets">Pakete</string>
+    <string name="tist_offset">Zeitversatz</string>
 </resources>

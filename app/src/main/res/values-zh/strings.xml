@@ -323,4 +323,27 @@
     <string name="notify_refused">未允许通知。请在手机设置中允许。</string>
     <string name="notice_title">SYNWAVE 告警</string>
     <string name="notice_channel">告警</string>
+    <string name="catalog_language">zh</string>
+    <string name="not_available">不可用</string>
+    <string name="simulated_mark">模拟</string>
+    <string name="answer_yes">是</string>
+    <string name="answer_no">否</string>
+    <string name="fm_channel">FM 通道 %1$d</string>
+    <string name="dab_channel">DAB 通道 %1$d</string>
+    <string name="frequency">频率</string>
+    <string name="on_air">正在播出</string>
+    <string name="audio_input">音频输入</string>
+    <string name="preemphasis">预加重</string>
+    <string name="stereo">立体声</string>
+    <string name="limiter">限幅器</string>
+    <string name="dab_block">频块</string>
+    <string name="ensemble">复用组</string>
+    <string name="dab_services">业务</string>
+    <string name="msc_uncorrected">无法纠正的 MSC 错误</string>
+    <string name="output_active">启用</string>
+    <string name="frames">帧</string>
+    <string name="crc_errors">CRC 错误</string>
+    <string name="destination">目的地</string>
+    <string name="packets">数据包</string>
+    <string name="tist_offset">时间偏移</string>
 </resources>

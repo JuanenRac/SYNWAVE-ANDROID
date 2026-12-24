@@ -323,4 +323,27 @@
     <string name="notify_refused">Los avisos no están permitidos. Permítalos en los ajustes del teléfono.</string>
     <string name="notice_title">Alarma de SYNWAVE</string>
     <string name="notice_channel">Alarmas</string>
+    <string name="catalog_language">es</string>
+    <string name="not_available">no disponible</string>
+    <string name="simulated_mark">simulado</string>
+    <string name="answer_yes">sí</string>
+    <string name="answer_no">no</string>
+    <string name="fm_channel">Canal FM %1$d</string>
+    <string name="dab_channel">Canal DAB %1$d</string>
+    <string name="frequency">Frecuencia</string>
+    <string name="on_air">En antena</string>
+    <string name="audio_input">Entrada de audio</string>
+    <string name="preemphasis">Preénfasis</string>
+    <string name="stereo">Estéreo</string>
+    <string name="limiter">Limitador</string>
+    <string name="dab_block">Bloque</string>
+    <string name="ensemble">Múltiplex</string>
+    <string name="dab_services">Servicios</string>
+    <string name="msc_uncorrected">Errores MSC sin corregir</string>
+    <string name="output_active">Activo</string>
+    <string name="frames">Tramas</string>
+    <string name="crc_errors">Errores CRC</string>
+    <string name="destination">Destino</string>
+    <string name="packets">Paquetes</string>
+    <string name="tist_offset">Desfase de tiempo</string>
 </resources>

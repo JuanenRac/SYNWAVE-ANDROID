@@ -323,4 +323,27 @@
     <string name="notify_refused">Os avisos não são permitidos. Permita-os nas definições do telemóvel.</string>
     <string name="notice_title">Alarme SYNWAVE</string>
     <string name="notice_channel">Alarmes</string>
+    <string name="catalog_language">pt</string>
+    <string name="not_available">indisponível</string>
+    <string name="simulated_mark">simulado</string>
+    <string name="answer_yes">sim</string>
+    <string name="answer_no">não</string>
+    <string name="fm_channel">Canal FM %1$d</string>
+    <string name="dab_channel">Canal DAB %1$d</string>
+    <string name="frequency">Frequência</string>
+    <string name="on_air">No ar</string>
+    <string name="audio_input">Entrada de áudio</string>
+    <string name="preemphasis">Pré-ênfase</string>
+    <string name="stereo">Estéreo</string>
+    <string name="limiter">Limitador</string>
+    <string name="dab_block">Bloco</string>
+    <string name="ensemble">Multiplex</string>
+    <string name="dab_services">Serviços</string>
+    <string name="msc_uncorrected">Erros MSC não corrigidos</string>
+    <string name="output_active">Ativo</string>
+    <string name="frames">Tramas</string>
+    <string name="crc_errors">Erros CRC</string>
+    <string name="destination">Destino</string>
+    <string name="packets">Pacotes</string>
+    <string name="tist_offset">Desvio temporal</string>
 </resources>

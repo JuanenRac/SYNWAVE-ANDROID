@@ -323,4 +323,27 @@
     <string name="notify_refused">通知が許可されていません。端末の設定で許可してください。</string>
     <string name="notice_title">SYNWAVE アラーム</string>
     <string name="notice_channel">アラーム</string>
+    <string name="catalog_language">ja</string>
+    <string name="not_available">利用できません</string>
+    <string name="simulated_mark">シミュレーション</string>
+    <string name="answer_yes">はい</string>
+    <string name="answer_no">いいえ</string>
+    <string name="fm_channel">FMチャンネル %1$d</string>
+    <string name="dab_channel">DABチャンネル %1$d</string>
+    <string name="frequency">周波数</string>
+    <string name="on_air">送出中</string>
+    <string name="audio_input">音声入力</string>
+    <string name="preemphasis">プリエンファシス</string>
+    <string name="stereo">ステレオ</string>
+    <string name="limiter">リミッター</string>
+    <string name="dab_block">ブロック</string>
+    <string name="ensemble">アンサンブル</string>
+    <string name="dab_services">サービス</string>
+    <string name="msc_uncorrected">訂正できないMSCエラー</string>
+    <string name="output_active">有効</string>
+    <string name="frames">フレーム</string>
+    <string name="crc_errors">CRCエラー</string>
+    <string name="destination">送信先</string>
+    <string name="packets">パケット</string>
+    <string name="tist_offset">時間オフセット</string>
 </resources>

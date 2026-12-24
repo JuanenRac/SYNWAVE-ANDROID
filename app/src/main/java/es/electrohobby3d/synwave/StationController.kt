@@ -42,6 +42,15 @@ class StationController(
     private var stationAt by mutableStateOf<Long?>(null)
     var readings by mutableStateOf<List<Reading>>(emptyList())
         private set
+    var fm by mutableStateOf<List<FmChannel>>(emptyList())
+        private set
+    var dab by mutableStateOf<List<DabChannel>>(emptyList())
+        private set
+    var catalog by mutableStateOf<Catalog?>(null)
+        private set
+    private var readingsAt by mutableStateOf<Long?>(null)
+    private var fmAt by mutableStateOf<Long?>(null)
+    private var dabAt by mutableStateOf<Long?>(null)
     var alarms by mutableStateOf<List<Alarm>>(emptyList())
         private set
     var events by mutableStateOf<List<Event>>(emptyList())
@@ -98,6 +107,12 @@ class StationController(
         station = null
         stationAt = null
         readings = emptyList()
+        fm = emptyList()
+        dab = emptyList()
+        catalog = null
+        readingsAt = null
+        fmAt = null
+        dabAt = null
         alarms = emptyList()
         alarmsRead = false
         watching = false
@@ -136,7 +151,14 @@ class StationController(
     val administrator: Boolean get() = access?.signedIn == true && me?.role == "administrator"
 
     /** False when the last reading of the transmitter is too old to act on. */
-    fun fresh(): Boolean = stationAt?.let { clock() - it <= STALE_AFTER_MS } == true
+    fun fresh(): Boolean = recent(stationAt)
+
+    /** Each kind of live reading ages on its own: one that stops arriving is shown as old. */
+    fun readingsFresh(): Boolean = recent(readingsAt)
+    fun fmFresh(): Boolean = recent(fmAt)
+    fun dabFresh(): Boolean = recent(dabAt)
+
+    private fun recent(at: Long?): Boolean = at?.let { clock() - it <= STALE_AFTER_MS } == true
 
     private fun <T> done(mine: Int, answered: Answered<T>, ok: (T) -> Unit): Boolean {
         synchronized(this) {
@@ -168,6 +190,31 @@ class StationController(
 
     private fun get(at: Access, mine: Int, route: String, keep: (Envelope) -> Unit): Boolean =
         mine == epoch && done(mine, api.read(at.target, at.bearer, route), keep)
+
+    /** As [get], but a server that does not have the route is not reported: the page shows what there is. */
+    private fun getOffered(at: Access, mine: Int, route: String, keep: (Envelope) -> Unit) {
+        if (mine != epoch) return
+        val answered = api.read(at.target, at.bearer, route)
+        if (answered is Answered.Refused && answered.reason == "NOT_FOUND") return
+        done(mine, answered, keep)
+    }
+
+    /** The live readings, only read. The names of the quantities are asked once for each server. */
+    private fun readLive(at: Access, mine: Int) {
+        if (catalog == null) getOffered(at, mine, "/api/v1/telemetry/catalog") { catalog = catalogOf(it.data) }
+        get(at, mine, "/api/v1/telemetry") {
+            readings = readingsOf(it.data)
+            readingsAt = clock()
+        }
+        getOffered(at, mine, "/api/v1/telemetry/fm") {
+            fm = fmChannelsOf(it.data)
+            fmAt = clock()
+        }
+        getOffered(at, mine, "/api/v1/telemetry/dab") {
+            dab = dabChannelsOf(it.data)
+            dabAt = clock()
+        }
+    }
 
     /** Reads what a page shows. One reading at a time: a slow server is not asked again on top. */
     fun refresh(what: Data) {
@@ -250,7 +297,7 @@ class StationController(
         if (!alive) return
         when (what) {
             Data.STATION -> {
-                get(at, mine, "/api/v1/telemetry") { readings = readingsOf(it.data) }
+                readLive(at, mine)
                 get(at, mine, "/api/v1/alarms") { keepAlarms(it) }
             }
             Data.PROGRAMME -> {
