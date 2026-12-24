@@ -25,6 +25,8 @@ fun accessOf(session: Session?, token: String, fallback: Target?): Access? = whe
     else -> null
 }
 
+private const val CHAIN_PERIOD_MS = 3_000L
+
 enum class Data { STATION, BROADCAST, PROGRAMME, ALARMS, SETTINGS, SYSTEM, STATIONS }
 
 class StationController(
@@ -91,6 +93,15 @@ class StationController(
     var listenFailed by mutableStateOf(false)
         private set
     private var listens = 0
+    /** The switches of this phone; a change that is off is not sent. */
+    var allows: (Feature) -> Boolean = { false }
+    /** The network settings of the DAB chain; null until read, or with a server without the route. */
+    var chain by mutableStateOf<ChainNetwork?>(null)
+        private set
+    private var chainAt by mutableStateOf<Long?>(null)
+    private var chainAsked: Long? = null
+    /** Changes with the server or the account, so that a draft is never sent to another one. */
+    val server: Any? get() = access
 
     var alarms by mutableStateOf<List<Alarm>>(emptyList())
         private set
@@ -151,6 +162,9 @@ class StationController(
         stationsMissing = false
         stationsSilent = false
         stationsAt = null
+        chain = null
+        chainAt = null
+        chainAsked = null
         me = null
         station = null
         stationAt = null
@@ -212,6 +226,70 @@ class StationController(
     fun fmFresh(): Boolean = recent(fmAt)
     fun dabFresh(): Boolean = recent(dabAt)
     fun stationsFresh(): Boolean = !stationsSilent && recent(stationsAt)
+    fun chainFresh(): Boolean = recent(chainAt)
+
+    /** Who may configure or administer changes the streaming stations. */
+    fun mayChangeStations(): Boolean = may(CONFIGURE) || may(ADMINISTER)
+
+    /** The network settings of the streaming stations, on a person's confirmation. The inputs belong to each station. */
+    fun saveStationNetwork(net: NetSettings) {
+        val view = stations ?: return
+        if (!allows(Feature.STATION_NETWORK) || view.report?.network == null) return
+        if (netProblem(net.copy(inputs = emptyList())) != null || (!view.mayNetwork && !net.turnsOff)) return
+        stationOrder("/api/stations/network", net.toJson(withInputs = false).toString())
+    }
+
+    /** The external encoder of one station, on a person's confirmation; an off one takes it away. */
+    fun saveExternal(id: Int, external: ExternalEncoder) {
+        val view = stations ?: return
+        val report = view.report ?: return
+        if (!allows(Feature.EXTERNAL_ENCODER) || !view.mayEdit || report.stations.none { it.id == id }) return
+        if (!external.valid || (!external.off && external.kind !in report.externalInputs)) return
+        stationOrder("/api/stations/$id", JSONObject().put("external_encoder", external.literal()).toString())
+    }
+
+    /** Whether the DAB chain takes network settings from this phone now. */
+    fun canChangeChain(): Boolean = chain?.let {
+        allows(Feature.CHAIN_NETWORK) && may(CONFIGURE) && chainFresh() && it.enabled && it.canApply && it.takesNetwork && it.inUse != null
+    } == true
+
+    /** Replaces the whole network object of the chain, on a person's confirmation. */
+    fun saveChainNetwork(net: NetSettings) {
+        if (!canChangeChain() || busy || !fresh() || netProblem(net) != null) return
+        chainAsked = null
+        order(chainNetworkCommand(net), CONFIGURE, Data.STATIONS)
+    }
+
+    private fun stationOrder(route: String, body: String) {
+        val at = access ?: return
+        if (!mayChangeStations() || busy || !stationsFresh()) return
+        val mine = epoch
+        busy = true
+        clearNotice()
+        work.execute {
+            val answered = runCatching { api.station(at.target, at.bearer, route, body) }.getOrElse { Answered.Refused("") }
+            val taken = done(mine, answered) { notice = Notice.DONE }
+            synchronized(this) { if (mine == epoch) busy = false }
+            if (taken) refresh(Data.STATIONS)
+        }
+    }
+
+    /** The chain is read less often than the meters of the stations. */
+    private fun readChain(at: Access, mine: Int) {
+        if (chainAsked?.let { clock() - it < CHAIN_PERIOD_MS } == true) return
+        chainAsked = clock()
+        var multiplex: JSONObject? = null
+        getOffered(at, mine, "/api/v1/dab/multiplex") { multiplex = it.data }
+        val said = multiplex ?: return
+        var telemetry: JSONObject? = null
+        getOffered(at, mine, "/api/v1/telemetry/dab") { telemetry = it.data }
+        synchronized(this) {
+            if (mine == epoch) {
+                chain = chainNetworkOf(said, telemetry)
+                chainAt = clock()
+            }
+        }
+    }
 
     /** Starts to hear [id], or stops when it is the one being heard. It only reads. */
     @Synchronized
@@ -437,7 +515,10 @@ class StationController(
         }
         if (!alive) return
         when (what) {
-            Data.STATIONS -> readStations(at, mine)
+            Data.STATIONS -> {
+                readStations(at, mine)
+                readChain(at, mine)
+            }
             Data.BROADCAST -> getOffered(at, mine, "/api/v1/capabilities") { armOffered = it.data.optBoolean("arm") }
             Data.STATION -> {
                 readLive(at, mine)

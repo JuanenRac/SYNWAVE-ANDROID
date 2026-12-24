@@ -15,6 +15,7 @@ import org.json.JSONObject
 const val READ = "read"
 const val ACKNOWLEDGE = "acknowledge"
 const val CONFIGURE = "configure"
+const val ADMINISTER = "administer"
 const val INHIBIT = "inhibit"
 const val CLEAR_FAULT = "clear_fault"
 const val AUDIT = "audit"

@@ -30,6 +30,9 @@ private fun featureName(feature: Feature): Int = when (feature) {
     Feature.REPORT -> R.string.feature_report
     Feature.CHECKS -> R.string.feature_checks
     Feature.NODES -> R.string.feature_nodes
+    Feature.STATION_NETWORK -> R.string.feature_station_network
+    Feature.EXTERNAL_ENCODER -> R.string.feature_external_encoder
+    Feature.CHAIN_NETWORK -> R.string.feature_chain_network
 }
 
 @Composable
@@ -37,13 +40,18 @@ fun AppPage() {
     LocalLockGate.current?.let { LockCard(it) }
     val features = LocalFeatures.current ?: return
     var version by remember { mutableIntStateOf(0) }
-    SettingsCard(stringResource(R.string.sections_title)) {
-        Text(stringResource(R.string.sections_note), style = MaterialTheme.typography.bodySmall)
-        Feature.entries.forEach { feature ->
-            val on = remember(version) { features.on(feature) }
-            SwitchRow(stringResource(featureName(feature)), "", on, true) {
-                features.set(feature, it)
-                version++
+    listOf(
+        false to (R.string.sections_title to R.string.sections_note),
+        true to (R.string.changes_title to R.string.changes_note),
+    ).forEach { (changes, words) ->
+        SettingsCard(stringResource(words.first)) {
+            Text(stringResource(words.second), style = MaterialTheme.typography.bodySmall)
+            Feature.entries.filter { it.changes == changes }.forEach { feature ->
+                val on = remember(version) { features.on(feature) }
+                SwitchRow(stringResource(featureName(feature)), "", on, true) {
+                    features.set(feature, it)
+                    version++
+                }
             }
         }
     }

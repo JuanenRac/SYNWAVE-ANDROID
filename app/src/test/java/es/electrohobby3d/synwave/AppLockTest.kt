@@ -113,7 +113,7 @@ class AppLockTest {
     fun everySectionIsShownUntilItIsSwitchedOffAndStaysSo() {
         val store = LockStore()
         val features = AppFeatures(store)
-        Feature.entries.forEach { assertTrue(features.on(it)) }
+        Feature.entries.forEach { assertEquals(it.shipped, features.on(it)) }
         features.set(Feature.entries.first(), false)
         assertFalse(AppFeatures(store).on(Feature.entries.first()))
     }

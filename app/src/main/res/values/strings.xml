@@ -388,7 +388,7 @@
     <string name="holdover_renew">Renew the time (FM only)</string>
     <string name="holdover_renew_confirm">Start a new period without a reference? FM only. It arms and transmits nothing. Refused while DAB is enabled.</string>
     <string name="page_stations">DAB+ stations</string>
-    <string name="stations_intro">Internet radio that the server computer encodes into one DAB+ multiplex, in software on real audio; nothing is transmitted. Stations are added and changed in SYNWAVE-STUDIO.</string>
+    <string name="stations_intro">Internet radio that the server computer encodes into one DAB+ multiplex, in software on real audio; nothing is transmitted. Stations are added in SYNWAVE-STUDIO; their network and external encoder can also be changed here once switched on in Application.</string>
     <string name="stations_off">The server is not set up for streaming stations.</string>
     <string name="stations_not_offered">This server has no streaming stations. It may be an older version.</string>
     <string name="stations_no_answer">The station service does not answer: what is shown may be old.</string>
