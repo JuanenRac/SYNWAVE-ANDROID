@@ -22,13 +22,14 @@ fun accessOf(session: Session?, token: String, fallback: Target?): Access? = whe
     else -> null
 }
 
-enum class Data { STATION, BROADCAST, PROGRAMME, ALARMS, SETTINGS, SYSTEM }
+enum class Data { STATION, BROADCAST, PROGRAMME, ALARMS, SETTINGS, SYSTEM, STATIONS }
 
 class StationController(
     private val api: StationApi,
     private val work: Executor,
     private val clock: () -> Long,
     private val expired: () -> Unit,
+    private val player: StationPlayer = StationPlayer.NONE,
 ) {
     private var access by mutableStateOf<Access?>(null)
 
@@ -69,6 +70,23 @@ class StationController(
     private var readingsAt by mutableStateOf<Long?>(null)
     private var fmAt by mutableStateOf<Long?>(null)
     private var dabAt by mutableStateOf<Long?>(null)
+    /** The DAB+ streaming stations; null until they have been read. */
+    var stations by mutableStateOf<StationsView?>(null)
+        private set
+    /** True when the server has no streaming stations at all: an older one. */
+    var stationsMissing by mutableStateOf(false)
+        private set
+    /** True when the station service did not answer the last time: what is shown may be old. */
+    var stationsSilent by mutableStateOf(false)
+        private set
+    private var stationsAt by mutableStateOf<Long?>(null)
+    /** The station heard on this phone, or null. */
+    var listening by mutableStateOf<Int?>(null)
+        private set
+    var listenFailed by mutableStateOf(false)
+        private set
+    private var listens = 0
+
     var alarms by mutableStateOf<List<Alarm>>(emptyList())
         private set
     var events by mutableStateOf<List<Event>>(emptyList())
@@ -122,6 +140,12 @@ class StationController(
         if (next == access) return
         access = next
         epoch++
+        stopListening()
+        listenFailed = false
+        stations = null
+        stationsMissing = false
+        stationsSilent = false
+        stationsAt = null
         me = null
         station = null
         stationAt = null
@@ -182,6 +206,56 @@ class StationController(
     fun readingsFresh(): Boolean = recent(readingsAt)
     fun fmFresh(): Boolean = recent(fmAt)
     fun dabFresh(): Boolean = recent(dabAt)
+    fun stationsFresh(): Boolean = !stationsSilent && recent(stationsAt)
+
+    /** Starts to hear [id], or stops when it is the one being heard. It only reads. */
+    @Synchronized
+    fun listen(id: Int) {
+        val at = access ?: return
+        val again = listening == id
+        stopListening()
+        listenFailed = false
+        if (again || !may(READ)) return
+        val mine = ++listens
+        listening = id
+        player.start(at.target, at.bearer, id) { failed ->
+            synchronized(this) {
+                if (mine == listens) {
+                    listening = null
+                    listenFailed = failed
+                }
+            }
+        }
+    }
+
+    @Synchronized
+    fun stopListening() {
+        listens++
+        listening = null
+        player.stop()
+    }
+
+    private fun readStations(at: Access, mine: Int) {
+        if (mine != epoch) return
+        val answered = api.read(at.target, at.bearer, "/api/stations")
+        synchronized(this) {
+            if (mine != epoch) return
+            if (answered is Answered.Refused && answered.reason == "NOT_FOUND") {
+                stationsMissing = true
+                return
+            }
+            if (answered is Answered.Refused && "stations_not_answering" in answered.reason) {
+                stationsSilent = true
+                return
+            }
+        }
+        done(mine, answered) {
+            stations = stationsOf(it.data)
+            stationsMissing = false
+            stationsSilent = false
+            stationsAt = clock()
+        }
+    }
 
     private fun recent(at: Long?): Boolean = at?.let { clock() - it <= STALE_AFTER_MS } == true
 
@@ -358,6 +432,7 @@ class StationController(
         }
         if (!alive) return
         when (what) {
+            Data.STATIONS -> readStations(at, mine)
             Data.BROADCAST -> getOffered(at, mine, "/api/v1/capabilities") { armOffered = it.data.optBoolean("arm") }
             Data.STATION -> {
                 readLive(at, mine)

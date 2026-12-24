@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
 private const val PAGE_PERIOD_MS = 3_000L
+/** The level meters of the stations are read more often. */
+private const val STATIONS_PERIOD_MS = 1_000L
 
 private val CODES = mapOf(
     "health" to mapOf(
@@ -136,13 +138,14 @@ fun StationPage(page: Page, station: StationController) {
         Page.ALARMS -> Data.ALARMS
         Page.SETTINGS -> Data.SETTINGS
         Page.SYSTEM -> Data.SYSTEM
+        Page.STATIONS -> Data.STATIONS
         else -> Data.STATION
     }
     var now by remember { mutableStateOf(0) }
     LaunchedEffect(what) {
         while (true) {
             station.refresh(what)
-            delay(PAGE_PERIOD_MS)
+            delay(if (what == Data.STATIONS) STATIONS_PERIOD_MS else PAGE_PERIOD_MS)
             // So that a reading that gets old is shown as old also when nothing arrives.
             now++
         }
@@ -156,7 +159,8 @@ fun StationPage(page: Page, station: StationController) {
     val fresh = now >= 0 && station.fresh()
     // An auditor gets no status, so none is called old.
     if (!fresh && !station.auditOnly) Text(stringResource(R.string.data_old), color = MaterialTheme.colorScheme.error)
-    if (station.station?.simulated == true) Text(stringResource(R.string.simulated_data))
+    // The stations are real audio in software: the word about the simulated transmitter does not belong on their page.
+    if (station.station?.simulated == true && what != Data.STATIONS) Text(stringResource(R.string.simulated_data))
     when (what) {
         Data.STATION -> StatusBody(station, fresh)
         Data.BROADCAST -> BroadcastBody(station, fresh)
@@ -164,6 +168,7 @@ fun StationPage(page: Page, station: StationController) {
         Data.ALARMS -> AlarmsBody(station, fresh)
         Data.SETTINGS -> SettingsBody(station, fresh)
         Data.SYSTEM -> SystemBody(station, fresh)
+        Data.STATIONS -> StationsBody(station)
     }
 }
 
