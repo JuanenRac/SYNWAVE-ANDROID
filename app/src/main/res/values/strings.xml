@@ -437,4 +437,23 @@
     <string name="close">Close</string>
     <string name="more">More</string>
     <string name="server_page">Server connection</string>
+    <string name="page_spectrum">Spectrum</string>
+    <string name="analyzer_none">The server has no RF analyzer configured.</string>
+    <string name="analyzer_receive_only">Reception only. Levels in dBFS, not calibrated.</string>
+    <string name="analyzer_no_link">The server cannot reach the analyzer.</string>
+    <string name="analyzer_waiting">Waiting for the first measurement…</string>
+    <string name="analyzer_scale">Scale: %1$s to %2$s dBFS</string>
+    <string name="analyzer_markers">Markers</string>
+    <string name="analyzer_tap">Tap the spectrum to set a marker (up to 4).</string>
+    <string name="analyzer_clear_markers">Remove the markers</string>
+    <string name="analyzer_signals">Signals found</string>
+    <string name="analyzer_tuning">Receiver tuning</string>
+    <string name="analyzer_not_tunable">This analyzer cannot be retuned.</string>
+    <string name="analyzer_tune_role">Retuning needs a signed in engineer or administrator.</string>
+    <string name="analyzer_frequency">Frequency (MHz, 24 to 1766)</string>
+    <string name="analyzer_gain">Gain (dB, optional)</string>
+    <string name="analyzer_tune">Tune the receiver</string>
+    <string name="analyzer_spectrum">Spectrum</string>
+    <string name="analyzer_waterfall">Waterfall</string>
+    <string name="analyzer_legend">Thick line: now. Thin lines: average and maximum held.</string>
 </resources>

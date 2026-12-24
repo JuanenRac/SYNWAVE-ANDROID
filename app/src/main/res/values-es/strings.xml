@@ -435,4 +435,23 @@
     <string name="close">Cerrar</string>
     <string name="more">Más</string>
     <string name="server_page">Conexión con el servidor</string>
+    <string name="page_spectrum">Espectro</string>
+    <string name="analyzer_none">El servidor no tiene ningún analizador de RF configurado.</string>
+    <string name="analyzer_receive_only">Solo recepción. Niveles en dBFS, sin calibrar.</string>
+    <string name="analyzer_no_link">El servidor no llega al analizador.</string>
+    <string name="analyzer_waiting">Esperando la primera medida…</string>
+    <string name="analyzer_scale">Escala: de %1$s a %2$s dBFS</string>
+    <string name="analyzer_markers">Marcadores</string>
+    <string name="analyzer_tap">Toca el espectro para poner un marcador (hasta 4).</string>
+    <string name="analyzer_clear_markers">Quitar los marcadores</string>
+    <string name="analyzer_signals">Señales encontradas</string>
+    <string name="analyzer_tuning">Sintonía del receptor</string>
+    <string name="analyzer_not_tunable">Este analizador no se puede sintonizar.</string>
+    <string name="analyzer_tune_role">Para sintonizar hace falta una sesión de ingeniero o administrador.</string>
+    <string name="analyzer_frequency">Frecuencia (MHz, de 24 a 1766)</string>
+    <string name="analyzer_gain">Ganancia (dB, opcional)</string>
+    <string name="analyzer_tune">Sintonizar el receptor</string>
+    <string name="analyzer_spectrum">Espectro</string>
+    <string name="analyzer_waterfall">Cascada</string>
+    <string name="analyzer_legend">Línea gruesa: ahora. Líneas finas: media y máximo retenido.</string>
 </resources>

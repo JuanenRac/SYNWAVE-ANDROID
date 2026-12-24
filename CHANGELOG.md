@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Spectrum page: live spectrum with average and maximum held, waterfall, up to four markers set by tapping, the signals found with their band or DAB block, and tuning of the receiver for an engineer or administrator, over the analyzer routes of SYNWAVE-SERVER. Reception only; simulated data is marked and levels are dBFS, not calibrated. Eight languages and tests. Not tried on a device or against a real receiver.
 - Sign-in as the first screen, as in the other phone applications of the family: official logo, state of the link, server address and certificate fingerprint, user, password with an eye, "remember me", the one-time code as its own step, saved servers, clear errors, where the first user of a new transmitter comes from, and reading without an account. The session is kept encrypted on the phone (never the password) until it expires or the person signs out. Eight languages and tests. Not tried on a device.
 - The application opens with the SYNWAVE logo, which is also its icon; the splash does not hold back the start.
 - A bar at the bottom with Status, Broadcast, Stations, Programme, Alarms and More; the account is behind the icon at the top. Sources are now in `model` and `network` packages and the screens in files by their part, as in the rest of the family.

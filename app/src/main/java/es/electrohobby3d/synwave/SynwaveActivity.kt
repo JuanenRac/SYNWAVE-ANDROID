@@ -75,6 +75,7 @@ private const val LOCAL_NETWORK_SDK = 37
 /** One for the whole run, so turning the phone does not sign out. */
 private var sharedAccount: AccountController? = null
 private var sharedStation: StationController? = null
+private var sharedAnalyzer: AnalyzerController? = null
 
 /** The splash is shown once for each start of the application. */
 private var splashShown = false
@@ -101,6 +102,9 @@ private fun controllerOf(context: Context, account: AccountController): StationC
     sharedStation ?: StationController(
         StationApi(httpOf(context)), Executors.newCachedThreadPool(), SystemClock::elapsedRealtime, account::expire, PhonePlayer(httpOf(context)),
     ).also { sharedStation = it }
+
+private fun analyzerControllerOf(context: Context): AnalyzerController =
+    sharedAnalyzer ?: AnalyzerController(StationApi(httpOf(context)), Executors.newSingleThreadExecutor()).also { sharedAnalyzer = it }
 
 private fun accountOf(context: Context): AccountController {
     sharedAccount?.let { return it }
@@ -207,6 +211,7 @@ class SynwaveActivity : ComponentActivity() {
                                 },
                                 view = view,
                                 canRead = access != null,
+                                access = access,
                                 theme = themeSetting,
                                 onTheme = { chosen ->
                                     store.saveTheme(chosen)
@@ -230,7 +235,7 @@ class SynwaveActivity : ComponentActivity() {
 
     /** The bar at the top, the page in the middle and the bar of the sections at the bottom. */
     @Composable
-    private fun Shell(page: Page, onPage: (Page) -> Unit, view: LinkView, canRead: Boolean, theme: String, onTheme: (String) -> Unit, onSignIn: () -> Unit) {
+    private fun Shell(page: Page, onPage: (Page) -> Unit, view: LinkView, canRead: Boolean, access: Access?, theme: String, onTheme: (String) -> Unit, onSignIn: () -> Unit) {
         var profile by rememberSaveable { mutableStateOf(false) }
         val auditor = account.session?.role == AUDITOR
         val sections = listOf(
@@ -294,6 +299,11 @@ class SynwaveActivity : ComponentActivity() {
                             if (canRead && !auditor) PageBody(page, account, station)
                         }
                         Page.MORE -> MorePage(account, canRead, theme, onTheme, onOpen = onPage, onAccount = { profile = true })
+                        Page.SPECTRUM -> {
+                            val analyzer = analyzerControllerOf(this@SynwaveActivity)
+                            SideEffect { analyzer.use(access) }
+                            SpectrumPage(analyzer, access?.signedIn == true && (station.may("configure") || station.may("administer")))
+                        }
                         Page.SERVER -> ServerPage(book, ::useBook)
                         else -> PageBody(page, account, station)
                     }
