@@ -4,7 +4,10 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // Accounts, roles, updates and backup as the application sees them.
-package es.electrohobby3d.synwave
+package es.electrohobby3d.synwave.model
+
+import es.electrohobby3d.synwave.*
+import es.electrohobby3d.synwave.network.*
 
 /** What an account may be offered. The server decides again on every request. */
 enum class Right { SEE_UPDATES, CHECK_UPDATES, INSTALL_UPDATES, BACKUP }
@@ -84,6 +87,9 @@ interface ServerApi {
     fun login(target: Target, user: String, password: String, code: String): Login
 
     fun logout(session: Session)
+
+    /** Asks whether a kept session is still good, and reads again who it belongs to. */
+    fun resume(session: Session): Answered<Session> = Answered.Ok(session)
 
     fun updates(session: Session): Answered<UpdateStatus>
 

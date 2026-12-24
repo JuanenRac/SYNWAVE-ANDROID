@@ -6,6 +6,8 @@
 // What the pages of the station show and ask. No order is kept to be sent later.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.network.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue

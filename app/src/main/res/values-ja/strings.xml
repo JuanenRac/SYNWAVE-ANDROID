@@ -72,7 +72,6 @@
     <string name="one_time_code">ワンタイムコードまたはリカバリーコード（求められる場合）</string>
     <string name="remember_me">ログイン情報を保存</string>
     <string name="remember_note">ユーザー名とパスワードは、このサーバー専用にこの端末へ暗号化して保存します。チェックを外すとすぐに削除します。</string>
-    <string name="sign_in_needs_server">先にサーバーのアドレスを保存してください。</string>
     <string name="sign_in_other_path">もう一方のアドレスを使う</string>
     <string name="signed_in_as">%1$s（%2$s）でログイン中</string>
     <string name="two_factor_on">二要素認証：有効</string>
@@ -112,7 +111,7 @@
     <string name="about_version">バージョン %1$s</string>
     <string name="about_text">サーバーのクライアントです。実機では未検証です。</string>
     <string name="help_connect">サーバー：HTTPS アドレスを入力し、独自の証明書の場合はインストール時に表示される SHA-256 フィンガープリントも入力します。複数のサーバーを保存できます。</string>
-    <string name="help_sign_in">管理者が作成したユーザーでログインします。二要素認証の場合は認証アプリのコードも入力します。アプリを終了するとセッションは破棄されます。</string>
+    <string name="help_sign_in">管理者が作成したユーザーでログインします。二要素認証の場合は認証アプリのコードも入力します。セッションは暗号化して保存され、期限切れかログアウトまで続きます。</string>
     <string name="help_updates">更新は権限のある役割にのみ表示され、サーバーで有効な操作だけを行います。確認なしにインストールすることはありません。</string>
     <string name="help_backup">管理者は暗号化バックアップをファイルに保存できます。復元はスマートフォンではなくコンピューターのコンソールで行います。</string>
     <string name="help_rf">送信には、オペレーターの役割でアーム、送信開始の順に2つの操作を確認する必要があります。サーバーでアームが有効な場合に限ります（現在は模擬監視装置のみ）。操作は自動で再送されません。停止は確認不要です。</string>
@@ -421,4 +420,19 @@
     <string name="sta_encoder">エンコーダーが動いていません</string>
     <string name="sta_mux_input">マルチプレクサーにこの局の音声が届いていません</string>
     <string name="sta_chain">マルチプレクサーが動いていません</string>
+    <string name="tagline">FM・DAB+ 送信機</string>
+    <string name="restoring">サーバーに接続しています…</string>
+    <string name="saved_servers">保存したサーバー</string>
+    <string name="browse_on">アカウントなしで閲覧</string>
+    <string name="browse_off">アカウントでログイン</string>
+    <string name="connect">接続</string>
+    <string name="no_user_yet">ユーザーがまだありませんか？</string>
+    <string name="help_first_user">新しい送信機にはユーザーがありません。インストーラーは最初のトークンを送信機の /etc/synwave/first-admin-token に保存します（送信機上で sudo cat で読みます）。ブラウザーで SYNWAVE Studio (https://アドレス:8471) を開き、そのトークンで入り、10 文字以上のパスワードで自分のユーザーを作成し、そのファイルを削除してから、ここでログインしてください。</string>
+    <string name="two_factor_title">二要素認証</string>
+    <string name="code">コード</string>
+    <string name="session_note">パスワードはこの端末に保存されません。セッションは暗号化して保存され、期限切れかログアウトまで有効です。</string>
+    <string name="reading_only">アカウントなしで閲覧中です。命令は送信できません。</string>
+    <string name="close">閉じる</string>
+    <string name="more">その他</string>
+    <string name="server_page">サーバー接続</string>
 </resources>

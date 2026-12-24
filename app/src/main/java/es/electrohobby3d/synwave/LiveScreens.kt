@@ -6,6 +6,8 @@
 // The live readings on the status page. Nothing here sends anything.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.network.*
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text

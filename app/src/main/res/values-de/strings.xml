@@ -72,7 +72,6 @@
     <string name="one_time_code">Einmal- oder Wiederherstellungscode, falls das Konto ihn verlangt</string>
     <string name="remember_me">Angemeldet bleiben</string>
     <string name="remember_note">Benutzer und Passwort werden verschlüsselt auf diesem Telefon gespeichert, nur für diesen Server. Zum sofortigen Vergessen abwählen.</string>
-    <string name="sign_in_needs_server">Zuerst die Serveradresse speichern.</string>
     <string name="sign_in_other_path">Andere Adresse verwenden</string>
     <string name="signed_in_as">Angemeldet als %1$s (%2$s)</string>
     <string name="two_factor_on">Zweiter Faktor: an</string>
@@ -112,7 +111,7 @@
     <string name="about_version">Version %1$s</string>
     <string name="about_text">Ein Client des Servers. Nicht an echten Geräten erprobt.</string>
     <string name="help_connect">Server: HTTPS-Adresse eintragen und bei eigenem Zertifikat den bei der Installation angezeigten SHA-256-Fingerabdruck. Mehrere Server können gespeichert werden.</string>
-    <string name="help_sign_in">Mit dem vom Administrator angelegten Benutzer anmelden. Bei zweitem Faktor auch den Code der Authenticator-App eingeben. Die Sitzung wird beim Beenden der App vergessen.</string>
+    <string name="help_sign_in">Mit dem vom Administrator angelegten Benutzer anmelden. Bei zweitem Faktor auch den Code der Authenticator-App eingeben. Die Sitzung bleibt verschlüsselt erhalten, bis sie abläuft oder Sie sich abmelden.</string>
     <string name="help_updates">Aktualisierungen erscheinen nur für berechtigte Rollen und tun nur, was der Server freigeschaltet hat. Nichts wird ohne Bestätigung installiert.</string>
     <string name="help_backup">Ein Administrator kann eine verschlüsselte Sicherung in eine Datei speichern. Wiederhergestellt wird sie in der Konsole am Computer, nicht am Telefon.</string>
     <string name="help_rf">Senden erfordert zwei bestätigte Befehle, erst scharfschalten, dann senden, mit der Rolle Bediener und nur, wenn der Server das Scharfschalten aktiviert hat (heute nur mit simuliertem Überwacher). Kein Befehl wird von selbst erneut gesendet. Stopp braucht keine Bestätigung.</string>
@@ -421,4 +420,19 @@
     <string name="sta_encoder">Der Encoder läuft nicht</string>
     <string name="sta_mux_input">Der Multiplexer erhält keinen Ton dieses Senders</string>
     <string name="sta_chain">Der Multiplexer läuft nicht</string>
+    <string name="tagline">FM- und DAB+-Sender</string>
+    <string name="restoring">Verbindung zum Server…</string>
+    <string name="saved_servers">Gespeicherte Server</string>
+    <string name="browse_on">Ohne Konto lesen</string>
+    <string name="browse_off">Mit einem Konto anmelden</string>
+    <string name="connect">Verbinden</string>
+    <string name="no_user_yet">Noch kein Benutzer?</string>
+    <string name="help_first_user">Ein neuer Sender hat keinen Benutzer. Der Installer legt darauf ein erstes Token ab, in /etc/synwave/first-admin-token (dort lesen mit: sudo cat). SYNWAVE Studio im Browser öffnen (https://Adresse:8471), mit diesem Token eintreten, den eigenen Benutzer mit einem Passwort ab 10 Zeichen anlegen, die Datei löschen und sich hier anmelden.</string>
+    <string name="two_factor_title">Zweiter Faktor</string>
+    <string name="code">Code</string>
+    <string name="session_note">Ihr Passwort wird nicht auf dem Telefon gespeichert. Die Sitzung schon, verschlüsselt, bis sie abläuft oder Sie sich abmelden.</string>
+    <string name="reading_only">Sie lesen ohne Konto: Befehle können nicht gesendet werden.</string>
+    <string name="close">Schließen</string>
+    <string name="more">Mehr</string>
+    <string name="server_page">Serververbindung</string>
 </resources>

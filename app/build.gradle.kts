@@ -29,6 +29,7 @@ dependencies {
     // Lint stops a release build when the old Fragment that the Data Layer brings is used with activity results.
     implementation("androidx.fragment:fragment:1.8.9")
     implementation("androidx.compose.material3:material3")
+    implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.compose.ui:ui")
     // The Data Layer of Wear OS, to hand the session over to the watch.
     implementation("com.google.android.gms:play-services-wearable:20.0.1")

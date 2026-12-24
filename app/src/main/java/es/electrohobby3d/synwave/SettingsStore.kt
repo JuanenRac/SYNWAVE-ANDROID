@@ -5,6 +5,8 @@
 // =============================================================================
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.network.*
 import android.content.Context
 
 /** The settings on the device. They hold no secret and are not copied to backups. */

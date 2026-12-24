@@ -4,8 +4,10 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // The accounts, updates and backup of SYNWAVE-SERVER.
-package es.electrohobby3d.synwave
+package es.electrohobby3d.synwave.network
 
+import es.electrohobby3d.synwave.*
+import es.electrohobby3d.synwave.model.*
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -80,6 +82,11 @@ class SynwaveApi(private val http: Http) : ServerApi {
         val account = call(session, "GET", "/api/auth/account") { it.optBoolean("two_factor") }
         return Login.Ok(session.copy(twoFactor = (account as? Answered.Ok)?.value == true))
     }
+
+    override fun resume(session: Session): Answered<Session> =
+        call(session, "GET", "/api/auth/account") {
+            session.copy(name = it.optString("actor"), role = it.optString("role"), twoFactor = it.optBoolean("two_factor"))
+        }
 
     override fun logout(session: Session) {
         http.send(session.target, "POST", "/api/auth/logout", session.token, Payload.json("{}"))

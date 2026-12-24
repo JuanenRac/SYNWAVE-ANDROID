@@ -72,7 +72,6 @@
     <string name="one_time_code">Codice monouso o di recupero, se l\'account lo richiede</string>
     <string name="remember_me">Ricordami</string>
     <string name="remember_note">Utente e password sono conservati cifrati su questo telefono, solo per questo server. Togli la spunta per dimenticarli subito.</string>
-    <string name="sign_in_needs_server">Salva prima l\'indirizzo del server.</string>
     <string name="sign_in_other_path">Usa l\'altro indirizzo</string>
     <string name="signed_in_as">Accesso come %1$s (%2$s)</string>
     <string name="two_factor_on">Secondo fattore: attivo</string>
@@ -112,7 +111,7 @@
     <string name="about_version">Versione %1$s</string>
     <string name="about_text">Un client del server. Non provato su apparati reali.</string>
     <string name="help_connect">Server: inserisci l\'indirizzo HTTPS e, con un certificato proprio, l\'impronta SHA-256 mostrata all\'installazione. Si possono salvare più server.</string>
-    <string name="help_sign_in">Accedi con l\'utente creato da un amministratore. Con il secondo fattore scrivi anche il codice dell\'app di autenticazione. La sessione si dimentica alla chiusura dell\'app.</string>
+    <string name="help_sign_in">Accedi con l\'utente creato da un amministratore. Con il secondo fattore scrivi anche il codice dell\'app di autenticazione. La sessione resta, cifrata, finché non scade o esci.</string>
     <string name="help_updates">Gli aggiornamenti compaiono solo per i ruoli autorizzati e fanno solo ciò che il server ha attivato. Nulla si installa senza conferma.</string>
     <string name="help_backup">Un amministratore può salvare un backup cifrato in un file. Si ripristina dalla console sul computer, non dal telefono.</string>
     <string name="help_rf">Per andare in onda servono due comandi confermati, armare e poi andare in onda, con il ruolo operatore e solo se il server ha l’armamento attivo (oggi solo con un supervisore simulato). Nessun comando viene ripetuto da solo. Ferma non chiede conferma.</string>
@@ -421,4 +420,19 @@
     <string name="sta_encoder">Il codificatore non funziona</string>
     <string name="sta_mux_input">Il multiplatore non riceve l’audio di questa stazione</string>
     <string name="sta_chain">Il multiplatore non funziona</string>
+    <string name="tagline">Trasmettitore FM e DAB+</string>
+    <string name="restoring">Connessione al server…</string>
+    <string name="saved_servers">Server salvati</string>
+    <string name="browse_on">Leggi senza account</string>
+    <string name="browse_off">Accedi con un account</string>
+    <string name="connect">Connetti</string>
+    <string name="no_user_yet">Nessun utente ancora?</string>
+    <string name="help_first_user">Un trasmettitore nuovo non ha utenti. L\'installatore vi lascia un primo token, in /etc/synwave/first-admin-token (si legge lì con: sudo cat). Apri SYNWAVE Studio in un browser (https://indirizzo:8471), entra con quel token, crea il tuo utente con una password di almeno 10 caratteri, cancella quel file e accedi qui.</string>
+    <string name="two_factor_title">Secondo fattore</string>
+    <string name="code">Codice</string>
+    <string name="session_note">La password non resta sul telefono. La sessione sì, cifrata, finché non scade o esci.</string>
+    <string name="reading_only">Stai leggendo senza account: non si possono inviare ordini.</string>
+    <string name="close">Chiudi</string>
+    <string name="more">Altro</string>
+    <string name="server_page">Connessione al server</string>
 </resources>

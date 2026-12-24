@@ -5,8 +5,10 @@
 // =============================================================================
 // The DAB+ streaming stations of the server computer, only read and heard: they are added and changed in SYNWAVE-STUDIO.
 // Nothing here talks to the network and nothing leads to a transmission.
-package es.electrohobby3d.synwave
+package es.electrohobby3d.synwave.model
 
+import es.electrohobby3d.synwave.*
+import es.electrohobby3d.synwave.network.*
 import org.json.JSONObject
 
 /** Left and right, peak and RMS in dBFS; null is a level the service does not give. */

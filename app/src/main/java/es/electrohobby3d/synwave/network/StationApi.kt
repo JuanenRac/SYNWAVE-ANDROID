@@ -5,8 +5,10 @@
 // =============================================================================
 // Reads and orders of /api/v1 and of the server program. The orders that lead to a transmission are in Air.kt and are
 // sent only on a person's confirmation.
-package es.electrohobby3d.synwave
+package es.electrohobby3d.synwave.network
 
+import es.electrohobby3d.synwave.*
+import es.electrohobby3d.synwave.model.*
 import org.json.JSONException
 import org.json.JSONObject
 import java.net.URLEncoder

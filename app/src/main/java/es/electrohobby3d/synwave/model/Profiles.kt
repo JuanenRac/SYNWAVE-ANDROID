@@ -4,8 +4,10 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // The servers saved on this phone.
-package es.electrohobby3d.synwave
+package es.electrohobby3d.synwave.model
 
+import es.electrohobby3d.synwave.*
+import es.electrohobby3d.synwave.network.*
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject

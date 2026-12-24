@@ -4,8 +4,10 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // Requests over HTTPS with the certificate of the equipment, when one is given. Plain http goes only to a private address.
-package es.electrohobby3d.synwave
+package es.electrohobby3d.synwave.network
 
+import es.electrohobby3d.synwave.*
+import es.electrohobby3d.synwave.model.*
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream

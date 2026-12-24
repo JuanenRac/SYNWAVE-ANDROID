@@ -4,8 +4,10 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // What SYNWAVE-SERVER says about the station, and the orders the application builds. Nothing here talks to the network.
-package es.electrohobby3d.synwave
+package es.electrohobby3d.synwave.model
 
+import es.electrohobby3d.synwave.*
+import es.electrohobby3d.synwave.network.*
 import org.json.JSONArray
 import org.json.JSONObject
 

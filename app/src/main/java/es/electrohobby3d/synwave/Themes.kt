@@ -7,6 +7,9 @@
 // and black of the logo and banner. A theme changes colours only: every state is also told in words.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.network.*
+
 /** The colours of one theme, as 0xAARRGGBB. */
 data class Theme(
     val id: String,

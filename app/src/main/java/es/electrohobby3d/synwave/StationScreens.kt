@@ -6,6 +6,8 @@
 // Status, programme, alarms, settings and system. Every state is told in words.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.network.*
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build

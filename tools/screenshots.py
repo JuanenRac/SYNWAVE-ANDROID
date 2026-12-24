@@ -99,13 +99,14 @@ def main() -> None:
     try:
         adb("install", "-r", str(ROOT / "app" / "build" / "outputs" / "apk" / "debug" / "app-debug.apk"))
         shell("settings", "put", "secure", "show_ime_with_hard_keyboard", "0")
-        shell("am", "start", "-W", "-n", f"{APP}/.MainActivity")
+        shell("am", "start", "-W", "-n", f"{APP}/.SynwaveActivity")
         wait_for("No server configured")
         capture("not-configured", 405)
+        tap(wait_for("Read without an account"))
         write(0, "10.0.2.2:8443")
         write(2, hashlib.sha256(der).hexdigest())
         write(3, login)
-        tap(wait_for("Save"))
+        tap(wait_for("Connect"))
         wait_for("Connected")
         capture("connected", 405)
         order = {"command_id": str(uuid.uuid4()), "actor": "demo-engineer", "target": "rf", "action": "rf.inhibit", "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}

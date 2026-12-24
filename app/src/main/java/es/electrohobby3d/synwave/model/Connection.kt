@@ -3,7 +3,10 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
-package es.electrohobby3d.synwave
+package es.electrohobby3d.synwave.model
+
+import es.electrohobby3d.synwave.*
+import es.electrohobby3d.synwave.network.*
 
 enum class Connection { NOT_CONFIGURED, CONNECTING, CONNECTED, STALE, NOT_CONNECTED }
 
