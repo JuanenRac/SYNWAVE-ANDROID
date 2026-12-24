@@ -435,4 +435,23 @@
     <string name="close">Fermer</string>
     <string name="more">Plus</string>
     <string name="server_page">Connexion au serveur</string>
+    <string name="page_spectrum">Spectre</string>
+    <string name="analyzer_none">Le serveur n\'a aucun analyseur RF configuré.</string>
+    <string name="analyzer_receive_only">Réception seule. Niveaux en dBFS, non étalonnés.</string>
+    <string name="analyzer_no_link">Le serveur n\'atteint pas l\'analyseur.</string>
+    <string name="analyzer_waiting">En attente de la première mesure…</string>
+    <string name="analyzer_scale">Échelle : de %1$s à %2$s dBFS</string>
+    <string name="analyzer_markers">Marqueurs</string>
+    <string name="analyzer_tap">Touchez le spectre pour poser un marqueur (4 au plus).</string>
+    <string name="analyzer_clear_markers">Retirer les marqueurs</string>
+    <string name="analyzer_signals">Signaux trouvés</string>
+    <string name="analyzer_tuning">Accord du récepteur</string>
+    <string name="analyzer_not_tunable">Cet analyseur ne peut pas être accordé.</string>
+    <string name="analyzer_tune_role">Pour accorder, il faut une session d\'ingénieur ou d\'administrateur.</string>
+    <string name="analyzer_frequency">Fréquence (MHz, de 24 à 1766)</string>
+    <string name="analyzer_gain">Gain (dB, facultatif)</string>
+    <string name="analyzer_tune">Accorder le récepteur</string>
+    <string name="analyzer_spectrum">Spectre</string>
+    <string name="analyzer_waterfall">Cascade</string>
+    <string name="analyzer_legend">Trait épais : maintenant. Traits fins : moyenne et maximum retenu.</string>
 </resources>

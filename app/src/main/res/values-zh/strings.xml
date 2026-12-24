@@ -435,4 +435,23 @@
     <string name="close">关闭</string>
     <string name="more">更多</string>
     <string name="server_page">服务器连接</string>
+    <string name="page_spectrum">频谱</string>
+    <string name="analyzer_none">服务器未配置射频分析仪。</string>
+    <string name="analyzer_receive_only">仅接收。电平单位为 dBFS，未经校准。</string>
+    <string name="analyzer_no_link">服务器无法连接分析仪。</string>
+    <string name="analyzer_waiting">正在等待首次测量…</string>
+    <string name="analyzer_scale">刻度：%1$s 至 %2$s dBFS</string>
+    <string name="analyzer_markers">标记</string>
+    <string name="analyzer_tap">点按频谱以放置标记（最多 4 个）。</string>
+    <string name="analyzer_clear_markers">清除标记</string>
+    <string name="analyzer_signals">检测到的信号</string>
+    <string name="analyzer_tuning">接收机调谐</string>
+    <string name="analyzer_not_tunable">该分析仪无法调谐。</string>
+    <string name="analyzer_tune_role">调谐需要以工程师或管理员身份登录。</string>
+    <string name="analyzer_frequency">频率（MHz，24 至 1766）</string>
+    <string name="analyzer_gain">增益（dB，可选）</string>
+    <string name="analyzer_tune">调谐接收机</string>
+    <string name="analyzer_spectrum">频谱</string>
+    <string name="analyzer_waterfall">瀑布图</string>
+    <string name="analyzer_legend">粗线：当前。细线：平均值与最大保持。</string>
 </resources>

@@ -44,7 +44,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
 /** The first six are on the bar at the bottom; the rest open from the last of them. */
-enum class Page { STATUS, BROADCAST, STATIONS, PROGRAMME, ALARMS, MORE, SERVER, SETTINGS, SYSTEM, UPDATES, BACKUP, HELP, ABOUT }
+enum class Page { STATUS, BROADCAST, STATIONS, PROGRAMME, ALARMS, MORE, SPECTRUM, SERVER, SETTINGS, SYSTEM, UPDATES, BACKUP, HELP, ABOUT }
 
 internal val STATION_PAGES = setOf(Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM, Page.STATIONS)
 
@@ -134,6 +134,7 @@ internal fun pageTitle(page: Page): Int = when (page) {
     Page.PROGRAMME -> R.string.page_programme
     Page.ALARMS -> R.string.page_alarms
     Page.MORE -> R.string.more
+    Page.SPECTRUM -> R.string.page_spectrum
     Page.SERVER -> R.string.server_page
     Page.SETTINGS -> R.string.page_settings
     Page.SYSTEM -> R.string.page_system
@@ -149,6 +150,7 @@ fun MorePage(account: AccountController, canRead: Boolean, theme: String, onThem
     val rights = account.rights
     val auditor = account.session?.role == AUDITOR
     val pages = buildList {
+        if (canRead && !auditor) add(Page.SPECTRUM)
         add(Page.SERVER)
         if (canRead && !auditor) add(Page.SETTINGS)
         if (canRead) add(Page.SYSTEM)

@@ -435,4 +435,23 @@
     <string name="close">Schließen</string>
     <string name="more">Mehr</string>
     <string name="server_page">Serververbindung</string>
+    <string name="page_spectrum">Spektrum</string>
+    <string name="analyzer_none">Auf dem Server ist kein HF-Analysator eingerichtet.</string>
+    <string name="analyzer_receive_only">Nur Empfang. Pegel in dBFS, nicht kalibriert.</string>
+    <string name="analyzer_no_link">Der Server erreicht den Analysator nicht.</string>
+    <string name="analyzer_waiting">Warten auf die erste Messung…</string>
+    <string name="analyzer_scale">Skala: %1$s bis %2$s dBFS</string>
+    <string name="analyzer_markers">Marker</string>
+    <string name="analyzer_tap">Auf das Spektrum tippen, um einen Marker zu setzen (bis zu 4).</string>
+    <string name="analyzer_clear_markers">Marker entfernen</string>
+    <string name="analyzer_signals">Gefundene Signale</string>
+    <string name="analyzer_tuning">Abstimmung des Empfängers</string>
+    <string name="analyzer_not_tunable">Dieser Analysator lässt sich nicht abstimmen.</string>
+    <string name="analyzer_tune_role">Zum Abstimmen ist eine Anmeldung als Ingenieur oder Administrator nötig.</string>
+    <string name="analyzer_frequency">Frequenz (MHz, 24 bis 1766)</string>
+    <string name="analyzer_gain">Verstärkung (dB, optional)</string>
+    <string name="analyzer_tune">Empfänger abstimmen</string>
+    <string name="analyzer_spectrum">Spektrum</string>
+    <string name="analyzer_waterfall">Wasserfall</string>
+    <string name="analyzer_legend">Dicke Linie: jetzt. Dünne Linien: Mittelwert und gehaltenes Maximum.</string>
 </resources>

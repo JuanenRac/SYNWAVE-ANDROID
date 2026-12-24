@@ -435,4 +435,23 @@
     <string name="close">閉じる</string>
     <string name="more">その他</string>
     <string name="server_page">サーバー接続</string>
+    <string name="page_spectrum">スペクトラム</string>
+    <string name="analyzer_none">サーバーに RF アナライザーが設定されていません。</string>
+    <string name="analyzer_receive_only">受信のみ。レベルは dBFS（未校正）です。</string>
+    <string name="analyzer_no_link">サーバーがアナライザーに接続できません。</string>
+    <string name="analyzer_waiting">最初の測定を待っています…</string>
+    <string name="analyzer_scale">目盛: %1$s ～ %2$s dBFS</string>
+    <string name="analyzer_markers">マーカー</string>
+    <string name="analyzer_tap">スペクトラムをタップするとマーカーを置けます（最大 4 個）。</string>
+    <string name="analyzer_clear_markers">マーカーを消す</string>
+    <string name="analyzer_signals">検出した信号</string>
+    <string name="analyzer_tuning">受信機の同調</string>
+    <string name="analyzer_not_tunable">このアナライザーは同調を変更できません。</string>
+    <string name="analyzer_tune_role">同調の変更にはエンジニアか管理者のログインが必要です。</string>
+    <string name="analyzer_frequency">周波数（MHz、24 ～ 1766）</string>
+    <string name="analyzer_gain">ゲイン（dB、省略可）</string>
+    <string name="analyzer_tune">受信機を同調する</string>
+    <string name="analyzer_spectrum">スペクトラム</string>
+    <string name="analyzer_waterfall">ウォーターフォール</string>
+    <string name="analyzer_legend">太線: 現在。細線: 平均と最大値保持。</string>
 </resources>
