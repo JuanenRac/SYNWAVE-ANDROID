@@ -8,6 +8,7 @@ package es.electrohobby3d.synwave
 
 import es.electrohobby3d.synwave.model.*
 import es.electrohobby3d.synwave.network.*
+import es.electrohobby3d.synwave.model.Feature
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -34,6 +35,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,7 +47,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
 /** The first six are on the bar at the bottom; the rest open from the last of them. */
-enum class Page { STATUS, BROADCAST, STATIONS, PROGRAMME, ALARMS, MORE, SPECTRUM, SERVER, SETTINGS, SYSTEM, UPDATES, BACKUP, HELP, ABOUT }
+enum class Page { STATUS, BROADCAST, STATIONS, PROGRAMME, ALARMS, MORE, SPECTRUM, SERVER, SETTINGS, SYSTEM, UPDATES, BACKUP, HELP, ABOUT, HISTORY, CHECKS, NODES, APP }
 
 internal val STATION_PAGES = setOf(Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM, Page.STATIONS)
 
@@ -82,11 +85,29 @@ fun PlainField(value: String, onChange: (String) -> Unit, label: String) {
 }
 
 @Composable
-fun Confirm(text: String, onYes: () -> Unit, onNo: () -> Unit) {
+fun Confirm(text: String, onYes: () -> Unit, onNo: () -> Unit, sensitive: Boolean = true) {
+    val gate = LocalLockGate.current
+    val scope = rememberCoroutineScope()
+    var asking by remember { mutableStateOf(false) }
+    val title = stringResource(R.string.lock_prompt_title)
+    val subtitle = stringResource(R.string.lock_prompt_order)
+    // Gone with its question, an order is not sent: the phone's answer is waited for inside the dialog.
+    val yes: () -> Unit = {
+        if (!sensitive || gate == null) {
+            onYes()
+        } else if (!asking) {
+            asking = true
+            scope.launch {
+                val allowed = gate.allow(title, subtitle)
+                asking = false
+                if (allowed) onYes()
+            }
+        }
+    }
     AlertDialog(
         onDismissRequest = onNo,
         text = { QuestionBody(text, onNo) },
-        confirmButton = { TextButton(onClick = onYes) { Text(stringResource(R.string.confirm)) } },
+        confirmButton = { TextButton(onClick = yes) { Text(stringResource(R.string.confirm)) } },
         dismissButton = { TextButton(onClick = onNo) { Text(stringResource(R.string.cancel)) } },
     )
 }
@@ -142,6 +163,10 @@ internal fun pageTitle(page: Page): Int = when (page) {
     Page.BACKUP -> R.string.backup
     Page.HELP -> R.string.help
     Page.ABOUT -> R.string.about
+    Page.HISTORY -> R.string.page_history
+    Page.CHECKS -> R.string.page_checks
+    Page.NODES -> R.string.feature_nodes
+    Page.APP -> R.string.page_app
 }
 
 /** The last page of the bar. Updates and backup appear only for an account that may use them. */
@@ -149,18 +174,32 @@ internal fun pageTitle(page: Page): Int = when (page) {
 fun MorePage(account: AccountController, canRead: Boolean, theme: String, onTheme: (String) -> Unit, onOpen: (Page) -> Unit, onAccount: () -> Unit) {
     val rights = account.rights
     val auditor = account.session?.role == AUDITOR
-    val pages = buildList {
-        if (canRead && !auditor) add(Page.SPECTRUM)
+    val reads = canRead && !auditor
+    val history = featureOn(Feature.HISTORY) || featureOn(Feature.REPORT)
+    val monitoring = buildList {
+        if (reads) {
+            add(Page.SPECTRUM)
+            if (history) add(Page.HISTORY)
+            if (featureOn(Feature.CHECKS)) add(Page.CHECKS)
+            if (featureOn(Feature.NODES)) add(Page.NODES)
+        }
+    }
+    val stationPages = buildList {
         add(Page.SERVER)
-        if (canRead && !auditor) add(Page.SETTINGS)
+        if (reads) add(Page.SETTINGS)
         if (canRead) add(Page.SYSTEM)
         if (Right.SEE_UPDATES in rights) add(Page.UPDATES)
         if (Right.BACKUP in rights) add(Page.BACKUP)
-        add(Page.HELP)
-        add(Page.ABOUT)
     }
     OutlinedButton(onClick = onAccount, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.account)) }
-    pages.forEach { page -> OutlinedButton(onClick = { onOpen(page) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(pageTitle(page))) } }
+    listOf(
+        R.string.group_monitoring to monitoring,
+        R.string.group_station to stationPages,
+        R.string.group_app to listOf(Page.APP, Page.HELP, Page.ABOUT),
+    ).filter { it.second.isNotEmpty() }.forEach { (title, pages) ->
+        Text(stringResource(title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.fillMaxWidth())
+        pages.forEach { page -> OutlinedButton(onClick = { onOpen(page) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(pageTitle(page))) } }
+    }
     ThemePicker(theme, onTheme)
 }
 

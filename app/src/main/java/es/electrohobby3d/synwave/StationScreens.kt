@@ -208,7 +208,7 @@ private fun StatusBody(station: StationController, fresh: Boolean) {
         Confirm(stringResource(R.string.ask_mute_confirm), {
             asking = false
             station.requestMute()
-        }, { asking = false })
+        }, { asking = false }, sensitive = false)
     }
     LiveReadings(station, fresh)
     Heading(R.string.active_alarms)
