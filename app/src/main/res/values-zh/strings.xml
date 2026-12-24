@@ -403,7 +403,8 @@
     <string name="stations_dls">接收机上的文字（DLS）</string>
     <string name="stations_left">左</string>
     <string name="stations_right">右</string>
-    <string name="stations_no_level">无电平</string>
+    <string name="stations_no_level">无数据</string>
+    <string name="stations_playing">正在收听：%1$s</string>
     <string name="stations_level">峰值 %1$s，RMS %2$s dBFS</string>
     <string name="stations_listen">在本机收听</string>
     <string name="stations_stop_listen">停止收听</string>

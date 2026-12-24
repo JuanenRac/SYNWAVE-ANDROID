@@ -79,7 +79,9 @@ class StationController(
     /** True when the station service did not answer the last time: what is shown may be old. */
     var stationsSilent by mutableStateOf(false)
         private set
-    private var stationsAt by mutableStateOf<Long?>(null)
+    /** When the stations were last read. */
+    var stationsAt by mutableStateOf<Long?>(null)
+        private set
     /** The station heard on this phone, or null. */
     var listening by mutableStateOf<Int?>(null)
         private set
