@@ -7,6 +7,11 @@ All notable changes to this project are documented here.
 - The stop button is at the foot of every screen (the first one, account, updates, backup, help and about too) while the station is armed or on air, for who may stop, and it takes room from the page without covering it. Away from the station pages the state of the transmitter is read every three seconds, with a signed in session only and only while the application is open. Not tried on a device.
 - Status page: without the time reference, whoever may arm can renew the time left, for FM only, after a confirmation, in the eight languages. The server refuses it while DAB is enabled; nothing is armed or transmitted. It needs a server with that route.
 
+### Changed
+
+- README (eight languages): the quick facts give the number of automated tests.
+- The test run names every test in its log.
+
 ## [0.0.1] - Live readings, inputs and the emission page
 
 - Repository skeleton: Jetpack Compose application that shows it is not connected, in eight languages; unit test.

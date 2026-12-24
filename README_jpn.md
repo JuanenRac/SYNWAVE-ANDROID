@@ -45,6 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | 技術構成 | Kotlin, Jetpack Compose |
 | 対象 | Android のスマートフォンとタブレット |
 | ライセンス | GPL-3.0-or-later |
+| テスト | 88 (`gradle test`) |
 
 ## 📡 これは何か
 

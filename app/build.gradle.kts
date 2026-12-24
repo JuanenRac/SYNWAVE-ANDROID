@@ -19,6 +19,8 @@ android {
         versionName = "0.0.1"
     }
     buildFeatures { compose = true }
+    // Each test is named in the log, so that their number can be read from a run.
+    testOptions { unitTests.all { it.testLogging { events("passed", "skipped", "failed") } } }
 }
 
 dependencies {
