@@ -41,7 +41,7 @@ val RDS_FIELDS = listOf("radiotext")
 
 internal fun JSONObject.textOrNull(name: String): String? = if (isNull(name)) null else optString(name).ifEmpty { null }
 
-private fun JSONObject.longOrNull(name: String): Long? = if (isNull(name) || !has(name)) null else optLong(name)
+internal fun JSONObject.longOrNull(name: String): Long? = if (isNull(name) || !has(name)) null else optLong(name)
 
 internal fun <T> JSONArray?.map(read: (JSONObject) -> T): List<T> =
     (0 until (this?.length() ?: 0)).mapNotNull { this?.optJSONObject(it) }.map(read)
@@ -92,12 +92,6 @@ fun stationOf(data: JSONObject): StationState {
         // A lock that cannot be read is taken as set.
         localOnly = lock?.let { if (!it.optBoolean("readable")) "UNREADABLE" else if (it.optBoolean("locked")) "SET" else "OFF" },
     )
-}
-
-data class Reading(val metric: String, val value: String?, val unit: String, val quality: String, val ageMs: Long?)
-
-fun readingsOf(data: JSONObject): List<Reading> = data.optJSONArray("readings").map {
-    Reading(it.optString("metric_id"), it.textOrNull("value"), it.optString("unit"), it.optString("quality"), it.longOrNull("age_ms"))
 }
 
 data class Alarm(
