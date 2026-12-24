@@ -1,22 +1,21 @@
 // =============================================================================
-// SYNWAVE - ConnectionScreen.kt
+// SYNWAVE - HomeScreens.kt
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
+// What the link to the transmitter says, and the page where the server is set.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.network.*
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -41,7 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
-private fun stateText(connection: Connection): Int = when (connection) {
+internal fun stateText(connection: Connection): Int = when (connection) {
     Connection.NOT_CONFIGURED -> R.string.not_configured
     Connection.CONNECTING -> R.string.connecting
     Connection.CONNECTED -> R.string.connected
@@ -75,38 +74,10 @@ private fun muteText(mute: Mute): Int = when (mute) {
     Mute.UNKNOWN -> R.string.mute_unknown
 }
 
+/** How the link to the transmitter is, and what it says of a request to mute. */
 @Composable
-fun ConnectionScreen(
-    view: LinkView,
-    book: ProfileBook,
-    account: AccountController,
-    localNetworkDenied: Boolean,
-    theme: String,
-    onTheme: (String) -> Unit,
-    onBook: (ProfileBook) -> Unit,
-    onOpen: (Page) -> Unit,
-) {
-    val saved = settingsOf(book.current)
-    var ethernet by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.ethernetAddress) }
-    var screenWifi by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.screenWifiAddress) }
-    var fingerprint by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.fingerprint) }
-    var choice by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.choice) }
-    var name by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(book.current.name) }
-    // Not saveable on purpose: the token stays out of the saved state of the activity.
-    var token by remember { mutableStateOf(SessionToken.value) }
-
-    val ethernetWrong = ethernet.isNotBlank() && parseAddress(ethernet) == null
-    val screenWifiWrong = screenWifi.isNotBlank() && parseAddress(screenWifi) == null
-    val fingerprintWrong = fingerprint.isNotBlank() && parseFingerprint(fingerprint) == null
-    val tokenWrong = token.isNotBlank() && !isToken(token.trim())
-    val plain = listOf(ethernet, screenWifi).mapNotNull(::parseAddress).filter { !it.secure }
-
-    Column(
-        modifier = Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text("SYNWAVE", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
+fun ConnectionCard(view: LinkView, localNetworkDenied: Boolean) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(stateText(view.connection)), style = MaterialTheme.typography.titleLarge)
         view.failure?.let { Text(stringResource(failureText(it))) }
         if (localNetworkDenied) Text(stringResource(R.string.local_network_denied))
@@ -123,51 +94,68 @@ fun ConnectionScreen(
                 fontWeight = if (view.mute == Mute.CONFIRMED) FontWeight.Normal else FontWeight.Bold,
             )
         }
-
-        AddressField(ethernet, { ethernet = it }, R.string.ethernet_address, ethernetWrong, R.string.address_wrong)
-        AddressField(screenWifi, { screenWifi = it }, R.string.screen_wifi_address, screenWifiWrong, R.string.address_wrong)
-        AddressField(fingerprint, { fingerprint = it }, R.string.fingerprint, fingerprintWrong, R.string.fingerprint_wrong)
-        if (parseAddress(screenWifi)?.secure == true && fingerprint.isBlank()) Text(stringResource(R.string.fingerprint_needed))
-        if (plain.isNotEmpty()) Text(stringResource(if (fingerprint.isBlank()) R.string.plain_http_warning else R.string.plain_http_fingerprint), color = MaterialTheme.colorScheme.error)
-
-        SecretField(token, { token = it }, stringResource(R.string.token), stringResource(if (tokenWrong) R.string.token_wrong else R.string.token_hint), tokenWrong)
-
-        PathChoice.entries.forEach { option ->
-            Row(
-                modifier = Modifier.fillMaxWidth().selectable(selected = choice == option, role = Role.RadioButton) { choice = option },
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                RadioButton(selected = choice == option, onClick = null, modifier = Modifier.padding(12.dp))
-                Text(stringResource(choiceText(option)))
-            }
-        }
-        OutlinedTextField(
-            value = name,
-            onValueChange = { name = it.take(PROFILE_NAME_MAX) },
-            label = { Text(stringResource(R.string.profile_name)) },
-            colors = fieldColours(),
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Button(
-            enabled = !ethernetWrong && !screenWifiWrong && !fingerprintWrong && !tokenWrong,
-            onClick = {
-                SessionToken.value = token.trim()
-                onBook(book.update(profileOf(name, ServerSettings(ethernet.trim(), screenWifi.trim(), fingerprint.trim(), choice))))
-            },
-        ) { Text(stringResource(R.string.save)) }
-        ProfileRow(book, onBook)
-        Menu(account, account.session != null || (SessionToken.value.isNotEmpty() && endpoints(saved).isNotEmpty()), onOpen)
-        ThemePicker(theme, onTheme)
     }
+}
+
+/** The addresses of the server, the certificate, the token to read with and the saved servers. */
+@Composable
+fun ServerPage(book: ProfileBook, onBook: (ProfileBook) -> Unit) {
+    val saved = settingsOf(book.current)
+    var ethernet by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.ethernetAddress) }
+    var screenWifi by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.screenWifiAddress) }
+    var fingerprint by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.fingerprint) }
+    var choice by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(saved.choice) }
+    var name by rememberSaveable(book.active, book.profiles.size) { mutableStateOf(book.current.name) }
+    // Not saveable on purpose: the token stays out of the saved state of the activity.
+    var token by remember { mutableStateOf(SessionToken.value) }
+
+    val ethernetWrong = ethernet.isNotBlank() && parseAddress(ethernet) == null
+    val screenWifiWrong = screenWifi.isNotBlank() && parseAddress(screenWifi) == null
+    val fingerprintWrong = fingerprint.isNotBlank() && parseFingerprint(fingerprint) == null
+    val tokenWrong = token.isNotBlank() && !isToken(token.trim())
+    val plain = listOf(ethernet, screenWifi).mapNotNull(::parseAddress).filter { !it.secure }
+
+    AddressField(ethernet, { ethernet = it }, R.string.ethernet_address, ethernetWrong, R.string.address_wrong)
+    AddressField(screenWifi, { screenWifi = it }, R.string.screen_wifi_address, screenWifiWrong, R.string.address_wrong)
+    AddressField(fingerprint, { fingerprint = it }, R.string.fingerprint, fingerprintWrong, R.string.fingerprint_wrong)
+    if (parseAddress(screenWifi)?.secure == true && fingerprint.isBlank()) Text(stringResource(R.string.fingerprint_needed))
+    if (plain.isNotEmpty()) Text(stringResource(if (fingerprint.isBlank()) R.string.plain_http_warning else R.string.plain_http_fingerprint), color = MaterialTheme.colorScheme.error)
+
+    SecretField(token, { token = it }, stringResource(R.string.token), stringResource(if (tokenWrong) R.string.token_wrong else R.string.token_hint), tokenWrong)
+
+    PathChoice.entries.forEach { option ->
+        Row(
+            modifier = Modifier.fillMaxWidth().selectable(selected = choice == option, role = Role.RadioButton) { choice = option },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            RadioButton(selected = choice == option, onClick = null, modifier = Modifier.padding(12.dp))
+            Text(stringResource(choiceText(option)))
+        }
+    }
+    OutlinedTextField(
+        value = name,
+        onValueChange = { name = it.take(PROFILE_NAME_MAX) },
+        label = { Text(stringResource(R.string.profile_name)) },
+        colors = fieldColours(),
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    Button(
+        enabled = !ethernetWrong && !screenWifiWrong && !fingerprintWrong && !tokenWrong,
+        onClick = {
+            SessionToken.value = token.trim()
+            onBook(book.update(profileOf(name, ServerSettings(ethernet.trim(), screenWifi.trim(), fingerprint.trim(), choice))))
+        },
+    ) { Text(stringResource(R.string.save)) }
+    ProfileRow(book, onBook)
 }
 
 /** The accent of a theme is enough for lines, not for the small text of a label: that one takes the colour of the text. */
 @Composable
-private fun fieldColours() = OutlinedTextFieldDefaults.colors(focusedLabelColor = MaterialTheme.colorScheme.onSurface)
+internal fun fieldColours() = OutlinedTextFieldDefaults.colors(focusedLabelColor = MaterialTheme.colorScheme.onSurface)
 
 @Composable
-private fun ThemePicker(chosen: String, onTheme: (String) -> Unit) {
+internal fun ThemePicker(chosen: String, onTheme: (String) -> Unit) {
     var open by remember { mutableStateOf(false) }
     val name = THEMES.firstOrNull { it.id == chosen }?.label ?: R.string.theme_auto
     Box {
@@ -192,7 +180,7 @@ private fun ThemePicker(chosen: String, onTheme: (String) -> Unit) {
 }
 
 @Composable
-private fun AddressField(value: String, onChange: (String) -> Unit, label: Int, wrong: Boolean, error: Int) {
+internal fun AddressField(value: String, onChange: (String) -> Unit, label: Int, wrong: Boolean, error: Int) {
     OutlinedTextField(
         value = value,
         onValueChange = onChange,

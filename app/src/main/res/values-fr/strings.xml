@@ -72,7 +72,6 @@
     <string name="one_time_code">Code à usage unique ou de récupération, si le compte le demande</string>
     <string name="remember_me">Se souvenir de moi</string>
     <string name="remember_note">L\'utilisateur et le mot de passe sont gardés chiffrés sur ce téléphone, pour ce serveur seulement. Décochez pour les oublier aussitôt.</string>
-    <string name="sign_in_needs_server">Enregistrez d\'abord l\'adresse du serveur.</string>
     <string name="sign_in_other_path">Utiliser l\'autre adresse</string>
     <string name="signed_in_as">Connecté en tant que %1$s (%2$s)</string>
     <string name="two_factor_on">Second facteur : activé</string>
@@ -112,7 +111,7 @@
     <string name="about_version">Version %1$s</string>
     <string name="about_text">Un client du serveur. Rien n\'a été essayé sur du matériel réel.</string>
     <string name="help_connect">Serveur : saisissez son adresse HTTPS et, avec un certificat propre, l\'empreinte SHA-256 affichée à l\'installation. Plusieurs serveurs peuvent être enregistrés.</string>
-    <string name="help_sign_in">Connectez-vous avec l\'utilisateur créé par un administrateur. Avec un second facteur, saisissez aussi le code de votre application d\'authentification. La session est oubliée à la fermeture de l\'application.</string>
+    <string name="help_sign_in">Connectez-vous avec l\'utilisateur créé par un administrateur. Avec un second facteur, saisissez aussi le code de votre application d\'authentification. La session est conservée, chiffrée, jusqu\'à son expiration ou votre déconnexion.</string>
     <string name="help_updates">Les mises à jour n\'apparaissent que pour les rôles autorisés et ne font que ce que le serveur a activé. Rien n\'est installé sans votre confirmation.</string>
     <string name="help_backup">Un administrateur peut enregistrer une sauvegarde chiffrée dans un fichier. La restauration se fait depuis la console sur l\'ordinateur, pas depuis le téléphone.</string>
     <string name="help_rf">Émettre exige deux ordres confirmés, armer puis émettre, avec le rôle opérateur et seulement si le serveur a l’armement activé (aujourd’hui uniquement avec un superviseur simulé). Aucun ordre n’est renvoyé de lui-même. Arrêter ne demande pas de confirmation.</string>
@@ -421,4 +420,19 @@
     <string name="sta_encoder">Le codeur ne fonctionne pas</string>
     <string name="sta_mux_input">Le multiplexeur ne reçoit pas le son de cette station</string>
     <string name="sta_chain">Le multiplexeur ne fonctionne pas</string>
+    <string name="tagline">Émetteur FM et DAB+</string>
+    <string name="restoring">Connexion à votre serveur…</string>
+    <string name="saved_servers">Serveurs enregistrés</string>
+    <string name="browse_on">Lire sans compte</string>
+    <string name="browse_off">Se connecter avec un compte</string>
+    <string name="connect">Connecter</string>
+    <string name="no_user_yet">Pas encore d\'utilisateur ?</string>
+    <string name="help_first_user">Un émetteur neuf n\'a aucun utilisateur. L\'installateur y laisse un premier jeton, dans /etc/synwave/first-admin-token (à lire sur place avec : sudo cat). Ouvrez SYNWAVE Studio dans un navigateur (https://adresse:8471), entrez avec ce jeton, créez votre utilisateur avec un mot de passe d\'au moins 10 caractères, supprimez ce fichier et connectez-vous ici.</string>
+    <string name="two_factor_title">Second facteur</string>
+    <string name="code">Code</string>
+    <string name="session_note">Votre mot de passe n\'est pas gardé sur le téléphone. La session oui, chiffrée, jusqu\'à son expiration ou votre déconnexion.</string>
+    <string name="reading_only">Vous lisez sans compte : aucun ordre ne peut être envoyé.</string>
+    <string name="close">Fermer</string>
+    <string name="more">Plus</string>
+    <string name="server_page">Connexion au serveur</string>
 </resources>

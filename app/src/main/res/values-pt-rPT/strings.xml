@@ -72,7 +72,6 @@
     <string name="one_time_code">Código de utilização única ou de recuperação, se a conta o pedir</string>
     <string name="remember_me">Lembrar-me</string>
     <string name="remember_note">O utilizador e a palavra-passe ficam cifrados neste telemóvel, só para este servidor. Desmarque para os esquecer de imediato.</string>
-    <string name="sign_in_needs_server">Guarde primeiro o endereço do servidor.</string>
     <string name="sign_in_other_path">Usar o outro endereço</string>
     <string name="signed_in_as">Sessão de %1$s (%2$s)</string>
     <string name="two_factor_on">Segundo fator: ativado</string>
@@ -112,7 +111,7 @@
     <string name="about_version">Versão %1$s</string>
     <string name="about_text">Um cliente do servidor. Nada foi experimentado em equipamento real.</string>
     <string name="help_connect">Servidor: escreva o endereço HTTPS e, com certificado próprio, a impressão digital SHA-256 mostrada na instalação. Podem guardar-se vários servidores.</string>
-    <string name="help_sign_in">Inicie sessão com o utilizador criado por um administrador. Com segundo fator, escreva também o código da aplicação de autenticação. A sessão é esquecida ao fechar a aplicação.</string>
+    <string name="help_sign_in">Inicie sessão com o utilizador criado por um administrador. Com segundo fator, escreva também o código da aplicação de autenticação. A sessão mantém-se, cifrada, até expirar ou terminar a sessão.</string>
     <string name="help_updates">As atualizações só aparecem às funções autorizadas e fazem apenas o que o servidor tiver ativado. Nada é instalado sem a sua confirmação.</string>
     <string name="help_backup">Um administrador pode guardar uma cópia cifrada num ficheiro. O restauro faz-se na consola no computador, não no telemóvel.</string>
     <string name="help_rf">Emitir exige duas ordens confirmadas, armar e depois emitir, com a função de operador e apenas se o servidor tiver o armamento ativado (hoje só com um supervisor simulado). Nenhuma ordem é reenviada sozinha. Parar não pede confirmação.</string>
@@ -421,4 +420,19 @@
     <string name="sta_encoder">O codificador não está a funcionar</string>
     <string name="sta_mux_input">O multiplexador não recebe o áudio desta estação</string>
     <string name="sta_chain">O multiplexador não está a funcionar</string>
+    <string name="tagline">Emissor de FM e DAB+</string>
+    <string name="restoring">A ligar ao seu servidor…</string>
+    <string name="saved_servers">Servidores guardados</string>
+    <string name="browse_on">Ler sem conta</string>
+    <string name="browse_off">Iniciar sessão com uma conta</string>
+    <string name="connect">Ligar</string>
+    <string name="no_user_yet">Ainda sem utilizador?</string>
+    <string name="help_first_user">Um emissor novo não tem utilizadores. O instalador deixa nele um primeiro token, em /etc/synwave/first-admin-token (lê-se lá com: sudo cat). Abra o SYNWAVE Studio num navegador (https://endereço:8471), entre com esse token, crie o seu utilizador com uma palavra-passe de 10 caracteres ou mais, apague esse ficheiro e inicie sessão aqui.</string>
+    <string name="two_factor_title">Segundo fator</string>
+    <string name="code">Código</string>
+    <string name="session_note">A palavra-passe não fica no telemóvel. A sessão sim, cifrada, até expirar ou terminar a sessão.</string>
+    <string name="reading_only">Está a ler sem conta: não é possível enviar ordens.</string>
+    <string name="close">Fechar</string>
+    <string name="more">Mais</string>
+    <string name="server_page">Ligação ao servidor</string>
 </resources>

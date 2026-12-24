@@ -5,6 +5,8 @@
 // =============================================================================
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.network.*
 import android.content.Context
 import com.google.android.gms.tasks.Tasks
 import com.google.android.gms.wearable.CapabilityClient

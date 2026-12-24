@@ -6,6 +6,8 @@
 // The live readings of SYNWAVE-SERVER, only read. A value the server does not give stays null: none is made up here.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.network.*
 import org.json.JSONObject
 import java.math.BigDecimal
 

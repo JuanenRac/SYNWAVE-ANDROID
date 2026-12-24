@@ -6,6 +6,9 @@
 // Arm, go on air and stop: nothing by itself, nothing twice, and stop whatever else is going on. All simulated.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.network.Target
+import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.network.*
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -109,14 +112,14 @@ class AirTest {
         val viewer = AirApi("""["read"]""").apply { state = "TX_ACTIVE" }
         val looking = watching(viewer)
         assertTrue(looking.air.live)
-        assertFalse(looking.stopOn(Page.MAIN))
+        assertFalse(looking.stopOn(Page.MORE))
         assertFalse(looking.stopOn(Page.HELP))
         // On the pages of the station it stays, disabled, saying what is needed.
         assertTrue(looking.stopOn(Page.STATUS))
         // A typed token only reads: nothing is asked for the button.
         val typed = watching(AirApi().apply { state = "TX_ACTIVE" }, signedIn = false)
         assertFalse(typed.air.live)
-        assertFalse(typed.stopOn(Page.MAIN))
+        assertFalse(typed.stopOn(Page.MORE))
     }
 
     @Test
@@ -125,7 +128,7 @@ class AirTest {
         val controller = watching(api)
         controller.watchAir()
         assertFalse(controller.air.live)
-        assertFalse(controller.stopOn(Page.MAIN))
+        assertFalse(controller.stopOn(Page.MORE))
     }
 
     @Test

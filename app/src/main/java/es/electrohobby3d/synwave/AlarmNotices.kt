@@ -7,6 +7,8 @@
 // is kept running in the background. What was already there at the first reading is not new.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.network.*
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager

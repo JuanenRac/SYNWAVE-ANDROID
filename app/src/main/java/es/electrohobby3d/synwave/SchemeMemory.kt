@@ -5,6 +5,9 @@
 // =============================================================================
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.network.*
+
 /**
  * The hosts that have answered over https. Plain http to one of them is refused afterwards: it could be someone else
  * answering. Deleting a saved server forgets its hosts.

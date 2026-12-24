@@ -6,6 +6,9 @@
 // The account of this run of the application.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.network.Target
+import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.network.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -18,16 +21,20 @@ enum class Notice {
 }
 
 /**
- * The account of this run of the application and what it asks of the server. Nothing of it is written anywhere but the
- * remembered sign-in, and only when the person asked. An answer that arrives after signing out is dropped.
+ * The account of this run of the application and what it asks of the server. Of it only the session is kept, and the
+ * sign-in when the person asked, both sealed. An answer that arrives after signing out is dropped.
  */
-class AccountController(private val api: ServerApi, private val vault: CredentialVault, private val work: Executor) {
+class AccountController(private val api: ServerApi, private val vault: CredentialVault, private val work: Executor, private val sessions: SessionVault? = null) {
     /** Null where there is no watch to hand the session to. */
     var watch: HandoffController? = null
 
     var session by mutableStateOf<Session?>(null)
         private set
     var busy by mutableStateOf(false)
+        private set
+
+    /** True while the session kept from the last time is being tried. */
+    var restoring by mutableStateOf(false)
         private set
     var notice by mutableStateOf<Notice?>(null)
         private set
@@ -52,6 +59,48 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
     fun remembered(target: Target): StoredCredentials? = vault.load(target.base)
 
     fun forget(target: Target) = vault.forget(target.base)
+
+    fun hasSession(target: Target): Boolean = sessions?.load(target) != null
+
+    /**
+     * Takes up the session kept for one of [targets], after asking the server whether it is still good. A server that
+     * cannot be reached leaves it in place: the first answer that refuses it ends it.
+     */
+    fun restore(targets: List<Target>) {
+        val kept = sessions?.let { vault -> targets.mapNotNull(vault::load) }.orEmpty()
+        if (kept.isEmpty() || session != null || restoring) return
+        restoring = true
+        clearNotice()
+        val mine = epoch
+        work.execute {
+            var good: Session? = null
+            var unreached: Session? = null
+            var lost: Lost? = null
+            var over = false
+            for (candidate in kept) {
+                when (val answer = runCatching { api.resume(candidate) }.getOrNull()) {
+                    is Answered.Ok -> good = answer.value
+                    Answered.Expired, Answered.Forbidden -> {
+                        sessions?.forget(candidate.target.base)
+                        over = true
+                    }
+                    is Answered.None -> if (answer.reason == Lost.UNREACHABLE || answer.reason == Lost.NO_NETWORK) {
+                        unreached = unreached ?: candidate
+                    } else {
+                        lost = answer.reason
+                    }
+                    else -> Unit
+                }
+                if (good != null) break
+            }
+            synchronized(this) {
+                if (mine != epoch) return@execute
+                restoring = false
+                session = good ?: unreached
+                if (session == null) notice = if (over) Notice.EXPIRED else lost?.let(::noticeOf)
+            }
+        }
+    }
 
     fun clearNotice() {
         notice = null
@@ -79,6 +128,7 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
             when (result) {
                 is Login.Ok -> {
                     session = result.session
+                    sessions?.save(result.session)
                     // Only what the server accepted is kept, and the one-time code never is.
                     if (remember) vault.save(target.base, user, password) else vault.forget(target.base)
                 }
@@ -94,11 +144,20 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
     /** Forgets the session on the phone at once, and then tells the server. */
     fun signOut() {
         val old = session ?: return
+        sessions?.forget(old.target.base)
         drop()
         work.execute { runCatching { api.logout(old) } }
     }
 
-    /** The session is no longer usable: the server ended it, or the server configured is another one. */
+    /** The server no longer takes the session: it is not kept either, and the sign-in says why. */
+    fun expire() {
+        val old = session ?: return
+        sessions?.forget(old.target.base)
+        drop()
+        notice = Notice.EXPIRED
+    }
+
+    /** Leaves the session without forgetting it: the server configured is another one now. */
     @Synchronized
     fun drop() {
         epoch++
@@ -108,6 +167,7 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
         order = null
         backup = null
         busy = false
+        restoring = false
         clearNotice()
     }
 
@@ -116,10 +176,7 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
         start({ ask(current) }) { result ->
             when (result) {
                 is Answered.Ok -> done(result.value)
-                Answered.Expired -> {
-                    drop()
-                    notice = Notice.EXPIRED
-                }
+                Answered.Expired -> expire()
                 Answered.Forbidden -> notice = Notice.FORBIDDEN
                 is Answered.Refused -> {
                     detail = result.reason

@@ -4,8 +4,10 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // Arm, go on air and stop, as SYNWAVE-SERVER offers them. Nothing here talks to the network.
-package es.electrohobby3d.synwave
+package es.electrohobby3d.synwave.model
 
+import es.electrohobby3d.synwave.*
+import es.electrohobby3d.synwave.network.*
 import org.json.JSONObject
 
 /** How an order goes. Only [CONFIRMED] means that a later reading of the unit said so. */

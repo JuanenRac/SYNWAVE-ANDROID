@@ -72,7 +72,6 @@
     <string name="one_time_code">一次性验证码或恢复码（账户要求时）</string>
     <string name="remember_me">记住我</string>
     <string name="remember_note">用户名和密码加密保存在本机，仅用于此服务器。取消勾选即刻删除。</string>
-    <string name="sign_in_needs_server">请先保存服务器地址。</string>
     <string name="sign_in_other_path">使用另一个地址</string>
     <string name="signed_in_as">当前登录：%1$s（%2$s）</string>
     <string name="two_factor_on">双重验证：已开启</string>
@@ -112,7 +111,7 @@
     <string name="about_version">版本 %1$s</string>
     <string name="about_text">服务器的客户端。尚未在真实设备上试用。</string>
     <string name="help_connect">服务器：填写 HTTPS 地址；使用自签证书时，还需填写安装时显示的 SHA-256 指纹。可保存多个服务器。</string>
-    <string name="help_sign_in">使用管理员为您创建的用户登录。开启双重验证时还需输入验证器应用中的验证码。关闭应用后会话即失效。</string>
+    <string name="help_sign_in">使用管理员为您创建的用户登录。开启双重验证时还需输入验证器应用中的验证码。会话会加密保存，直到过期或您退出登录。</string>
     <string name="help_updates">更新功能仅对有权限的角色显示，且只执行服务器已开启的操作。未经确认不会安装任何内容。</string>
     <string name="help_backup">管理员可将加密备份保存为文件。恢复需在电脑的控制台中进行，不能在手机上进行。</string>
     <string name="help_rf">发射需要由操作员角色依次确认两条指令：解除保护，然后开始发射，且仅当服务器已启用解除保护时可用（目前仅支持模拟监控器）。任何指令都不会自动重发。停止无需确认。</string>
@@ -421,4 +420,19 @@
     <string name="sta_encoder">编码器未运行</string>
     <string name="sta_mux_input">复用器没有收到此电台的音频</string>
     <string name="sta_chain">复用器未运行</string>
+    <string name="tagline">FM 与 DAB+ 发射机</string>
+    <string name="restoring">正在连接服务器…</string>
+    <string name="saved_servers">已保存的服务器</string>
+    <string name="browse_on">无账户查看</string>
+    <string name="browse_off">用账户登录</string>
+    <string name="connect">连接</string>
+    <string name="no_user_yet">还没有用户？</string>
+    <string name="help_first_user">新发射机没有任何用户。安装程序会在发射机上的 /etc/synwave/first-admin-token 中保存第一个令牌（在发射机上用 sudo cat 读取）。在浏览器中打开 SYNWAVE Studio（https://地址:8471），用该令牌进入，创建密码至少 10 个字符的用户，删除该文件，然后在此登录。</string>
+    <string name="two_factor_title">双重验证</string>
+    <string name="code">验证码</string>
+    <string name="session_note">手机上不保存您的密码。会话会加密保存，直到过期或您退出登录。</string>
+    <string name="reading_only">您正在无账户查看：无法发送命令。</string>
+    <string name="close">关闭</string>
+    <string name="more">更多</string>
+    <string name="server_page">服务器连接</string>
 </resources>

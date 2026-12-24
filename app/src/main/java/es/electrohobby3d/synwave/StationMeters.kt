@@ -6,6 +6,8 @@
 // Level meters as in a studio: a dBFS scale, green, amber and red zones, the RMS level as a bar and the peak held as a mark.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.network.*
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
