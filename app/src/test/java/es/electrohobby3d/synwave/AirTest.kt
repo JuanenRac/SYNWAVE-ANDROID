@@ -95,6 +95,16 @@ class AirTest {
     }
 
     @Test
+    fun stoppingWithAQuestionOpenAnswersItWithNoAndOnlyStops() {
+        val api = AirApi().apply { state = "TX_ACTIVE" }
+        val controller = watching(api)
+        var refused = 0
+        controller.stopInsteadOf { refused++ }
+        assertEquals(1, refused)
+        assertEquals(listOf("transmitter.stop"), api.actions)
+    }
+
+    @Test
     fun withoutThePermissionNoOtherScreenShowsTheButton() {
         val viewer = AirApi("""["read"]""").apply { state = "TX_ACTIVE" }
         val looking = watching(viewer)

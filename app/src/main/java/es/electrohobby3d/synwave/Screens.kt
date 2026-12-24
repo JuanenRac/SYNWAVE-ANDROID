@@ -119,7 +119,7 @@ fun PlainField(value: String, onChange: (String) -> Unit, label: String) {
 fun Confirm(text: String, onYes: () -> Unit, onNo: () -> Unit) {
     AlertDialog(
         onDismissRequest = onNo,
-        text = { Text(text) },
+        text = { QuestionBody(text, onNo) },
         confirmButton = { TextButton(onClick = onYes) { Text(stringResource(R.string.confirm)) } },
         dismissButton = { TextButton(onClick = onNo) { Text(stringResource(R.string.cancel)) } },
     )
