@@ -6,6 +6,7 @@
 // Tests of the pages of the station: plain http rules, what the server says, what is sent and who may send it.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.network.Target
 import es.electrohobby3d.synwave.model.*
 import es.electrohobby3d.synwave.network.*
 import org.json.JSONObject

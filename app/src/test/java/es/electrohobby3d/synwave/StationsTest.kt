@@ -6,6 +6,7 @@
 // Tests of the streaming stations: what is read, what is not filled in, and hearing one station.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.network.Target
 import es.electrohobby3d.synwave.model.*
 import es.electrohobby3d.synwave.network.*
 import org.json.JSONObject

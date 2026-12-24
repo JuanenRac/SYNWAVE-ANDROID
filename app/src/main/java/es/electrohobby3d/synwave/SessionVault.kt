@@ -8,6 +8,7 @@
 // It is forgotten on signing out and as soon as the server no longer takes it.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.network.Target
 import android.content.SharedPreferences
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties

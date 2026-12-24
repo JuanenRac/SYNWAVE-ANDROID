@@ -6,6 +6,7 @@
 // The session kept between two openings of the application.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.network.Target
 import es.electrohobby3d.synwave.model.*
 import es.electrohobby3d.synwave.network.*
 import org.junit.Assert.assertEquals

@@ -6,6 +6,7 @@
 // Arm, go on air and stop: nothing by itself, nothing twice, and stop whatever else is going on. All simulated.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.network.Target
 import es.electrohobby3d.synwave.model.*
 import es.electrohobby3d.synwave.network.*
 import org.json.JSONObject
