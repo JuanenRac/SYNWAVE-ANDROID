@@ -32,7 +32,7 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**現状の正直な説明:** このリポジトリは骨組みです。以下に挙げる以上の実装はなく、SYNWAVE の実機で動かしたものもありません。
+**現状の正直な説明:** このリポジトリは初期段階です。実装されているのは以下に挙げる内容だけで、SYNWAVE の実機で動かしたものもありません。
 
 ---
 
@@ -41,7 +41,7 @@ GPL-3.0-or-later - see LICENSE
 | | |
 |---|---|
 | バージョン | `0.0.1` |
-| 成熟度 | 骨組み |
+| 成熟度 | 初期段階 |
 | 技術構成 | Kotlin, Jetpack Compose |
 | 対象 | Android のスマートフォンとタブレット |
 | ライセンス | GPL-3.0-or-later |
@@ -96,7 +96,7 @@ Android エミュレーターで実行中のアプリから `tools/screenshots.p
 
 | 項目 | 状態 |
 |---|---|
-| 骨組み、テスト、CI | 🟡 |
+| 構成、テスト、CI | 🟡 |
 | 機能 | 🟡 |
 | 実機での検証 | 🔴 |
 
@@ -168,6 +168,7 @@ python tools/synwave_ci_validate.py
 * **[SYNWAVE-STUDIO](https://github.com/JuanenRac/SYNWAVE-STUDIO)** - コンピューターから SYNWAVE を設定・操作する Web アプリケーションです。
 * **[SYNWAVE-HMI](https://github.com/JuanenRac/SYNWAVE-HMI)** - ESP32-P4 タッチディスプレイ上の、装置のローカル操作卓です。
 * **SYNWAVE-ANDROID** (このリポジトリ) - スマートフォンやタブレットから SYNWAVE を監視・操作する Android アプリです。
+* **[SYNWAVE-IOS](https://github.com/JuanenRac/SYNWAVE-IOS)** - SYNWAVE を監視・操作する iPhone アプリです。Android 版を移植したものです。
 * **[SYNWAVE-WATCH-ANDROID](https://github.com/JuanenRac/SYNWAVE-WATCH-ANDROID)** - 手首でアラートと簡単な状態を確認する Wear OS アプリです。
 * **[SYNWAVE-MEDIA](https://github.com/JuanenRac/SYNWAVE-MEDIA)** - メディアの取り込み。符号化の前段となる入力、バッファ、リサンプリング、メタデータを担当します。
 * **[SYNWAVE-ENCODER](https://github.com/JuanenRac/SYNWAVE-ENCODER)** - プロジェクトで独自開発する SYNWAVE の符号化エンジンです。
