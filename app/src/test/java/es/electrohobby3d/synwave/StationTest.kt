@@ -59,6 +59,20 @@ class StationTest {
     }
 
     @Test
+    fun theStatusPageReadsTheLiveReadingsAndSendsNothing() {
+        val api = FakeApi()
+        val controller = controller(api)
+        controller.refresh(Data.STATION)
+        listOf("/api/v1/telemetry", "/api/v1/telemetry/fm", "/api/v1/telemetry/dab", "/api/v1/alarms").forEach { assertTrue(it, it in api.asked) }
+        assertEquals(1, api.asked.count { it == "/api/v1/telemetry/catalog" })
+        assertTrue(api.sent.isEmpty())
+        assertTrue(controller.readingsFresh())
+        now += STALE_AFTER_MS + 1
+        assertFalse(controller.readingsFresh())
+        assertFalse(controller.fmFresh())
+    }
+
+    @Test
     fun plainHttpOnlyToPrivateAddresses() {
         listOf("10.0.0.1", "172.16.0.1", "172.31.255.1", "192.168.0.180", "127.0.0.1", "localhost").forEach { assertTrue(it, isPrivateLanHost(it)) }
         listOf("8.8.8.8", "172.32.0.1", "192.169.0.1", "010.0.0.1", "10.example.com", "synwave.local", "").forEach { assertFalse(it, isPrivateLanHost(it)) }

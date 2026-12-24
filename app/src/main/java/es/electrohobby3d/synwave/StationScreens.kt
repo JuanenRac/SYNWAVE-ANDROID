@@ -91,17 +91,22 @@ private val CODES = mapOf(
 
 /** A code of the server in words; one this version does not know is shown as it is. */
 @Composable
-private fun said(group: String, code: String): String = CODES[group]?.get(code)?.let { stringResource(it) } ?: code
+internal fun said(group: String, code: String): String = CODES[group]?.get(code)?.let { stringResource(it) } ?: code
 
 @Composable
-private fun Line(label: Int, value: String) {
+internal fun Line(label: Int, value: String) {
     Text(stringResource(label) + ": " + value, modifier = Modifier.fillMaxWidth())
 }
 
 @Composable
-private fun Heading(label: Int) {
+internal fun Heading(label: Int) {
+    Heading(stringResource(label))
+}
+
+@Composable
+internal fun Heading(label: String) {
     HorizontalDivider()
-    Text(stringResource(label), style = MaterialTheme.typography.titleMedium, modifier = Modifier.fillMaxWidth())
+    Text(label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.fillMaxWidth())
 }
 
 @Composable
@@ -177,12 +182,7 @@ private fun StatusBody(station: StationController, fresh: Boolean) {
             station.requestMute()
         }, { asking = false })
     }
-    Heading(R.string.telemetry)
-    station.readings.forEach { reading ->
-        val quality = if (!fresh && reading.quality == "VALID") "STALE" else reading.quality
-        val value = reading.value?.let { "$it ${reading.unit}" } ?: "—"
-        Text("${reading.metric}: $value (${said("quality", quality)})", modifier = Modifier.fillMaxWidth())
-    }
+    LiveReadings(station, fresh)
     Heading(R.string.active_alarms)
     val active = station.alarms.filter { it.active }
     if (active.isEmpty()) Text(stringResource(R.string.no_alarms))

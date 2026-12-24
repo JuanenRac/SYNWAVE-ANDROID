@@ -325,4 +325,27 @@
     <string name="notify_refused">Notices are not allowed. Allow them in the settings of the phone.</string>
     <string name="notice_title">SYNWAVE alarm</string>
     <string name="notice_channel">Alarms</string>
+    <string name="catalog_language">en</string>
+    <string name="not_available">not available</string>
+    <string name="simulated_mark">simulated</string>
+    <string name="answer_yes">yes</string>
+    <string name="answer_no">no</string>
+    <string name="fm_channel">FM channel %1$d</string>
+    <string name="dab_channel">DAB channel %1$d</string>
+    <string name="frequency">Frequency</string>
+    <string name="on_air">On air</string>
+    <string name="audio_input">Audio input</string>
+    <string name="preemphasis">Pre-emphasis</string>
+    <string name="stereo">Stereo</string>
+    <string name="limiter">Limiter</string>
+    <string name="dab_block">Block</string>
+    <string name="ensemble">Ensemble</string>
+    <string name="dab_services">Services</string>
+    <string name="msc_uncorrected">MSC uncorrected errors</string>
+    <string name="output_active">Active</string>
+    <string name="frames">Frames</string>
+    <string name="crc_errors">CRC errors</string>
+    <string name="destination">Destination</string>
+    <string name="packets">Packets</string>
+    <string name="tist_offset">Time offset</string>
 </resources>
