@@ -1,0 +1,111 @@
+// =============================================================================
+// SYNWAVE - Stations.kt
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
+// =============================================================================
+// The DAB+ streaming stations of the server computer, only read and heard: they are added and changed in SYNWAVE-STUDIO.
+// Nothing here talks to the network and nothing leads to a transmission.
+package es.electrohobby3d.synwave
+
+import org.json.JSONObject
+
+/** Left and right, peak and RMS in dBFS; null is a level the service does not give. */
+data class Levels(val peakLeft: Double?, val peakRight: Double?, val rmsLeft: Double?, val rmsRight: Double?)
+
+data class StationAlarm(val code: String, val severity: String, val station: Int?)
+
+/** [source] is what feeds the multiplex: main, backup, file, silence or off. [dls] is the text on the receiver. */
+data class StreamStation(
+    val id: Int,
+    val name: String,
+    val label: String,
+    val serviceId: String,
+    val bitrateKbps: String?,
+    val source: String,
+    val title: String,
+    val dls: String,
+    val levels: Levels?,
+    val alarms: List<StationAlarm>,
+)
+
+data class StationsReport(
+    val channel: String,
+    val encoder: String,
+    val ensembleId: String,
+    val ensembleLabel: String,
+    val capacityUsed: String?,
+    val capacityTotal: String?,
+    val chainState: String?,
+    val chainFrames: String?,
+    val alarms: List<StationAlarm>,
+    val stations: List<StreamStation>,
+)
+
+/** [enabled] is false when the server has no station service set up. */
+data class StationsView(val enabled: Boolean, val report: StationsReport?)
+
+private fun JSONObject.decibels(name: String): Double? = if (isNull(name)) null else optDouble(name).takeIf { !it.isNaN() }
+
+private fun stationAlarms(data: JSONObject): List<StationAlarm> =
+    data.optJSONArray("alarms").map { StationAlarm(it.optString("code"), it.optString("severity"), it.longOrNull("station")?.toInt()) }
+
+fun stationsOf(data: JSONObject): StationsView {
+    val report = data.optJSONObject("report")?.let { all ->
+        val ensemble = all.optJSONObject("ensemble")
+        val capacity = all.optJSONObject("capacity")
+        val chain = all.optJSONObject("chain")
+        StationsReport(
+            all.optString("channel"), all.optString("encoder"), ensemble?.textOrNull("id").orEmpty(), ensemble?.textOrNull("label").orEmpty(),
+            capacity?.textOrNull("used"), capacity?.textOrNull("total"), chain?.textOrNull("state"), chain?.textOrNull("frames"),
+            stationAlarms(all),
+            all.optJSONArray("stations").map { one ->
+                val levels = one.optJSONObject("levels")?.let {
+                    Levels(it.decibels("peak_l"), it.decibels("peak_r"), it.decibels("rms_l"), it.decibels("rms_r"))
+                }
+                StreamStation(
+                    one.optInt("id"), one.optString("name"), one.textOrNull("label").orEmpty(), one.textOrNull("sid").orEmpty(),
+                    one.textOrNull("bitrate_kbps"), one.textOrNull("on_air") ?: "off", one.textOrNull("title").orEmpty(),
+                    one.textOrNull("label_on_air").orEmpty(), levels, stationAlarms(one),
+                )
+            },
+        )
+    }
+    return StationsView(data.optBoolean("enabled"), report)
+}
+
+/** The bottom of the level meters. */
+const val METER_FLOOR_DB = -60.0
+
+/** Where a level stands on a meter, from 0 to 1. */
+fun meterFill(db: Double?): Float = if (db == null) 0f else ((db - METER_FLOOR_DB) / -METER_FLOOR_DB).coerceIn(0.0, 1.0).toFloat()
+
+/** The audio of a station as the server sends it: signed 16 bit, little endian, 48 kHz, two channels. */
+const val AUDIO_RATE = 48_000
+const val FRAME_BYTES = 4
+
+/** Cuts what arrives into whole frames and keeps the rest for the next piece, so the channels never swap. */
+class FrameCutter {
+    private var kept = ByteArray(0)
+
+    fun cut(piece: ByteArray, length: Int = piece.size): ByteArray {
+        val all = kept + piece.copyOf(length)
+        val whole = all.size - all.size % FRAME_BYTES
+        kept = all.copyOfRange(whole, all.size)
+        return all.copyOf(whole)
+    }
+}
+
+/** Plays one station at a time. [start] answers through [ended], once, with true when the audio could not be played. */
+interface StationPlayer {
+    fun start(target: Target, bearer: String, station: Int, ended: (failed: Boolean) -> Unit)
+
+    fun stop()
+
+    companion object {
+        val NONE = object : StationPlayer {
+            override fun start(target: Target, bearer: String, station: Int, ended: (failed: Boolean) -> Unit) = ended(true)
+
+            override fun stop() = Unit
+        }
+    }
+}

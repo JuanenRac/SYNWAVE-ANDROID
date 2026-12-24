@@ -132,6 +132,46 @@ class Http(private val memory: SchemeMemory? = null, private val open: Opener) {
         }
     }
 
+    /**
+     * A GET whose answer is read as it arrives, with no end of its own: [consume] is called only for a 200, and the reply that
+     * comes back says how it ended. The same rules as [send] decide where the bearer may go.
+     */
+    fun stream(target: Target, route: String, bearer: String, consume: (InputStream) -> Unit): Reply {
+        var connection: HttpURLConnection? = null
+        return try {
+            val url = URL(target.base + route)
+            val secure = url.protocol == "https"
+            if (!secure) {
+                if (target.pin != null || !isPrivateLanHost(url.host)) return Reply.None(Lost.CERTIFICATE)
+                if (memory?.refusesPlain(url.host) == true) return Reply.None(Lost.DOWNGRADE)
+            }
+            val opened = open(target, url) ?: return Reply.None(Lost.NO_NETWORK)
+            val https = opened as? HttpURLConnection ?: return Reply.None(Lost.UNREACHABLE)
+            if (secure && https !is HttpsURLConnection) return Reply.None(Lost.UNREACHABLE)
+            connection = https
+            https.connectTimeout = CONNECT_MS
+            https.readTimeout = 15_000
+            https.instanceFollowRedirects = false
+            https.useCaches = false
+            if (https is HttpsURLConnection) target.pin?.let { pin(https, it) }
+            https.setRequestProperty("Authorization", "Bearer $bearer")
+            val status = https.responseCode
+            if (secure) memory?.sawHttps(url.host)
+            if (status == 200) https.inputStream.use(consume)
+            Reply.Got(status, "")
+        } catch (_: SSLException) {
+            Reply.None(Lost.CERTIFICATE)
+        } catch (_: IOException) {
+            Reply.None(Lost.UNREACHABLE)
+        } catch (_: SecurityException) {
+            Reply.None(Lost.UNREACHABLE)
+        } catch (_: IllegalArgumentException) {
+            Reply.None(Lost.UNREACHABLE)
+        } finally {
+            connection?.disconnect()
+        }
+    }
+
     /** The text, or null when it is longer than [limit]: half a file is not a file. */
     private fun readUpTo(input: InputStream, limit: Int): String? {
         val out = ByteArrayOutputStream()

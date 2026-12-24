@@ -53,9 +53,9 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 
-enum class Page { MAIN, ACCOUNT, UPDATES, BACKUP, HELP, ABOUT, STATUS, BROADCAST, PROGRAMME, ALARMS, SETTINGS, SYSTEM }
+enum class Page { MAIN, ACCOUNT, UPDATES, BACKUP, HELP, ABOUT, STATUS, BROADCAST, PROGRAMME, ALARMS, SETTINGS, SYSTEM, STATIONS }
 
-internal val STATION_PAGES = setOf(Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM)
+internal val STATION_PAGES = setOf(Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM, Page.STATIONS)
 
 internal fun noticeText(notice: Notice): Int = when (notice) {
     Notice.CODE_REQUIRED -> R.string.notice_code_required
@@ -172,6 +172,7 @@ fun Menu(account: AccountController, canRead: Boolean, onOpen: (Page) -> Unit) {
             val pages = listOf(
                 Page.STATUS to R.string.page_status,
                 Page.BROADCAST to R.string.page_broadcast,
+                Page.STATIONS to R.string.page_stations,
                 Page.PROGRAMME to R.string.page_programme,
                 Page.ALARMS to R.string.page_alarms,
                 Page.SETTINGS to R.string.page_settings,
@@ -221,6 +222,7 @@ private fun SubPageBody(page: Page, account: AccountController, targets: List<Ta
         Page.ALARMS -> R.string.page_alarms
         Page.SETTINGS -> R.string.page_settings
         Page.SYSTEM -> R.string.page_system
+        Page.STATIONS -> R.string.page_stations
         else -> R.string.about
     }
     Text(stringResource(title), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
@@ -231,7 +233,7 @@ private fun SubPageBody(page: Page, account: AccountController, targets: List<Ta
         Page.UPDATES -> UpdatesPage(account)
         Page.BACKUP -> BackupPage(account)
         Page.HELP -> HelpPage()
-        Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM -> StationPage(page, station)
+        Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM, Page.STATIONS -> StationPage(page, station)
         else -> AboutPage()
     }
 }

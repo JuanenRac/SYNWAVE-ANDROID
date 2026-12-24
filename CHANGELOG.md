@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- DAB+ streaming stations page: each station of the server with the source in use, stream title and text on the receiver, level meters, alarms and the multiplex, read every second, and listening to one station on the phone while the page is open. Stations are added and changed in SYNWAVE-STUDIO; nothing here transmits. It needs a server with the station service (`/api/stations`). Eight languages and tests. Not tried on a device.
 - A confirmation dialog covers the screen, so it carries the stop button too, under the same conditions. Stopping from it closes it as cancelled: what it asked about is not done. Not tried on a device.
 - The stop button is at the foot of every screen (the first one, account, updates, backup, help and about too) while the station is armed or on air, for who may stop, and it takes room from the page without covering it. Away from the station pages the state of the transmitter is read every three seconds, with a signed in session only and only while the application is open. Not tried on a device.
 - Status page: without the time reference, whoever may arm can renew the time left, for FM only, after a confirmation, in the eight languages. The server refuses it while DAB is enabled; nothing is armed or transmitted. It needs a server with that route.

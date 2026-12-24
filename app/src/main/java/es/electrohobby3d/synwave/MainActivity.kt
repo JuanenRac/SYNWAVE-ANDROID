@@ -57,8 +57,9 @@ private fun httpOf(context: Context): Http {
 }
 
 private fun controllerOf(context: Context, account: AccountController): StationController =
-    sharedStation ?: StationController(StationApi(httpOf(context)), Executors.newCachedThreadPool(), SystemClock::elapsedRealtime, account::drop)
-        .also { sharedStation = it }
+    sharedStation ?: StationController(
+        StationApi(httpOf(context)), Executors.newCachedThreadPool(), SystemClock::elapsedRealtime, account::drop, PhonePlayer(httpOf(context)),
+    ).also { sharedStation = it }
 
 private fun accountOf(context: Context): AccountController {
     sharedAccount?.let { return it }
@@ -196,6 +197,7 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         worker?.shutdownNow()
         worker = null
+        station.stopListening()
         super.onStop()
     }
 

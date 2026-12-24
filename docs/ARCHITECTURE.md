@@ -30,6 +30,10 @@ Both applications have the identifier `es.electrohobby3d.synwave`, and the Data 
 
 Tried only with unit tests and a build: not with a real phone and watch.
 
+## Streaming stations
+
+The stations page reads `GET /api/stations` every second while it is open and plays one station with `GET /api/stations/{id}/listen` (16 bit PCM, 48 kHz, stereo), with the session or the typed token, the same certificate check, and only while the page is open. A level the service does not give is not drawn, a reading that stops arriving is shown as old, and a server without the route is told as such. The application adds, changes and removes no station: that stays in SYNWAVE-STUDIO.
+
 ## Today
 
 Server address settings over the equipment network and over the Wi-Fi of the wall screen, over HTTPS, or plain HTTP only to a private network address, with a warning that nothing is encrypted. Sign-in with user, password and one-time code (or an access token, which only reads), with several saved servers. Pages for status, programme, alarms, settings and the server program; the role decides what is offered and every order is confirmed, among them the request to mute RF, clearing a fault, the manual override and a configuration change. Only the broadcast page leads to a transmission: arm and then go on air, two confirmed orders of the operator role, on a server with arming switched on (today with a simulated supervisor only); no such order is sent again on its own, and a stop button that needs no confirmation stays in view. An administrator can handle program updates and backups, and the session can be handed to the watch. Eight languages and unit tests. Not tried on a phone or against a running server. Closed alarms show when they closed, and phone notices of new serious alarms can be switched on while the application is open.
