@@ -403,7 +403,8 @@
     <string name="stations_dls">Texto no recetor (DLS)</string>
     <string name="stations_left">Esquerdo</string>
     <string name="stations_right">Direito</string>
-    <string name="stations_no_level">Sem nível</string>
+    <string name="stations_no_level">Sem dados</string>
+    <string name="stations_playing">A ouvir: %1$s</string>
     <string name="stations_level">pico %1$s, RMS %2$s dBFS</string>
     <string name="stations_listen">Ouvir neste telemóvel</string>
     <string name="stations_stop_listen">Parar de ouvir</string>

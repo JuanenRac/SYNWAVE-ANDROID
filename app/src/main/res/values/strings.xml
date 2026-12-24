@@ -405,7 +405,8 @@
     <string name="stations_dls">Text on the receiver (DLS)</string>
     <string name="stations_left">Left</string>
     <string name="stations_right">Right</string>
-    <string name="stations_no_level">No level</string>
+    <string name="stations_no_level">No data</string>
+    <string name="stations_playing">Listening to: %1$s</string>
     <string name="stations_level">peak %1$s, RMS %2$s dBFS</string>
     <string name="stations_listen">Listen on this phone</string>
     <string name="stations_stop_listen">Stop listening</string>

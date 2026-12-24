@@ -403,7 +403,8 @@
     <string name="stations_dls">受信機の文字（DLS）</string>
     <string name="stations_left">左</string>
     <string name="stations_right">右</string>
-    <string name="stations_no_level">レベルなし</string>
+    <string name="stations_no_level">データなし</string>
+    <string name="stations_playing">再生中：%1$s</string>
     <string name="stations_level">ピーク %1$s、RMS %2$s dBFS</string>
     <string name="stations_listen">この端末で聴く</string>
     <string name="stations_stop_listen">再生を停止</string>

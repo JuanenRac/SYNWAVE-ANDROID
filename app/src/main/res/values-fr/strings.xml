@@ -403,7 +403,8 @@
     <string name="stations_dls">Texte sur le récepteur (DLS)</string>
     <string name="stations_left">Gauche</string>
     <string name="stations_right">Droite</string>
-    <string name="stations_no_level">Pas de niveau</string>
+    <string name="stations_no_level">Pas de données</string>
+    <string name="stations_playing">Écoute en cours : %1$s</string>
     <string name="stations_level">crête %1$s, RMS %2$s dBFS</string>
     <string name="stations_listen">Écouter sur ce téléphone</string>
     <string name="stations_stop_listen">Arrêter l’écoute</string>

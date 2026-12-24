@@ -82,6 +82,25 @@ class StationsTest {
     }
 
     @Test
+    fun aMeterDrawsOnlyARecentLevel() {
+        val stations = stationsOf(JSONObject(REPORT)).report!!.stations
+        assertEquals(-6.5, shownLevels(stations[0], fresh = true)!!.peakLeft!!, 0.0)
+        assertNull(shownLevels(stations[0], fresh = false))
+        assertNull(shownLevels(stations[1], fresh = true))
+    }
+
+    @Test
+    fun thePeakStaysAMomentAndThenFalls() {
+        val hold = PeakHold()
+        assertEquals(-6.0, hold.next(-6.0, 0)!!, 0.0)
+        assertEquals(-6.0, hold.next(-30.0, 1_000)!!, 0.0)
+        assertEquals(-16.0, hold.next(-30.0, 2_000)!!, 0.001)
+        assertEquals(-30.0, hold.next(-30.0, 9_000)!!, 0.0)
+        assertEquals(-3.0, hold.next(-3.0, 9_100)!!, 0.0)
+        assertNull(hold.next(null, 9_200))
+    }
+
+    @Test
     fun thePageOnlyReadsAndTellsWhatItCannot() {
         val controller = controller()
         assertEquals(2, controller.stations!!.report!!.stations.size)

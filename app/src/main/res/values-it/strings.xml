@@ -403,7 +403,8 @@
     <string name="stations_dls">Testo sul ricevitore (DLS)</string>
     <string name="stations_left">Sinistro</string>
     <string name="stations_right">Destro</string>
-    <string name="stations_no_level">Nessun livello</string>
+    <string name="stations_no_level">Nessun dato</string>
+    <string name="stations_playing">In ascolto: %1$s</string>
     <string name="stations_level">picco %1$s, RMS %2$s dBFS</string>
     <string name="stations_listen">Ascolta su questo telefono</string>
     <string name="stations_stop_listen">Smetti di ascoltare</string>
