@@ -120,7 +120,16 @@ class MainActivity : ComponentActivity() {
                     val last = tracker.view(places.isNotEmpty(), now).path
                     val access = accessOf(account.session, SessionToken.value, places.firstOrNull { it.network == last?.name } ?: places.firstOrNull())
                     val notify = AlarmNoticeSetting.on
-                    SideEffect { if (page != Page.MAIN || notify) station.use(access) }
+                    SideEffect { station.use(access) }
+                    // The pages of the station read the transmitter themselves; anywhere else it is read for the stop button.
+                    if (page !in STATION_PAGES) {
+                        LaunchedEffect(Unit) {
+                            while (true) {
+                                if (worker != null) station.watchAir()
+                                delay(PROBE_PERIOD_S * 1_000)
+                            }
+                        }
+                    }
                     if (notify) {
                         LaunchedEffect(Unit) {
                             while (true) {
@@ -133,31 +142,33 @@ class MainActivity : ComponentActivity() {
                             newAlarms.take(station.alarmsRead, station.alarms).forEach { showAlarmNotice(this@MainActivity, it) }
                         }
                     }
-                    if (page == Page.MAIN) {
-                        ConnectionScreen(
-                            view = tracker.view(endpoints(settings).isNotEmpty(), now),
-                            book = book,
-                            account = account,
-                            localNetworkDenied = localNetworkDenied,
-                            theme = themeSetting,
-                            onTheme = { chosen ->
-                                store.saveTheme(chosen)
-                                themeSetting = chosen
-                            },
-                            onBook = { changed ->
-                                store.saveBook(changed)
-                                if (changed.profiles.size < book.profiles.size || changed == ProfileBook()) schemes.forget(hostsOf(book) - hostsOf(changed))
-                                // In this order, so no attempt with the old settings is taken for one with the new ones.
-                                book = changed
-                                tracker.reset()
-                                val places = endpoints(settings).map(::targetOf)
-                                if (account.session?.target !in places) account.drop()
-                                askForLocalNetwork()
-                            },
-                            onOpen = { page = it },
-                        )
-                    } else {
-                        SubPage(page, account, places, station) { page = Page.MAIN }
+                    StopFrame(station, station.stopOn(page)) {
+                        if (page == Page.MAIN) {
+                            ConnectionScreen(
+                                view = tracker.view(endpoints(settings).isNotEmpty(), now),
+                                book = book,
+                                account = account,
+                                localNetworkDenied = localNetworkDenied,
+                                theme = themeSetting,
+                                onTheme = { chosen ->
+                                    store.saveTheme(chosen)
+                                    themeSetting = chosen
+                                },
+                                onBook = { changed ->
+                                    store.saveBook(changed)
+                                    if (changed.profiles.size < book.profiles.size || changed == ProfileBook()) schemes.forget(hostsOf(book) - hostsOf(changed))
+                                    // In this order, so no attempt with the old settings is taken for one with the new ones.
+                                    book = changed
+                                    tracker.reset()
+                                    val places = endpoints(settings).map(::targetOf)
+                                    if (account.session?.target !in places) account.drop()
+                                    askForLocalNetwork()
+                                },
+                                onOpen = { page = it },
+                            )
+                        } else {
+                            SubPage(page, account, places, station) { page = Page.MAIN }
+                        }
                     }
                 }
             }
