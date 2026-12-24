@@ -4,22 +4,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.1] - Live readings, inputs and the emission page
+
+- Repository skeleton: Jetpack Compose application that shows it is not connected, in eight languages; unit test.
+
 ### Added
 
 - Broadcast page: arm and go on air as two orders of the operator role, each confirmed by a person, with the output (dummy load or antenna), the arming summary and every order shown as requested, confirmed by a reading, not confirmed or rejected. No order to arm or to go on air is ever sent again on its own. It works only with a server that has arming switched on, today with a simulated supervisor only; eight languages and tests. Not tried on a device.
 - A stop button that needs no confirmation, fixed at the foot of the broadcast page and of the other station pages while the transmitter is armed or on air. A stop pressed while another order is on its way is sent again after it.
-
-### Changed
-
-- The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
-- README (eight languages) brought up to date from the shared sources: what is here today and the features row of the status table now say what is in the repository.
-
-### Documentation
-
-- The screenshots of the README files are taken again on the emulator, with the current first screen (server name and choice of server).
-
-### Added
-
 - Workflow `Release APK starts` (`.github/workflows/release-smoke.yml`, with `tools/release_smoke.sh`): builds the release APK, signs it with a throwaway key made in the run, starts it twice in an emulator and fails when the app closes. It runs on pull requests that change the app or its build, and by hand. No release key is in it.
 - Basic live readings on the status page, only read: the telemetry of the server grouped and named from its catalog in the language of the phone, and one block for each FM and DAB channel (RDS, ensemble, services, ETI, EDI and TIST). Simulated values are marked as such, a value the server does not give is shown as not available, and a reading that stops arriving is shown as old. Eight languages and tests. Read again every three seconds; not tried on a device.
 - Manual workflow `APK build (manual)` (`.github/workflows/apk-build.yml`): builds the release APK unsigned, twice, with `SHA256SUMS`, a build manifest and a build provenance attestation. No signing key is in the workflow; the APK is signed on the maintainer's machine. It creates no release.
@@ -27,18 +19,6 @@ All notable changes to this project are documented here.
 - The role `auditor`: signed in with it, the application offers the system page only, reads nothing but the audit and keeps the session although the transmitter is closed to it.
 - The audit log says whether its hash chain is intact or at which line it breaks (`GET /api/v1/audit/verify`); an older server is told as such. The transmit conditions not met, `SIGNAL_READY` among them, are shown in words. Eight languages and tests.
 - Optional phone notices of new error and critical alarms in eight languages, off by default and only while the application is open. Not tried on a device.
-
-### Fixed
-
-- The status page shows the canonical state of the transmitter (`canonical_state`) in place of the old one, which stays at stopped while the unit is armed or on air.
-- The release build failed: lint refused the old `androidx.fragment` that the Wear OS Data Layer brings; the app now asks for 1.8.9.
-
-## [0.0.1] - First release
-
-- Repository skeleton: Jetpack Compose application that shows it is not connected, in eight languages; unit test.
-
-### Added
-
 - Pages for a signed in account, matching SYNWAVE-STUDIO and the server API: status (health, transmitter, RF, mute request, time reference, telemetry and alarms), the programme in force grouped as audio, DAB and RDS with the next change and the seven days ahead, the manual override and the editing of the timetable, alarms with acknowledge and clear fault and the recent events, settings with the configuration transaction, and the server program with its log, the audit and a restart. Each role is offered only what the server says it may do; a typed token only reads. Every order is confirmed, none starts or enables a transmission, and none is kept to be sent later. Eight languages and tests. Not tried against a real installation or on a device.
 - A request to mute RF can be sent from the status page, after a confirmation, by the roles the server allows.
 - Plain HTTP for a private network IPv4 address (or localhost) typed with `http://`, with a warning that nothing is encrypted; anywhere else only HTTPS. It is left out when a certificate fingerprint is given, never goes through a proxy, and is refused for a host that has already answered over HTTPS until that saved server is deleted.
@@ -58,7 +38,18 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- The project manifest and the texts of the README files (eight languages) describe what the repository does today in place of calling it a skeleton.
+- README (eight languages) brought up to date from the shared sources: what is here today and the features row of the status table now say what is in the repository.
 - README (eight languages) brought up to date from the shared sources: server connection, the state of a request to mute RF and themes.
 - The name and e-mail of the author are now in the file headers and in an author section of the README in the eight languages.
 - README (eight languages): SYNWAVE-UPDATER added to the related repositories.
 - The workflows use the newer pinned versions of the actions they call.
+
+### Documentation
+
+- The screenshots of the README files are taken again on the emulator, with the current first screen (server name and choice of server).
+
+### Fixed
+
+- The status page shows the canonical state of the transmitter (`canonical_state`) in place of the old one, which stays at stopped while the unit is armed or on air.
+- The release build failed: lint refused the old `androidx.fragment` that the Wear OS Data Layer brings; the app now asks for 1.8.9.
