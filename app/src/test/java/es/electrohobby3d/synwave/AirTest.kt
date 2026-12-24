@@ -66,6 +66,58 @@ class AirTest {
         return controller
     }
 
+    private fun watching(api: AirApi, signedIn: Boolean = true): StationController {
+        val controller = StationController(api, work, { now }, {})
+        controller.use(Access(Target("https://192.168.1.2:443"), "t", signedIn))
+        controller.watchAir()
+        return controller
+    }
+
+    @Test
+    fun theStopButtonIsOnEveryScreenWhileArmedOrOnAir() {
+        for (state in listOf("ARMED_MUTED", "TX_ACTIVE")) {
+            val api = AirApi().apply { this.state = state }
+            val controller = watching(api)
+            Page.entries.forEach { assertTrue("$state $it", controller.stopOn(it)) }
+            api.state = "DISARMED_READY"
+            controller.watchAir()
+            assertEquals(listOf(Page.BROADCAST), Page.entries.filter { controller.stopOn(it) })
+            assertTrue(api.sent.isEmpty())
+        }
+    }
+
+    @Test
+    fun aStopFromAnyScreenNeedsNothingElse() {
+        val api = AirApi().apply { state = "TX_ACTIVE" }
+        val controller = watching(api)
+        controller.stopEmission()
+        assertEquals(listOf("transmitter.stop"), api.actions)
+    }
+
+    @Test
+    fun withoutThePermissionNoOtherScreenShowsTheButton() {
+        val viewer = AirApi("""["read"]""").apply { state = "TX_ACTIVE" }
+        val looking = watching(viewer)
+        assertTrue(looking.air.live)
+        assertFalse(looking.stopOn(Page.MAIN))
+        assertFalse(looking.stopOn(Page.HELP))
+        // On the pages of the station it stays, disabled, saying what is needed.
+        assertTrue(looking.stopOn(Page.STATUS))
+        // A typed token only reads: nothing is asked for the button.
+        val typed = watching(AirApi().apply { state = "TX_ACTIVE" }, signedIn = false)
+        assertFalse(typed.air.live)
+        assertFalse(typed.stopOn(Page.MAIN))
+    }
+
+    @Test
+    fun anAuditorIsNotAskedForTheTransmitter() {
+        val api = AirApi("""["audit"]""").apply { state = "TX_ACTIVE" }
+        val controller = watching(api)
+        controller.watchAir()
+        assertFalse(controller.air.live)
+        assertFalse(controller.stopOn(Page.MAIN))
+    }
+
     @Test
     fun readingSendsNothing() {
         val api = AirApi().apply { state = "ARMED_MUTED" }

@@ -6,10 +6,19 @@
 // The broadcast page and the stop button. Arming and going on air ask first; stopping does not.
 package es.electrohobby3d.synwave
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -46,6 +55,20 @@ private fun destinationWords(destination: String): String = when (destination) {
     Destination.LOAD.name -> stringResource(R.string.dest_load)
     Destination.ANTENNA.name -> stringResource(R.string.dest_antenna)
     else -> destination
+}
+
+/** Every screen, with the stop button under it when [shown]: the screen gets less room, nothing is covered. */
+@Composable
+fun StopFrame(station: StationController, shown: Boolean, screen: @Composable () -> Unit) {
+    val below = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
+    val around = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
+    Column(modifier = Modifier.fillMaxSize()) {
+        // The bar takes the bottom inset, so the screen above does not leave it free a second time.
+        Box(modifier = Modifier.weight(1f).fillMaxWidth().then(if (shown) Modifier.consumeWindowInsets(below) else Modifier)) { screen() }
+        if (shown) {
+            Column(modifier = Modifier.fillMaxWidth().windowInsetsPadding(around).padding(horizontal = 16.dp, vertical = 8.dp)) { StopBar(station) }
+        }
+    }
 }
 
 /** Fixed under the page: it does not scroll away, and it does not wait for another order or for a fresh reading. */

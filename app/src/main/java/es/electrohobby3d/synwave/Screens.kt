@@ -55,6 +55,8 @@ import androidx.compose.ui.unit.dp
 
 enum class Page { MAIN, ACCOUNT, UPDATES, BACKUP, HELP, ABOUT, STATUS, BROADCAST, PROGRAMME, ALARMS, SETTINGS, SYSTEM }
 
+internal val STATION_PAGES = setOf(Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM)
+
 internal fun noticeText(notice: Notice): Int = when (notice) {
     Notice.CODE_REQUIRED -> R.string.notice_code_required
     Notice.WRONG_LOGIN -> R.string.notice_wrong_login
@@ -196,19 +198,12 @@ fun SubPage(page: Page, account: AccountController, targets: List<Target>, stati
         onBack()
     }
     BackHandler(onBack = back)
-    // The stop button is under the scrolling part: always on the broadcast page, and on the others while there is something to stop.
-    val stationPage = page in setOf(Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM)
-    Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
-        Column(
-            modifier = Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            SubPageBody(page, account, targets, station, back)
-        }
-        if (page == Page.BROADCAST || (stationPage && station.air.live)) {
-            Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) { StopBar(station) }
-        }
+    Column(
+        modifier = Modifier.fillMaxSize().safeDrawingPadding().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        SubPageBody(page, account, targets, station, back)
     }
 }
 

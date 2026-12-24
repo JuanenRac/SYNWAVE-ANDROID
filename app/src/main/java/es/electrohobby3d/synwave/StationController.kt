@@ -112,6 +112,7 @@ class StationController(
     private var epoch = 0
     private var reading = false
     private var watching = false
+    private var watchingAir = false
 
     private fun newTxnId() = "android-" + newIdentifier().take(16)
 
@@ -139,6 +140,7 @@ class StationController(
         alarms = emptyList()
         alarmsRead = false
         watching = false
+        watchingAir = false
         events = emptyList()
         programme = null
         preview = emptyList()
@@ -282,6 +284,44 @@ class StationController(
         }
     }
 
+    /** Reads only the transmitter, so that the stop button can appear on any screen. A failure says nothing. */
+    fun watchAir() {
+        val at: Access
+        val mine: Int
+        synchronized(this) {
+            at = access ?: return
+            if (!at.signedIn || watchingAir || auditOnly) return
+            watchingAir = true
+            mine = epoch
+        }
+        work.execute {
+            try {
+                if (me == null) {
+                    val who = api.read(at.target, at.bearer, "/api/v1/me")
+                    synchronized(this) { if (mine == epoch && who is Answered.Ok) me = meOf(who.value.data) }
+                }
+                if (mine != epoch || me == null || auditOnly) return@execute
+                val before = stops
+                val answered = api.read(at.target, at.bearer, "/api/v1/system")
+                synchronized(this) {
+                    // A reading asked before a stop or an order must not undo what their answers say.
+                    val current = mine == epoch && before == stops && !sending && stopPhase != Phase.REQUESTED
+                    if (current && answered is Answered.Ok) keepStation(answered.value)
+                }
+            } catch (_: RuntimeException) {
+                // The pages of the station tell what cannot be reached.
+            } finally {
+                synchronized(this) { if (mine == epoch) watchingAir = false }
+            }
+        }
+    }
+
+    private fun keepStation(envelope: Envelope) {
+        station = stationOf(envelope.data)
+        air = airOf(envelope.data.optJSONObject("transmitter") ?: JSONObject(), envelope.bootId)
+        stationAt = clock()
+    }
+
     private fun keepAlarms(envelope: Envelope) {
         alarms = alarmsOf(envelope.data)
         alarmsRead = true
@@ -312,9 +352,7 @@ class StationController(
             return
         }
         val alive = get(at, mine, "/api/v1/system") {
-            station = stationOf(it.data)
-            air = airOf(it.data.optJSONObject("transmitter") ?: JSONObject(), it.bootId)
-            stationAt = clock()
+            keepStation(it)
             // A reading that works again takes away the word that it did not.
             if (notice == Notice.UNREACHABLE || notice == Notice.NO_NETWORK) clearNotice()
         }
@@ -376,6 +414,15 @@ class StationController(
             if (sent) refresh(after)
         }
     }
+
+    /** True while there is, or may be, something to stop. */
+    val stopShown: Boolean get() = air.live || sending || sent?.phase == Phase.UNCONFIRMED
+
+    /**
+     * Whether the stop button is on [page]: always on the broadcast page, and on every other screen while there is
+     * something to stop. Outside the pages of the station only for who may stop.
+     */
+    fun stopOn(page: Page): Boolean = page == Page.BROADCAST || (stopShown && (page in STATION_PAGES || mayStop))
 
     /** True when there is a session to stop with. The server decides again on the request. */
     val mayStop: Boolean get() = access?.signedIn == true && (me == null || may(INHIBIT))
