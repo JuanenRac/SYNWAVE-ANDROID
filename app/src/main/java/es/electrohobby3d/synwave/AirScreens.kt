@@ -6,6 +6,7 @@
 // The broadcast page and the stop button. Arming and going on air ask first; stopping does not.
 package es.electrohobby3d.synwave
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,13 +20,17 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -57,6 +62,24 @@ private fun destinationWords(destination: String): String = when (destination) {
     else -> destination
 }
 
+/** The station, and whether the screen behind a question has the stop button. */
+class StopOffer(val station: StationController, val shown: Boolean)
+
+val LocalStopOffer = compositionLocalOf<StopOffer?> { null }
+
+/**
+ * The text of a question, with the stop button under it when the screen behind has one: a question covers that screen.
+ * Stopping answers the question with [onNo]. The text scrolls, so the button is never pushed out.
+ */
+@Composable
+fun QuestionBody(text: String, onNo: () -> Unit) {
+    val offer = LocalStopOffer.current
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) { Text(text) }
+        if (offer != null && offer.shown) StopBar(offer.station) { offer.station.stopInsteadOf(onNo) }
+    }
+}
+
 /** Every screen, with the stop button under it when [shown]: the screen gets less room, nothing is covered. */
 @Composable
 fun StopFrame(station: StationController, shown: Boolean, screen: @Composable () -> Unit) {
@@ -64,7 +87,9 @@ fun StopFrame(station: StationController, shown: Boolean, screen: @Composable ()
     val around = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
     Column(modifier = Modifier.fillMaxSize()) {
         // The bar takes the bottom inset, so the screen above does not leave it free a second time.
-        Box(modifier = Modifier.weight(1f).fillMaxWidth().then(if (shown) Modifier.consumeWindowInsets(below) else Modifier)) { screen() }
+        Box(modifier = Modifier.weight(1f).fillMaxWidth().then(if (shown) Modifier.consumeWindowInsets(below) else Modifier)) {
+            CompositionLocalProvider(LocalStopOffer provides StopOffer(station, shown)) { screen() }
+        }
         if (shown) {
             Column(modifier = Modifier.fillMaxWidth().windowInsetsPadding(around).padding(horizontal = 16.dp, vertical = 8.dp)) { StopBar(station) }
         }
@@ -73,10 +98,10 @@ fun StopFrame(station: StationController, shown: Boolean, screen: @Composable ()
 
 /** Fixed under the page: it does not scroll away, and it does not wait for another order or for a fresh reading. */
 @Composable
-fun StopBar(station: StationController) {
+fun StopBar(station: StationController, onStop: () -> Unit = station::stopEmission) {
     if (!station.mayStop) Text(stringResource(R.string.air_stop_sign_in), modifier = Modifier.fillMaxWidth())
     Button(
-        onClick = station::stopEmission,
+        onClick = onStop,
         enabled = station.mayStop,
         colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError),
         modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),

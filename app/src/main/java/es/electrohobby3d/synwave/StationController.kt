@@ -477,6 +477,12 @@ class StationController(
         }
     }
 
+    /** Stops with a question open: the question is answered with [no], so what it asked about is not done. */
+    fun stopInsteadOf(no: () -> Unit) {
+        stopEmission()
+        no()
+    }
+
     /** Stops: no confirmation, no wait for another order or for a fresh reading. It can only take RF away. */
     fun stopEmission() {
         val at = access ?: return
