@@ -384,4 +384,6 @@
     <string name="cst_tx_active">Auf Sendung</string>
     <string name="cst_fault_latched">Verriegelter Fehler</string>
     <string name="cst_recovery_check">Wiederherstellungsprüfung</string>
+    <string name="holdover_renew">Frist erneuern (nur FM)</string>
+    <string name="holdover_renew_confirm">Eine neue Frist ohne Referenz beginnen? Nur FM. Es wird nichts scharfgeschaltet und nichts gesendet. Bei eingeschaltetem DAB wird abgelehnt.</string>
 </resources>

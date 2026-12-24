@@ -384,4 +384,6 @@
     <string name="cst_tx_active">No ar</string>
     <string name="cst_fault_latched">Falha retida</string>
     <string name="cst_recovery_check">Verificação de recuperação</string>
+    <string name="holdover_renew">Renovar o prazo (só FM)</string>
+    <string name="holdover_renew_confirm">Iniciar um novo prazo sem referência? Só FM. Não arma nem emite nada. É recusado com o DAB ativado.</string>
 </resources>

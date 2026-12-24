@@ -21,6 +21,7 @@ private class AirApi(var permissions: String = """["read","inhibit","arm","trans
     val sent = mutableListOf<Command>()
     var state = "DISARMED_READY"
     var armed = true
+    var lostAt: String? = null
     var answer: Answered<Envelope> = Answered.Ok(Envelope(JSONObject("""{"resource":{}}"""), "boot"))
 
     override fun read(target: Target, bearer: String, route: String): Answered<Envelope> {
@@ -29,7 +30,8 @@ private class AirApi(var permissions: String = """["read","inhibit","arm","trans
             "/api/v1/capabilities" -> """{"arm":$armed}"""
             "/api/v1/system" -> {
                 val arm = if (state == "ARMED_MUTED") ",$ARMED" else ""
-                """{"config_generation":4,"simulated":true,"transmitter":{"state":"STOPPED","canonical_state":"$state"$arm}}"""
+                val reference = lostAt?.let { ""","reference":{"source":"NONE","lost_at":"$it"}""" }.orEmpty()
+                """{"config_generation":4,"simulated":true,"transmitter":{"state":"STOPPED","canonical_state":"$state"$arm$reference}}"""
             }
             else -> "{}"
         }
@@ -126,6 +128,23 @@ class AirTest {
         controller.stopEmission()
         assertEquals("/api/v1/transmitter/stop", api.sent.single().route)
         assertNull(controller.stopPhase)
+    }
+
+    @Test
+    fun theTimeWithoutAReferenceIsRenewedOnlyWhileItIsLostAndByWhoMayArm() {
+        val kept = AirApi()
+        controller(kept).apply { refresh(Data.STATION) }.renewHoldover()
+        assertTrue(kept.sent.isEmpty())
+        val lost = AirApi().apply { lostAt = "2030-01-01T00:00:00Z" }
+        controller(lost).apply { refresh(Data.STATION) }.renewHoldover()
+        val sent = lost.sent.single()
+        assertEquals("/api/v1/clock/holdover/renew", sent.route)
+        assertEquals("holdover.renew", sent.action)
+        assertEquals("clock", sent.target)
+        assertTrue(sent.parameters!!.getBoolean("confirm"))
+        val viewer = AirApi("""["read"]""").apply { lostAt = "2030-01-01T00:00:00Z" }
+        controller(viewer).apply { refresh(Data.STATION) }.renewHoldover()
+        assertTrue(viewer.sent.isEmpty())
     }
 
     @Test

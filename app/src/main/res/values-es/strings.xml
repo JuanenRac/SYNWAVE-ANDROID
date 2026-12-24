@@ -384,4 +384,6 @@
     <string name="cst_tx_active">Emitiendo</string>
     <string name="cst_fault_latched">Fallo enclavado</string>
     <string name="cst_recovery_check">Comprobación de recuperación</string>
+    <string name="holdover_renew">Renovar el plazo (solo FM)</string>
+    <string name="holdover_renew_confirm">¿Empezar un nuevo plazo sin referencia? Solo FM. No arma ni emite nada. Se rechaza con DAB activado.</string>
 </resources>
