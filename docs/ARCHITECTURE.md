@@ -10,7 +10,7 @@ Flow: Phone (Android) -> SYNWAVE-ANDROID (client) -> SYNWAVE-SERVER (public API)
 
 - Sign-in with user name, password and, when asked, a one-time code. The session token lives in memory and is only sent to the address and certificate that gave it.
 - "Remember me" is off by default and seals the user and the password with a key of the Android Keystore.
-- The role decides what is offered; the server decides again on every request. An administrator sees updates and backup, and the role `service` the updates. An installation or a return is confirmed twice and sends the two steps the server asks for.
+- The role decides what is offered; the server decides again on every request. An administrator sees updates and backup, and the role `service` the updates. An installation or a return is confirmed twice and sends the two steps the server asks for. The role `auditor` is offered the system page only, which shows the audit log and whether its hash chain is intact; the transmitter is never asked for with its token.
 - Updates do what the server has switched on (GitHub, signed package), and installing or going back asks for confirmation. A step back to an older package is not offered.
 - A backup is received encrypted and saved where the person chooses. Restoring is left to the console.
 
