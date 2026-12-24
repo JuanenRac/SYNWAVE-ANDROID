@@ -386,7 +386,7 @@
     <string name="holdover_renew">Renovar o prazo (só FM)</string>
     <string name="holdover_renew_confirm">Iniciar um novo prazo sem referência? Só FM. Não arma nem emite nada. É recusado com o DAB ativado.</string>
     <string name="page_stations">Estações DAB+</string>
-    <string name="stations_intro">Rádios pela internet que o computador do servidor codifica num multiplex DAB+, por software e com áudio real; nada é emitido. As estações são adicionadas e alteradas no SYNWAVE-STUDIO.</string>
+    <string name="stations_intro">Rádios pela internet que o computador do servidor codifica num multiplex DAB+, por software e com áudio real; nada é emitido. As estações são adicionadas no SYNWAVE-STUDIO; a rede e o codificador externo também se podem alterar aqui depois de ligados em Aplicação.</string>
     <string name="stations_off">O servidor não está configurado para estações em streaming.</string>
     <string name="stations_not_offered">Este servidor não tem estações em streaming. Pode ser uma versão anterior.</string>
     <string name="stations_no_answer">O serviço de estações não responde: o que se vê pode ser antigo.</string>

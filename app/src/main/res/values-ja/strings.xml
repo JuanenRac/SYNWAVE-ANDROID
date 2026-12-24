@@ -386,7 +386,7 @@
     <string name="holdover_renew">猶予を更新（FM のみ）</string>
     <string name="holdover_renew_confirm">基準なしの新しい猶予を始めますか。FM のみです。アームも送信もしません。DAB が有効な間は拒否されます。</string>
     <string name="page_stations">DAB+局</string>
-    <string name="stations_intro">サーバーのコンピューターがインターネットラジオを一つの DAB+ マルチプレックスに符号化します。実際の音声をソフトウェアで処理し、何も送信されません。局の追加と変更は SYNWAVE-STUDIO で行います。</string>
+    <string name="stations_intro">サーバーのコンピューターがインターネットラジオを一つの DAB+ マルチプレックスに符号化します。実際の音声をソフトウェアで処理し、何も送信されません。局の追加は SYNWAVE-STUDIO で行います。ネットワークと外部エンコーダーは、「アプリ」でオンにすればここでも変更できます。</string>
     <string name="stations_off">サーバーはストリーミング局用に設定されていません。</string>
     <string name="stations_not_offered">このサーバーにはストリーミング局の機能がありません。古いバージョンの可能性があります。</string>
     <string name="stations_no_answer">局のサービスが応答しません。表示は古い可能性があります。</string>

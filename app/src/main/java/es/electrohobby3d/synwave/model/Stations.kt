@@ -3,8 +3,8 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
-// The DAB+ streaming stations of the server computer, only read and heard: they are added and changed in SYNWAVE-STUDIO.
-// Nothing here talks to the network and nothing leads to a transmission.
+// The DAB+ streaming stations of the server computer. They are added in SYNWAVE-STUDIO; here they are read and heard, and
+// their network settings can be changed. Nothing here talks to the network and nothing leads to a transmission.
 package es.electrohobby3d.synwave.model
 
 import es.electrohobby3d.synwave.network.Target
@@ -17,7 +17,7 @@ data class Levels(val peakLeft: Double?, val peakRight: Double?, val rmsLeft: Do
 
 data class StationAlarm(val code: String, val severity: String, val station: Int?)
 
-/** [source] is what feeds the multiplex: main, backup, file, silence or off. [dls] is the text on the receiver. */
+/** [source] is what feeds the multiplex: main, backup, file, silence, external or off. [dls] is the text on the receiver. */
 data class StreamStation(
     val id: Int,
     val name: String,
@@ -29,6 +29,8 @@ data class StreamStation(
     val dls: String,
     val levels: Levels?,
     val alarms: List<StationAlarm>,
+    /** "zmq|tcp|udp:ADDRESS:PORT" of an encoder of the user; empty for none. */
+    val externalEncoder: String = "",
 )
 
 data class StationsReport(
@@ -42,10 +44,15 @@ data class StationsReport(
     val chainFrames: String?,
     val alarms: List<StationAlarm>,
     val stations: List<StreamStation>,
+    /** How an external encoder can reach the multiplexer; empty when the service takes none. */
+    val externalInputs: List<String> = emptyList(),
+    /** The network settings of this multiplex; null when the service does not report them. */
+    val network: NetSettings? = null,
 )
 
 /** [enabled] is false when the server has no station service set up. */
-data class StationsView(val enabled: Boolean, val report: StationsReport?)
+/** [mayEdit] and [mayNetwork] are the switches of the server: a function that is off is refused there. */
+data class StationsView(val enabled: Boolean, val report: StationsReport?, val mayEdit: Boolean = true, val mayNetwork: Boolean = true)
 
 private fun JSONObject.decibels(name: String): Double? = if (isNull(name)) null else optDouble(name).takeIf { !it.isNaN() }
 
@@ -68,12 +75,19 @@ fun stationsOf(data: JSONObject): StationsView {
                 StreamStation(
                     one.optInt("id"), one.optString("name"), one.textOrNull("label").orEmpty(), one.textOrNull("sid").orEmpty(),
                     one.textOrNull("bitrate_kbps"), one.textOrNull("on_air") ?: "off", one.textOrNull("title").orEmpty(),
-                    one.textOrNull("label_on_air").orEmpty(), levels, stationAlarms(one),
+                    one.textOrNull("label_on_air").orEmpty(), levels, stationAlarms(one), one.textOrNull("external_encoder").orEmpty(),
                 )
             },
+            all.optJSONArray("external_inputs").let { kinds ->
+                (0 until (kinds?.length() ?: 0)).map { kinds!!.optString(it) }.filter { it in EXTERNAL_KINDS }
+            },
+            netOf(all.optJSONObject("network")),
         )
     }
-    return StationsView(data.optBoolean("enabled"), report)
+    val switches = data.optJSONObject("switches")
+    return StationsView(
+        data.optBoolean("enabled"), report, switches?.optBoolean("edit", true) != false, switches?.optBoolean("network", true) != false,
+    )
 }
 
 /** The levels a meter may draw: none once the reading has stopped arriving, so an old one is never shown as live. */

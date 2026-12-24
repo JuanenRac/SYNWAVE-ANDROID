@@ -386,7 +386,7 @@
     <string name="holdover_renew">Renouveler le délai (FM seule)</string>
     <string name="holdover_renew_confirm">Commencer un nouveau délai sans référence ? FM seule. Cela n\'arme et n\'émet rien. Refusé tant que le DAB est activé.</string>
     <string name="page_stations">Stations DAB+</string>
-    <string name="stations_intro">Des radios par internet que l’ordinateur du serveur encode dans un multiplex DAB+, en logiciel sur du son réel ; rien n’est émis. Les stations s’ajoutent et se modifient dans SYNWAVE-STUDIO.</string>
+    <string name="stations_intro">Des radios par internet que l’ordinateur du serveur encode dans un multiplex DAB+, en logiciel sur du son réel ; rien n’est émis. Les stations s’ajoutent dans SYNWAVE-STUDIO ; leur réseau et leur encodeur externe se modifient aussi ici après activation dans Application.</string>
     <string name="stations_off">Le serveur n’est pas réglé pour les stations en streaming.</string>
     <string name="stations_not_offered">Ce serveur n’a pas de stations en streaming. Il s’agit peut-être d’une version antérieure.</string>
     <string name="stations_no_answer">Le service des stations ne répond pas : l’affichage peut être ancien.</string>

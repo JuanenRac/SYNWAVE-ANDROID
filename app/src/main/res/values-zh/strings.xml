@@ -386,7 +386,7 @@
     <string name="holdover_renew">延长时限（仅限 FM）</string>
     <string name="holdover_renew_confirm">是否开始一个新的无基准时限？仅限 FM。不会解锁，也不会发射。DAB 启用时会被拒绝。</string>
     <string name="page_stations">DAB+电台</string>
-    <string name="stations_intro">服务器计算机把网络电台编码到一个 DAB+ 复用中，以软件处理真实音频；不发射任何信号。电台在 SYNWAVE-STUDIO 中添加和修改。</string>
+    <string name="stations_intro">服务器计算机把网络电台编码到一个 DAB+ 复用中，以软件处理真实音频；不发射任何信号。电台在 SYNWAVE-STUDIO 中添加；在“应用”中打开开关后，也可在此更改其网络和外部编码器。</string>
     <string name="stations_off">服务器未配置网络流电台。</string>
     <string name="stations_not_offered">此服务器没有网络流电台功能，可能是旧版本。</string>
     <string name="stations_no_answer">电台服务没有响应：显示内容可能是旧的。</string>

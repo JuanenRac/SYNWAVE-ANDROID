@@ -75,6 +75,9 @@ open class StationApi(private val http: Http) {
     /** Where the receiver of the analyzer listens. Reception only. */
     open fun tune(target: Target, bearer: String, body: String): Answered<Envelope> = post(target, bearer, "/api/analyzer/tuning", body)
 
+    /** An order on a route of the streaming stations, sent once. */
+    open fun station(target: Target, bearer: String, route: String, body: String): Answered<Envelope> = post(target, bearer, route, body)
+
     private fun post(target: Target, bearer: String, route: String, body: String) =
         answer(http.send(target, "POST", route, bearer, Payload.json(body), limit = LONG_ANSWER))
 }

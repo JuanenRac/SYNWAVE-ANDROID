@@ -4,7 +4,7 @@
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
 // The DAB+ streaming stations: state, source in use, texts, level meters, alarms and the multiplex, and hearing one of them.
-// They are added and changed in SYNWAVE-STUDIO.
+// They are added in SYNWAVE-STUDIO; the network settings and external encoders are in NetworkScreens.kt.
 package es.electrohobby3d.synwave
 
 import es.electrohobby3d.synwave.model.*
@@ -18,8 +18,10 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -37,6 +39,7 @@ private fun sourceWords(code: String): String = when (code) {
     "file" -> stringResource(R.string.st_file)
     "silence" -> stringResource(R.string.st_silence)
     "off" -> stringResource(R.string.st_off)
+    "external" -> stringResource(R.string.st_external)
     else -> code
 }
 
@@ -49,12 +52,14 @@ private fun alarmWords(code: String): String = when (code) {
     "ENCODER" -> stringResource(R.string.sta_encoder)
     "MUX_INPUT" -> stringResource(R.string.sta_mux_input)
     "CHAIN" -> stringResource(R.string.sta_chain)
+    "ZMQ_OFF" -> stringResource(R.string.sta_zmq_off)
+    "PORT_TAKEN" -> stringResource(R.string.sta_port_taken)
     else -> code
 }
 
 /** A framed block of the page with its title in the accent of the theme. */
 @Composable
-private fun Panel(title: String, content: @Composable () -> Unit) {
+internal fun Panel(title: String, content: @Composable () -> Unit) {
     OutlinedCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
@@ -67,6 +72,19 @@ private fun Panel(title: String, content: @Composable () -> Unit) {
 internal fun StationsBody(controller: StationController) {
     // Leaving the page ends the sound.
     DisposableEffect(Unit) { onDispose { controller.stopListening() } }
+    // What is being written is dropped with another server or account.
+    val drafts = remember(controller.server) { Drafts() }
+    CompositionLocalProvider(LocalDrafts provides drafts) {
+        // An open editor takes the whole page.
+        if (!NetworkEditors(controller)) {
+            StationsContent(controller)
+            ChainCard(controller)
+        }
+    }
+}
+
+@Composable
+private fun StationsContent(controller: StationController) {
     Plain(stringResource(R.string.stations_intro))
     if (controller.stationsMissing) {
         Plain(stringResource(R.string.stations_not_offered))
@@ -111,12 +129,20 @@ internal fun StationsBody(controller: StationController) {
         )
     }
 
+    StationNetworkCard(controller, view)
+
     if (report.stations.isEmpty()) Plain(stringResource(R.string.stations_none))
     report.stations.forEach { one ->
         key(one.id) {
             Panel(one.name) {
                 Line(R.string.stations_source, sourceWords(one.source))
-                Meters(shownLevels(one, fresh), readAt)
+                // An external encoder is neither heard nor metered here: where it is listened for, instead.
+                val external = externalOf(one.externalEncoder)
+                if (external.off) {
+                    Meters(shownLevels(one, fresh), readAt)
+                } else {
+                    Line(R.string.ext_title, "${externalName(external.kind)}  ${external.address}:${external.port}")
+                }
                 Line(R.string.stations_stream_title, one.title.ifEmpty { "—" })
                 Line(R.string.stations_dls, one.dls.ifEmpty { "—" })
                 one.alarms.forEach { Text(alarmWords(it.code), color = MaterialTheme.colorScheme.error, modifier = Modifier.fillMaxWidth()) }
@@ -125,9 +151,12 @@ internal fun StationsBody(controller: StationController) {
                     style = MaterialTheme.typography.bodySmall, modifier = Modifier.fillMaxWidth(),
                 )
                 val heard = controller.listening == one.id
-                OutlinedButton(enabled = heard || one.source != "off", onClick = { controller.listen(one.id) }) {
-                    Text(stringResource(if (heard) R.string.stations_stop_listen else R.string.stations_listen))
+                if (heard || external.off) {
+                    OutlinedButton(enabled = heard || one.source != "off", onClick = { controller.listen(one.id) }) {
+                        Text(stringResource(if (heard) R.string.stations_stop_listen else R.string.stations_listen))
+                    }
                 }
+                ExternalButton(controller, view, one)
             }
         }
     }

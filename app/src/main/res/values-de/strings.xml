@@ -386,7 +386,7 @@
     <string name="holdover_renew">Frist erneuern (nur FM)</string>
     <string name="holdover_renew_confirm">Eine neue Frist ohne Referenz beginnen? Nur FM. Es wird nichts scharfgeschaltet und nichts gesendet. Bei eingeschaltetem DAB wird abgelehnt.</string>
     <string name="page_stations">DAB+-Sender</string>
-    <string name="stations_intro">Internetradios, die der Serverrechner in Software mit echtem Ton in einen DAB+-Multiplex codiert; es wird nichts gesendet. Sender werden in SYNWAVE-STUDIO angelegt und geändert.</string>
+    <string name="stations_intro">Internetradios, die der Serverrechner in Software mit echtem Ton in einen DAB+-Multiplex codiert; es wird nichts gesendet. Sender werden in SYNWAVE-STUDIO angelegt; ihr Netzwerk und externer Encoder lassen sich auch hier ändern, wenn dies unter „Anwendung“ eingeschaltet ist.</string>
     <string name="stations_off">Der Server ist nicht für Streaming-Sender eingerichtet.</string>
     <string name="stations_not_offered">Dieser Server hat keine Streaming-Sender. Vielleicht ist er eine ältere Version.</string>
     <string name="stations_no_answer">Der Senderdienst antwortet nicht: Die Anzeige kann alt sein.</string>

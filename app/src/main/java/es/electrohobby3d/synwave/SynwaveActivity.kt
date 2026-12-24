@@ -157,6 +157,7 @@ class SynwaveActivity : ComponentActivity() {
         schemes = schemesOf(this)
         val choices = PreferencesStore(getSharedPreferences("app_choices", Context.MODE_PRIVATE))
         features = AppFeatures(choices)
+        station.allows = features::on
         val settingsOfLock = LockSettings(choices)
         val phone = PhoneLock(this)
         currentPhone = phone
