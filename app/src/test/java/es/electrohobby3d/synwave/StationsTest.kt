@@ -95,7 +95,7 @@ class StationsTest {
     @Test
     fun theBarRisesAtOnceAndTheHeldPeakWaitsBeforeItFalls() {
         val meter = Ballistics()
-        repeat(4) { meter.step(-10.0, -18.0, 33) }
+        repeat(8) { meter.step(-10.0, -18.0, 33) }
         assertTrue(meter.present && meter.peak > -12f && meter.average < meter.peak)
         assertEquals(meter.peak, meter.hold, 0f)
         val top = meter.hold

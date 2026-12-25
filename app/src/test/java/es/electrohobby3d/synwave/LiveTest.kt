@@ -84,6 +84,6 @@ class LiveTest {
         assertEquals("12", dab.ediPackets)
         assertNull(dab.ediLostPackets)
         assertNull(dab.tistPresent)
-        assertEquals(DabService("One", "96", "-14.5", null), dab.services.single())
+        assertEquals(DabService("One", "96", "-14.5", null, "chain:1:1"), dab.services.single())
     }
 }
