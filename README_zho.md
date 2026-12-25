@@ -26,7 +26,7 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-D90429.svg" alt="GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/Language-Kotlin-5E656E.svg" alt="Language: Kotlin">
-  <img src="https://img.shields.io/badge/Version-0.0.4-D90429.svg" alt="Version: 0.0.4">
+  <img src="https://img.shields.io/badge/Version-0.0.5-D90429.svg" alt="Version: 0.0.5">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-0B0B0D.svg" alt="Maturity: scaffolding">
 </p>
 
@@ -40,7 +40,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| 版本 | `0.0.4` |
+| 版本 | `0.0.5` |
 | 成熟度 | 初期阶段 |
 | 技术栈 | Kotlin, Jetpack Compose |
 | 目标环境 | Android 手机和平板 |
@@ -66,8 +66,6 @@ SYNWAVE 是一个数字 FM（87-108 MHz）与 DAB（174-230 MHz）发射机/激�
 通过设备网络和壁挂屏 Wi-Fi 设置服务器地址；使用 HTTPS，仅对私有网络地址允许明文 HTTP，并提示内容未加密。用用户名、密码和一次性验证码（或只读访问令牌）登录，可保存多个服务器。提供状态、节目、告警、设置和服务器程序页面；可用操作由角色决定，每条命令都需确认，包括请求射频静音、清除故障、手动覆盖和配置变更。只有发射页面能进入发射：先解除保护，再开始发射，这是操作员角色的两条需确认的命令，且服务器须已启用解除保护（目前仅支持模拟监控器）；这两条命令都不会自动重发，无需确认的停止按钮始终可见。管理员可处理更新和备份，会话可移交给手表。八种语言并有单元测试。尚未在手机上或对接运行中的服务器试过。已关闭的告警会显示关闭时间；应用打开时可开启新的严重告警手机通知。DAB+ 电台页面显示服务器上每个网络流电台的来源、文字、电平表和告警，页面打开时可在手机上收听其中一个；电台在 SYNWAVE-STUDIO 中添加和修改。
 
 它还显示读数历史（含最小值、最大值和 CSV 导出）、月度报告、开播前检查、节点列表和电平表。可选的手机锁定（出厂关闭）可保护打开应用和会改变状态的命令；它绝不阻挡停止操作。还可以在手机上设置 DAB 复用的网络和电台的外部编码器，各有独立开关（出厂关闭），并需确认。“全部输出”视图在确认后开关 8 路 FM 和 4 路 DAB 输出（模拟）。
-
-可在手机上用四种编辑配置编辑 RDS，输出电平时间表以星期和日期的表格编辑。EDI 接收带有开关（出厂时关闭）。电平表是以 dBFS 为单位的分段立体声表，带峰值保持，使用服务器的快速电平流。可在局域网中查找服务器，或用其配对码文本进行设置。仅经过单元测试。
 
 ## 📸 屏幕截图
 

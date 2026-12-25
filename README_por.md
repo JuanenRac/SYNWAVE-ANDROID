@@ -26,7 +26,7 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-D90429.svg" alt="GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/Language-Kotlin-5E656E.svg" alt="Language: Kotlin">
-  <img src="https://img.shields.io/badge/Version-0.0.4-D90429.svg" alt="Version: 0.0.4">
+  <img src="https://img.shields.io/badge/Version-0.0.5-D90429.svg" alt="Version: 0.0.5">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-0B0B0D.svg" alt="Maturity: scaffolding">
 </p>
 
@@ -40,7 +40,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Versão | `0.0.4` |
+| Versão | `0.0.5` |
 | Maturidade | Fase inicial |
 | Tecnologia | Kotlin, Jetpack Compose |
 | Destino | Telemóveis e tablets Android |
@@ -66,8 +66,6 @@ O SYNWAVE é um projeto de emissor e excitador digital FM (87-108 MHz) e DAB (17
 Definições do endereço do servidor pela rede do equipamento e pelo Wi-Fi do ecrã de parede, por HTTPS, ou por HTTP sem cifra apenas para um endereço de rede privada, com o aviso de que nada é cifrado. Início de sessão com utilizador, palavra-passe e código de uso único (ou um token de acesso, só de leitura), com vários servidores guardados. Páginas de estado, programação, alarmes, definições e programa do servidor; o perfil decide o que é oferecido e cada ordem é confirmada, entre elas o pedido de silêncio de RF, a limpeza de uma falha, a sobreposição manual e uma alteração de configuração. Só a página de emissão leva a emitir: armar e depois emitir, duas ordens confirmadas da função de operador, num servidor com o armamento ativado (hoje só com um supervisor simulado); nenhuma delas é reenviada sozinha, e um botão de parar sem confirmação fica sempre à vista. Um administrador pode gerir atualizações e cópias de segurança, e a sessão pode ser passada ao relógio. Oito idiomas e testes unitários. Não foi experimentada num telemóvel nem com um servidor em funcionamento. Os alarmes encerrados mostram quando encerraram, e podem ligar-se avisos no telemóvel de novos alarmes graves enquanto a aplicação está aberta. Uma página de estações DAB+ mostra cada estação em streaming do servidor com a fonte, os textos, os medidores de nível e os alarmes, e toca uma no telemóvel enquanto a página está aberta; as estações são adicionadas e alteradas no SYNWAVE-STUDIO.
 
 Mostra ainda o histórico de uma leitura com os valores mínimo e máximo e exportação para CSV, um relatório mensal, as verificações antes de ir para o ar, a lista de nós e medidores de nível. Um bloqueio opcional com o do telemóvel (desligado de fábrica) pode proteger a abertura da aplicação e as ordens que alteram algo; nunca retém a paragem. No telemóvel definem-se também a rede de um múltiplex DAB e o codificador externo de uma estação, cada um com o seu interruptor (desligado de fábrica) e após confirmação. A vista de todas as saídas liga ou desliga as 8 saídas FM e as 4 DAB, simuladas, após confirmação.
-
-O RDS edita-se no telemóvel com quatro perfis de editor, e o horário do nível de saída como uma grelha da semana e de datas. A receção EDI tem os seus interruptores (desligados de fábrica). Os medidores de nível são estéreo segmentados em dBFS com retenção de pico, alimentados pelo fluxo rápido de níveis do servidor. O servidor pode ser procurado na rede local ou configurado com o texto do seu código de emparelhamento. Apenas testes unitários.
 
 ## 📸 Capturas de ecrã
 

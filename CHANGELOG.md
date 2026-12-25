@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.5] - Encoder and language of each station, server settings and FM figures
+
 - Screenshots of the README taken again in the emulator from the current application, with the pages On air, Alarms, More, Checks, Synchronisation and Network.
 
 - The encoder of each streaming station can be chosen from those the station service declares, with its psychoacoustic model where it applies, a warning when it is not installed or does not take the bit rate, and the encoder that codes the station now.
