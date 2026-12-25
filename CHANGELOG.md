@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.3] - All outputs, DAB network, application lock, history and level meters
+
 - "All outputs" on the station page: the 8 FM stations and 4 DAB multiplexes, each switched on or off after a confirmation by who may configure; the section can be switched off. Eight languages. Simulation; needs a server with `GET /api/v1/outputs`.
 - The lock of the application now counts the time the phone sleeps: it used a clock that stops then, so an application left for hours could open, or send an order, without asking.
 - README (eight languages) and architecture page: what the repository does today and the current number of automated tests.
