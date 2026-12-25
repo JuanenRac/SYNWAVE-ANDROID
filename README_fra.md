@@ -92,9 +92,39 @@ Prises sur l'application en fonctionnement dans un émulateur Android par `tools
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/no-answer.png" alt="Le serveur ne répond plus" width="40%">
+  <img src="docs/screenshots/on-air.png" alt="La page À l&#x27;antenne (simulée)" width="40%">
   <br>
-  <sub>Le serveur ne répond plus</sub>
+  <sub>La page À l'antenne (simulée)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="Alarmes (simulées)" width="40%">
+  <br>
+  <sub>Alarmes (simulées)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/more.png" alt="La page Plus : les autres pages de l&#x27;application" width="40%">
+  <br>
+  <sub>La page Plus : les autres pages de l'application</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/checks.png" alt="Vérifications : ce que l&#x27;application a contrôlé (simulé)" width="40%">
+  <br>
+  <sub>Vérifications : ce que l'application a contrôlé (simulé)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sync.png" alt="Synchronisation : référence de temps et alarmes d&#x27;horloge (simulé)" width="40%">
+  <br>
+  <sub>Synchronisation : référence de temps et alarmes d'horloge (simulé)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/network.png" alt="Réseau : découverte, appairage et sorties (simulé)" width="40%">
+  <br>
+  <sub>Réseau : découverte, appairage et sorties (simulé)</sub>
 </p>
 
 ## 📊 État du projet

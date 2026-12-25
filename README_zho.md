@@ -92,9 +92,39 @@ SYNWAVE 是一个数字 FM（87-108 MHz）与 DAB（174-230 MHz）发射机/激�
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/no-answer.png" alt="服务器停止应答" width="40%">
+  <img src="docs/screenshots/on-air.png" alt="“播出”页面（模拟）" width="40%">
   <br>
-  <sub>服务器停止应答</sub>
+  <sub>“播出”页面（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="报警（模拟）" width="40%">
+  <br>
+  <sub>报警（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/more.png" alt="“更多”页面：应用的其他页面" width="40%">
+  <br>
+  <sub>“更多”页面：应用的其他页面</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/checks.png" alt="检查：应用核实过的内容（模拟）" width="40%">
+  <br>
+  <sub>检查：应用核实过的内容（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sync.png" alt="同步：时间基准和时钟报警（模拟）" width="40%">
+  <br>
+  <sub>同步：时间基准和时钟报警（模拟）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/network.png" alt="网络：发现、配对和输出（模拟）" width="40%">
+  <br>
+  <sub>网络：发现、配对和输出（模拟）</sub>
 </p>
 
 ## 📊 项目状态

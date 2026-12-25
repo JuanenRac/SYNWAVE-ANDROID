@@ -92,9 +92,39 @@ Taken from the application running in an Android emulator by `tools/screenshots.
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/no-answer.png" alt="The server stops answering" width="40%">
+  <img src="docs/screenshots/on-air.png" alt="The On air page (simulated)" width="40%">
   <br>
-  <sub>The server stops answering</sub>
+  <sub>The On air page (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="Alarms (simulated)" width="40%">
+  <br>
+  <sub>Alarms (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/more.png" alt="The More page: the rest of the pages of the application" width="40%">
+  <br>
+  <sub>The More page: the rest of the pages of the application</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/checks.png" alt="Checks: what the application verified (simulated)" width="40%">
+  <br>
+  <sub>Checks: what the application verified (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sync.png" alt="Synchronisation: time reference and clock alarms (simulated)" width="40%">
+  <br>
+  <sub>Synchronisation: time reference and clock alarms (simulated)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/network.png" alt="Network: discovery, pairing and outputs (simulated)" width="40%">
+  <br>
+  <sub>Network: discovery, pairing and outputs (simulated)</sub>
 </p>
 
 ## 📊 Project status

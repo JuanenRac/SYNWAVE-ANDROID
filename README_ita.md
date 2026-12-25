@@ -92,9 +92,39 @@ Prese dall'app in esecuzione in un emulatore Android con `tools/screenshots.py` 
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/no-answer.png" alt="Il server smette di rispondere" width="40%">
+  <img src="docs/screenshots/on-air.png" alt="La pagina In onda (simulata)" width="40%">
   <br>
-  <sub>Il server smette di rispondere</sub>
+  <sub>La pagina In onda (simulata)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="Allarmi (simulati)" width="40%">
+  <br>
+  <sub>Allarmi (simulati)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/more.png" alt="La pagina Altro: le altre pagine dell&#x27;applicazione" width="40%">
+  <br>
+  <sub>La pagina Altro: le altre pagine dell'applicazione</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/checks.png" alt="Controlli: ciò che l&#x27;applicazione ha verificato (simulato)" width="40%">
+  <br>
+  <sub>Controlli: ciò che l'applicazione ha verificato (simulato)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sync.png" alt="Sincronizzazione: riferimento temporale e allarmi di orologio (simulato)" width="40%">
+  <br>
+  <sub>Sincronizzazione: riferimento temporale e allarmi di orologio (simulato)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/network.png" alt="Rete: rilevamento, associazione e uscite (simulato)" width="40%">
+  <br>
+  <sub>Rete: rilevamento, associazione e uscite (simulato)</sub>
 </p>
 
 ## 📊 Stato del progetto

@@ -92,9 +92,39 @@ Obtidas da aplicação em execução num emulador Android com `tools/screenshots
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/no-answer.png" alt="O servidor deixa de responder" width="40%">
+  <img src="docs/screenshots/on-air.png" alt="A página No ar (simulada)" width="40%">
   <br>
-  <sub>O servidor deixa de responder</sub>
+  <sub>A página No ar (simulada)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="Alarmes (simulados)" width="40%">
+  <br>
+  <sub>Alarmes (simulados)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/more.png" alt="A página Mais: as restantes páginas da aplicação" width="40%">
+  <br>
+  <sub>A página Mais: as restantes páginas da aplicação</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/checks.png" alt="Verificações: o que a aplicação verificou (simulado)" width="40%">
+  <br>
+  <sub>Verificações: o que a aplicação verificou (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sync.png" alt="Sincronização: referência de tempo e alarmes de relógio (simulado)" width="40%">
+  <br>
+  <sub>Sincronização: referência de tempo e alarmes de relógio (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/network.png" alt="Rede: descoberta, emparelhamento e saídas (simulado)" width="40%">
+  <br>
+  <sub>Rede: descoberta, emparelhamento e saídas (simulado)</sub>
 </p>
 
 ## 📊 Estado do projeto

@@ -92,9 +92,39 @@ Android エミュレーターで実行中のアプリから `tools/screenshots.p
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/no-answer.png" alt="サーバーが応答しなくなった状態" width="40%">
+  <img src="docs/screenshots/on-air.png" alt="「オンエア」画面（シミュレーション）" width="40%">
   <br>
-  <sub>サーバーが応答しなくなった状態</sub>
+  <sub>「オンエア」画面（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="アラーム（シミュレーション）" width="40%">
+  <br>
+  <sub>アラーム（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/more.png" alt="「その他」画面：アプリの残りのページ" width="40%">
+  <br>
+  <sub>「その他」画面：アプリの残りのページ</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/checks.png" alt="確認：アプリが検証した内容（シミュレーション）" width="40%">
+  <br>
+  <sub>確認：アプリが検証した内容（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sync.png" alt="同期：時刻基準と時計の警報（シミュレーション）" width="40%">
+  <br>
+  <sub>同期：時刻基準と時計の警報（シミュレーション）</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/network.png" alt="ネットワーク：検出、ペアリング、出力（シミュレーション）" width="40%">
+  <br>
+  <sub>ネットワーク：検出、ペアリング、出力（シミュレーション）</sub>
 </p>
 
 ## 📊 プロジェクトの状況

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Screenshots of the README taken again in the emulator from the current application, with the pages On air, Alarms, More, Checks, Synchronisation and Network.
+
 - The encoder of each streaming station can be chosen from those the station service declares, with its psychoacoustic model where it applies, a warning when it is not installed or does not take the bit rate, and the encoder that codes the station now.
 - The DAB language of a station is chosen from the whole list of ETSI TS 101 756 (European and international languages), named in the language of the application.
 - Server configuration for an administrator: every setting the server offers, in groups, with name, help, limits, factory value and origin; saving and restarting are confirmed.
