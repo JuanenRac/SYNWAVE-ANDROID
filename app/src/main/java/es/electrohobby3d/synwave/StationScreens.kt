@@ -210,6 +210,7 @@ private fun StatusBody(station: StationController, fresh: Boolean) {
             station.requestMute()
         }, { asking = false }, sensitive = false)
     }
+    if (featureOn(Feature.OUTPUTS)) AllOutputs(station, fresh)
     LiveReadings(station, fresh)
     Heading(R.string.active_alarms)
     val active = station.alarms.filter { it.active }

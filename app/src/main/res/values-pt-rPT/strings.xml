@@ -454,4 +454,8 @@
     <string name="analyzer_spectrum">Espetro</string>
     <string name="analyzer_waterfall">Cascata</string>
     <string name="analyzer_legend">Linha grossa: agora. Linhas finas: média e máximo retido.</string>
+    <string name="outputs_title">Todas as saídas</string>
+    <string name="outputs_note">8 estações FM e 4 multiplex DAB. Simulação: nada é armado nem emitido.</string>
+    <string name="outputs_confirm">Alterar a saída %1$s? Só muda a configuração.</string>
+    <string name="feature_outputs">Vista de todas as saídas</string>
 </resources>

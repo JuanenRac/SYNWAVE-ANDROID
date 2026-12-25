@@ -454,4 +454,8 @@
     <string name="analyzer_spectrum">Spettro</string>
     <string name="analyzer_waterfall">Cascata</string>
     <string name="analyzer_legend">Linea spessa: ora. Linee sottili: media e massimo trattenuto.</string>
+    <string name="outputs_title">Tutte le uscite</string>
+    <string name="outputs_note">8 stazioni FM e 4 multiplex DAB. Simulazione: nulla viene armato o trasmesso.</string>
+    <string name="outputs_confirm">Cambiare l’uscita %1$s? Cambia solo la configurazione.</string>
+    <string name="feature_outputs">Vista di tutte le uscite</string>
 </resources>
