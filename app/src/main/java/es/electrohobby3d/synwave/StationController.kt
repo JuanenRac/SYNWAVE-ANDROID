@@ -69,6 +69,8 @@ class StationController(
     var fm by mutableStateOf<List<FmChannel>>(emptyList())
         private set
     var dab by mutableStateOf<List<DabChannel>>(emptyList())
+    /** Every output; empty with a server that has no overview. */
+    var outputs by mutableStateOf<List<Output>>(emptyList())
         private set
     var catalog by mutableStateOf<Catalog?>(null)
         private set
@@ -176,6 +178,7 @@ class StationController(
         readings = emptyList()
         fm = emptyList()
         dab = emptyList()
+        outputs = emptyList()
         catalog = null
         readingsAt = null
         fmAt = null
@@ -392,6 +395,7 @@ class StationController(
             fm = fmChannelsOf(it.data)
             fmAt = clock()
         }
+        getOffered(at, mine, "/api/v1/outputs") { outputs = outputsOf(it.data) }
         getOffered(at, mine, "/api/v1/telemetry/dab") {
             dab = dabChannelsOf(it.data)
             dabAt = clock()
@@ -573,6 +577,30 @@ class StationController(
             }
             synchronized(this) { if (mine == epoch) busy = false }
             if (sent) refresh(after)
+        }
+    }
+
+    /**
+     * Switches one output on or off, on a person's confirmation: its setting, written on the generation in force. The
+     * server applies its own rules; nothing here arms or transmits.
+     */
+    fun switchOutput(output: Output) {
+        val at = access ?: return
+        val actor = me?.actor ?: return
+        if (!may(CONFIGURE) || busy || !fresh()) return
+        val mine = epoch
+        busy = true
+        clearNotice()
+        work.execute {
+            var generation: Long? = null
+            get(at, mine, "/api/v1/settings") { generation = it.data.optLong("generation") }
+            generation?.let { base ->
+                val command = settingCommand(base, output.setting, !output.enabled)
+                val answered = runCatching { api.send(at.target, at.bearer, actor, command) }.getOrElse { Answered.Refused("") }
+                done(mine, answered) { notice = Notice.DONE }
+            }
+            synchronized(this) { if (mine == epoch) busy = false }
+            refresh(Data.STATION)
         }
     }
 

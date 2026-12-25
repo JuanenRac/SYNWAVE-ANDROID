@@ -454,4 +454,8 @@
     <string name="analyzer_spectrum">Spektrum</string>
     <string name="analyzer_waterfall">Wasserfall</string>
     <string name="analyzer_legend">Dicke Linie: jetzt. Dünne Linien: Mittelwert und gehaltenes Maximum.</string>
+    <string name="outputs_title">Alle Ausgänge</string>
+    <string name="outputs_note">8 UKW-Sender und 4 DAB-Multiplexe. Simulation: nichts wird scharfgeschaltet oder gesendet.</string>
+    <string name="outputs_confirm">Ausgang %1$s ändern? Nur die Konfiguration ändert sich.</string>
+    <string name="feature_outputs">Übersicht aller Ausgänge</string>
 </resources>

@@ -454,4 +454,8 @@
     <string name="analyzer_spectrum">频谱</string>
     <string name="analyzer_waterfall">瀑布图</string>
     <string name="analyzer_legend">粗线：当前。细线：平均值与最大保持。</string>
+    <string name="outputs_title">全部输出</string>
+    <string name="outputs_note">8 个调频电台和 4 个 DAB 复用。模拟：不预备也不发射。</string>
+    <string name="outputs_confirm">要更改输出 %1$s 吗？只更改配置。</string>
+    <string name="feature_outputs">全部输出总览</string>
 </resources>

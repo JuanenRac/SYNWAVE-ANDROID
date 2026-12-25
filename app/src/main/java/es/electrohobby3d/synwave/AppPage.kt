@@ -26,6 +26,7 @@ internal fun featureOn(feature: Feature): Boolean = LocalFeatures.current?.on(fe
 
 private fun featureName(feature: Feature): Int = when (feature) {
     Feature.METERS -> R.string.feature_meters
+    Feature.OUTPUTS -> R.string.feature_outputs
     Feature.HISTORY -> R.string.feature_history
     Feature.REPORT -> R.string.feature_report
     Feature.CHECKS -> R.string.feature_checks

@@ -47,6 +47,12 @@ fun overrideCommand(fields: Fields, minutes: Int?): Command {
     return Command("/api/v1/programme/override", "programme.override", "programme", parameters)
 }
 
+/** One setting of the server, confirmed by the person; all or nothing, on the generation it was read at. */
+fun settingCommand(baseGeneration: Long, key: String, value: Boolean) = Command(
+    "/api/v1/settings", "settings.write", "settings",
+    JSONObject().put("base_generation", baseGeneration).put("changes", JSONObject().put(key, value)).put("confirm", true),
+)
+
 fun releaseCommand() = Command("/api/v1/programme/release", "programme.release", "programme")
 
 fun createCommand(txnId: String, baseGeneration: Long, settings: JSONObject) = Command(

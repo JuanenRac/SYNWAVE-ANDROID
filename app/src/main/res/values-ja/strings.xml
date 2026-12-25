@@ -454,4 +454,8 @@
     <string name="analyzer_spectrum">スペクトラム</string>
     <string name="analyzer_waterfall">ウォーターフォール</string>
     <string name="analyzer_legend">太線: 現在。細線: 平均と最大値保持。</string>
+    <string name="outputs_title">全出力</string>
+    <string name="outputs_note">FM 8 局と DAB マルチプレックス 4 系統。模擬: 送信準備も送信もしません。</string>
+    <string name="outputs_confirm">出力 %1$s を変更しますか。変わるのは設定だけです。</string>
+    <string name="feature_outputs">全出力の一覧</string>
 </resources>

@@ -456,4 +456,8 @@
     <string name="analyzer_spectrum">Spectrum</string>
     <string name="analyzer_waterfall">Waterfall</string>
     <string name="analyzer_legend">Thick line: now. Thin lines: average and maximum held.</string>
+    <string name="outputs_title">All outputs</string>
+    <string name="outputs_note">8 FM stations and 4 DAB multiplexes. Simulation: nothing is armed or transmitted.</string>
+    <string name="outputs_confirm">Change the output %1$s? Only the configuration changes.</string>
+    <string name="feature_outputs">Overview of all outputs</string>
 </resources>
