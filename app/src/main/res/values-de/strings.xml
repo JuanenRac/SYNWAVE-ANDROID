@@ -415,6 +415,9 @@
     <string name="st_off">Läuft nicht</string>
     <string name="sta_silence">Stille: keine Quelle liefert Ton</string>
     <string name="sta_backup">Der Ersatz-Stream läuft</string>
+    <string name="sta_certificate">Das Zertifikat der Adresse ist ungültig: Der Sender wird nicht gelesen</string>
+    <string name="sta_tls_off">Zertifikatsprüfung für diesen Sender ausgeschaltet: Jedem Server wird geglaubt</string>
+    <string name="sta_tls_hls">HLS über https: Geprüft wird nur das Zertifikat der eingetragenen Adresse</string>
     <string name="sta_file">Die Ersatzdatei läuft</string>
     <string name="sta_dead_air">Der Stream sendet nur Stille</string>
     <string name="sta_encoder">Der Encoder läuft nicht</string>

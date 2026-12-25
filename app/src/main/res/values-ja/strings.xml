@@ -415,6 +415,9 @@
     <string name="st_off">停止中</string>
     <string name="sta_silence">無音：どの音源にも音声がありません</string>
     <string name="sta_backup">予備ストリームを使用中です</string>
+    <string name="sta_certificate">アドレスの証明書が無効です。この局は読み込みません</string>
+    <string name="sta_tls_off">この局は証明書の確認がオフです。どのサーバーも信用します</string>
+    <string name="sta_tls_hls">https の HLS：入力したアドレスの証明書だけを確認します</string>
     <string name="sta_file">予備ファイルを再生中です</string>
     <string name="sta_dead_air">ストリームは無音しか送っていません</string>
     <string name="sta_encoder">エンコーダーが動いていません</string>

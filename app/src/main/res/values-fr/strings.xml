@@ -415,6 +415,9 @@
     <string name="st_off">Arrêtée</string>
     <string name="sta_silence">Silence : aucune source ne donne de son</string>
     <string name="sta_backup">Le flux de secours est utilisé</string>
+    <string name="sta_certificate">Le certificat de l\'adresse n\'est pas valable : la station n\'est pas lue</string>
+    <string name="sta_tls_off">Vérification du certificat désactivée pour cette station : tout serveur est cru</string>
+    <string name="sta_tls_hls">HLS en https : seul le certificat de l\'adresse saisie est vérifié</string>
     <string name="sta_file">Le fichier de secours est joué</string>
     <string name="sta_dead_air">Le flux n’envoie que du silence</string>
     <string name="sta_encoder">Le codeur ne fonctionne pas</string>

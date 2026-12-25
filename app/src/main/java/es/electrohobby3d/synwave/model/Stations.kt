@@ -31,6 +31,8 @@ data class StreamStation(
     val alarms: List<StationAlarm>,
     /** "zmq|tcp|udp:ADDRESS:PORT" of an encoder of the user; empty for none. */
     val externalEncoder: String = "",
+    /** What the certificate check of its https addresses covers: verified, address_only (HLS), off or none; empty when not said. */
+    val certificate: String = "",
 )
 
 data class StationsReport(
@@ -76,6 +78,7 @@ fun stationsOf(data: JSONObject): StationsView {
                     one.optInt("id"), one.optString("name"), one.textOrNull("label").orEmpty(), one.textOrNull("sid").orEmpty(),
                     one.textOrNull("bitrate_kbps"), one.textOrNull("on_air") ?: "off", one.textOrNull("title").orEmpty(),
                     one.textOrNull("label_on_air").orEmpty(), levels, stationAlarms(one), one.textOrNull("external_encoder").orEmpty(),
+                    one.textOrNull("tls").orEmpty(),
                 )
             },
             all.optJSONArray("external_inputs").let { kinds ->
