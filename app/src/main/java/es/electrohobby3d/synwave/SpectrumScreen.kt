@@ -93,6 +93,7 @@ fun SpectrumPage(analyzer: AnalyzerController, mayTune: Boolean) {
         }
         if (markers.isNotEmpty()) TextButton(onClick = { markers = longArrayOf() }) { Text(stringResource(R.string.analyzer_clear_markers)) }
     }
+    if (featureOn(Feature.ANALYZER_FM)) analyzer.fm?.let { AnalyzerFmBars(it) }
     if (summary.signals.isNotEmpty()) {
         Heading(R.string.analyzer_signals)
         summary.signals.forEach { signal ->

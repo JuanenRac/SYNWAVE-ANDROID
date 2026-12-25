@@ -75,6 +75,17 @@ open class StationApi(private val http: Http) {
         return post(target, bearer, command.route, command.body(actor, newIdentifier(), time))
     }
 
+    /** The one change sent with PUT: the settings of the server. */
+    open fun put(target: Target, bearer: String, route: String, body: String): Answered<Envelope> =
+        answer(http.send(target, "PUT", route, bearer, Payload.json(body), limit = LONG_ANSWER))
+
+    /** The version of the server, the one route that answers without the envelope; null when it does not say. */
+    open fun version(target: Target): String? {
+        val got = http.send(target, "GET", "/api/info") as? Reply.Got ?: return null
+        if (got.status != 200) return null
+        return runCatching { JSONObject(got.body).optString("version") }.getOrNull()?.ifEmpty { null }
+    }
+
     open fun restart(target: Target, bearer: String): Answered<Envelope> =
         post(target, bearer, "/api/admin/system/restart", JSONObject().put("confirm", true).toString())
 

@@ -24,6 +24,8 @@ class AnalyzerController(private val api: StationApi, private val work: Executor
         private set
     var waterfall by mutableStateOf<List<List<Double>>>(emptyList())
         private set
+    var fm by mutableStateOf<AnalyzerFm?>(null)
+        private set
 
     /** Why the last reading or order failed; null when it did not. */
     var notice by mutableStateOf<Notice?>(null)
@@ -47,6 +49,7 @@ class AnalyzerController(private val api: StationApi, private val work: Executor
         summary = null
         spectrum = null
         waterfall = emptyList()
+        fm = null
         notice = null
         detail = ""
     }
@@ -66,9 +69,11 @@ class AnalyzerController(private val api: StationApi, private val work: Executor
             val there = head is Answered.Ok && head.value.data.optString("link") == "ok"
             val drawn = if (there) runCatching { api.read(at.target, at.bearer, "/api/v1/analyzer/spectrum") }.getOrNull() else null
             val fallen = if (there) runCatching { api.read(at.target, at.bearer, WATERFALL) }.getOrNull() else null
+            val heard = if (there) runCatching { api.read(at.target, at.bearer, "/api/v1/analyzer/fm") }.getOrNull() else null
             synchronized(this) {
                 if (mine != epoch) return@execute
                 reading = false
+                fm = (heard as? Answered.Ok)?.let { analyzerFmOf(it.value.data) }
                 summary = (head as? Answered.Ok)?.let { analyzerOf(it.value.data) }
                 spectrum = (drawn as? Answered.Ok)?.let { spectrumOf(it.value.data) }
                 waterfall = (fallen as? Answered.Ok)?.let { waterfallOf(it.value.data) }.orEmpty()

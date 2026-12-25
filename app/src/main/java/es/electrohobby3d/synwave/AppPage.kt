@@ -35,6 +35,18 @@ private fun featureName(feature: Feature): Int = when (feature) {
     Feature.REPORT -> R.string.feature_report
     Feature.CHECKS -> R.string.feature_checks
     Feature.NODES -> R.string.feature_nodes
+    Feature.FM_METERS -> R.string.feature_fm_meters
+    Feature.ANALYZER_FM -> R.string.feature_analyzer_fm
+    Feature.SYNC -> R.string.page_sync
+    Feature.NETWORK -> R.string.page_network
+    Feature.NOTICES -> R.string.page_notices
+    Feature.CEILING -> R.string.ceiling_title
+    Feature.STATION_ENCODER -> R.string.feature_station_encoder
+    Feature.STATION_LANGUAGE -> R.string.feature_station_language
+    Feature.SERVER_CONFIG_EDIT -> R.string.feature_server_config
+    Feature.PAIRING_SWITCHES -> R.string.feature_pairing
+    Feature.CEILING_EDIT -> R.string.feature_ceiling_edit
+    Feature.NOTICE_TEST -> R.string.feature_notice_test
     Feature.STATION_NETWORK -> R.string.feature_station_network
     Feature.EXTERNAL_ENCODER -> R.string.feature_external_encoder
     Feature.CHAIN_NETWORK -> R.string.feature_chain_network

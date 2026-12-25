@@ -80,6 +80,7 @@ private var sharedStation: StationController? = null
 private var sharedAnalyzer: AnalyzerController? = null
 private var sharedRecords: RecordsController? = null
 private var sharedEditors: EditorsController? = null
+private var sharedConsole: ConsoleController? = null
 private var sharedLevels: LevelStream? = null
 
 /** The lock of the phone: the rules of the run, the screen over everything and the phone's question of this activity. */
@@ -118,6 +119,9 @@ private fun analyzerControllerOf(context: Context): AnalyzerController =
 
 private fun editorsControllerOf(context: Context): EditorsController =
     sharedEditors ?: EditorsController(StationApi(httpOf(context)), Executors.newSingleThreadExecutor()).also { sharedEditors = it }
+
+private fun consoleControllerOf(context: Context): ConsoleController =
+    sharedConsole ?: ConsoleController(StationApi(httpOf(context)), Executors.newSingleThreadExecutor()).also { sharedConsole = it }
 
 private fun levelsOf(context: Context): LevelStream =
     sharedLevels ?: LevelStream(httpOf(context), Executors.newSingleThreadExecutor(), SystemClock::elapsedRealtime).also { sharedLevels = it }
@@ -373,6 +377,32 @@ class SynwaveActivity : ComponentActivity() {
                                 Page.RDS -> RdsPage(editors)
                                 Page.POWER -> PowerPage(editors)
                                 else -> ReceptionPage(editors)
+                            }
+                        }
+                        Page.SYNC -> SyncPage(station)
+                        Page.SERVER_CONFIG, Page.NETWORK, Page.NOTICES -> {
+                            val console = consoleControllerOf(this@SynwaveActivity)
+                            SideEffect { console.use(access) }
+                            when (page) {
+                                Page.SERVER_CONFIG -> ServerConfigPage(console)
+                                Page.NETWORK -> NetworkPage(console) { onPage(Page.RECEPTION) }
+                                else -> NoticesPage(console)
+                            }
+                        }
+                        Page.ABOUT -> {
+                            AboutPage()
+                            if (canRead && !auditor) {
+                                val console = consoleControllerOf(this@SynwaveActivity)
+                                SideEffect { console.use(access) }
+                                AboutServer(console, account)
+                            }
+                        }
+                        Page.BROADCAST -> {
+                            PageBody(page, account, station)
+                            if (featureOn(Feature.CEILING)) {
+                                val console = consoleControllerOf(this@SynwaveActivity)
+                                SideEffect { console.use(access) }
+                                CeilingCard(console)
                             }
                         }
                         else -> PageBody(page, account, station)

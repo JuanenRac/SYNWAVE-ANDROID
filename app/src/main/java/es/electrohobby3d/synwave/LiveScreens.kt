@@ -94,6 +94,7 @@ fun LiveReadings(station: StationController, fresh: Boolean) {
             LevelMeter(name("fm.audio_level_left"), fm.levelLeft?.toDoubleOrNull()?.takeIf { live }, "fm:${fm.channel}:audio".takeIf { live }, 0)
             LevelMeter(name("fm.audio_level_right"), fm.levelRight?.toDoubleOrNull()?.takeIf { live }, "fm:${fm.channel}:audio".takeIf { live }, 1)
         }
+        if (featureOn(Feature.FM_METERS)) FmBars(fm, fresh && station.fmFresh())
         Item(R.string.preemphasis, shown(fm.preemphasisUs, "µs"))
         Item(R.string.stereo, yesNo(fm.stereo))
         Item(R.string.limiter, yesNo(fm.limiter))

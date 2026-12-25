@@ -33,6 +33,14 @@ data class StreamStation(
     val externalEncoder: String = "",
     /** What the certificate check of its https addresses covers: verified, address_only (HLS), off or none; empty when not said. */
     val certificate: String = "",
+    /** The encoder chosen for the station, empty for the general one, and the one that codes it now. */
+    val encoder: String = "",
+    val encoderInUse: String = "",
+    val psyModel: String = "",
+    val codec: String = "dab+",
+    val channelMode: String = "stereo",
+    /** The DAB language code of the service; null when the service does not say. */
+    val language: Int? = null,
 )
 
 data class StationsReport(
@@ -50,6 +58,7 @@ data class StationsReport(
     val externalInputs: List<String> = emptyList(),
     /** The network settings of this multiplex; null when the service does not report them. */
     val network: NetSettings? = null,
+    val encoders: Encoders = Encoders(null, emptyList(), ""),
 )
 
 /** [enabled] is false when the server has no station service set up. */
@@ -78,13 +87,16 @@ fun stationsOf(data: JSONObject): StationsView {
                     one.optInt("id"), one.optString("name"), one.textOrNull("label").orEmpty(), one.textOrNull("sid").orEmpty(),
                     one.textOrNull("bitrate_kbps"), one.textOrNull("on_air") ?: "off", one.textOrNull("title").orEmpty(),
                     one.textOrNull("label_on_air").orEmpty(), levels, stationAlarms(one), one.textOrNull("external_encoder").orEmpty(),
-                    one.textOrNull("tls").orEmpty(),
+                    one.textOrNull("tls").orEmpty(), one.textOrNull("encoder").orEmpty(), one.textOrNull("encoder_in_use").orEmpty(),
+                    one.textOrNull("psy_model").orEmpty(), one.textOrNull("codec") ?: "dab+", one.textOrNull("channel_mode") ?: "stereo",
+                    one.longOrNull("language")?.toInt(),
                 )
             },
             all.optJSONArray("external_inputs").let { kinds ->
                 (0 until (kinds?.length() ?: 0)).map { kinds!!.optString(it) }.filter { it in EXTERNAL_KINDS }
             },
             netOf(all.optJSONObject("network")),
+            encodersOf(all),
         )
     }
     val switches = data.optJSONObject("switches")
