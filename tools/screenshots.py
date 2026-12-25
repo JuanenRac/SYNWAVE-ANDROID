@@ -51,7 +51,7 @@ def nodes() -> list[ElementTree.Element]:
 def wait_for(text: str) -> ElementTree.Element:
     for _ in range(60):
         for node in nodes():
-            if node.get("text", "").startswith(text):
+            if node.get("text", "").startswith(text) or node.get("content-desc", "") == text:
                 return node
         time.sleep(1)
     raise SystemExit(f"the screen never showed {text!r}: {[n.get('text') for n in nodes() if n.get('text')]}")
