@@ -92,9 +92,39 @@ Aufgenommen von der in einem Android-Emulator laufenden App mit `tools/screensho
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/no-answer.png" alt="Der Server antwortet nicht mehr" width="40%">
+  <img src="docs/screenshots/on-air.png" alt="Die Seite „Auf Sendung“ (simuliert)" width="40%">
   <br>
-  <sub>Der Server antwortet nicht mehr</sub>
+  <sub>Die Seite „Auf Sendung“ (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="Alarme (simuliert)" width="40%">
+  <br>
+  <sub>Alarme (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/more.png" alt="Die Seite „Mehr“: die übrigen Seiten der Anwendung" width="40%">
+  <br>
+  <sub>Die Seite „Mehr“: die übrigen Seiten der Anwendung</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/checks.png" alt="Prüfungen: was die Anwendung geprüft hat (simuliert)" width="40%">
+  <br>
+  <sub>Prüfungen: was die Anwendung geprüft hat (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sync.png" alt="Synchronisation: Zeitreferenz und Uhrenalarme (simuliert)" width="40%">
+  <br>
+  <sub>Synchronisation: Zeitreferenz und Uhrenalarme (simuliert)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/network.png" alt="Netzwerk: Erkennung, Kopplung und Ausgänge (simuliert)" width="40%">
+  <br>
+  <sub>Netzwerk: Erkennung, Kopplung und Ausgänge (simuliert)</sub>
 </p>
 
 ## 📊 Projektstatus

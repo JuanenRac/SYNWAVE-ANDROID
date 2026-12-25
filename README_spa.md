@@ -92,9 +92,39 @@ Tomadas de la aplicación en marcha en un emulador de Android con `tools/screens
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/no-answer.png" alt="El servidor deja de responder" width="40%">
+  <img src="docs/screenshots/on-air.png" alt="La página En antena (simulada)" width="40%">
   <br>
-  <sub>El servidor deja de responder</sub>
+  <sub>La página En antena (simulada)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/alarms.png" alt="Alarmas (simuladas)" width="40%">
+  <br>
+  <sub>Alarmas (simuladas)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/more.png" alt="La página Más: el resto de páginas de la aplicación" width="40%">
+  <br>
+  <sub>La página Más: el resto de páginas de la aplicación</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/checks.png" alt="Comprobaciones: lo que la aplicación ha verificado (simulado)" width="40%">
+  <br>
+  <sub>Comprobaciones: lo que la aplicación ha verificado (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sync.png" alt="Sincronización: referencia de tiempo y alarmas de reloj (simulado)" width="40%">
+  <br>
+  <sub>Sincronización: referencia de tiempo y alarmas de reloj (simulado)</sub>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/network.png" alt="Red: descubrimiento, vinculación y salidas (simulado)" width="40%">
+  <br>
+  <sub>Red: descubrimiento, vinculación y salidas (simulado)</sub>
 </p>
 
 ## 📊 Estado del proyecto
