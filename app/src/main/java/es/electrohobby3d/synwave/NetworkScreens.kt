@@ -33,6 +33,8 @@ internal sealed interface Draft {
     data class Network(val chain: Boolean, val net: NetSettings) : Draft
 
     data class External(val id: Int, val name: String, val encoder: ExternalEncoder) : Draft
+
+    data class Coding(val station: StreamStation, val encoders: Encoders, val encoder: String, val psyModel: String, val language: Int?) : Draft
 }
 
 internal class Drafts {
@@ -49,6 +51,7 @@ internal fun NetworkEditors(controller: StationController): Boolean {
         null -> return false
         is Draft.Network -> NetworkEditor(controller, draft, { drafts.open = it }, { drafts.open = null })
         is Draft.External -> ExternalEditor(controller, draft, { drafts.open = it }, { drafts.open = null })
+        is Draft.Coding -> CodingEditor(controller, draft, { drafts.open = it }, { drafts.open = null })
     }
     return true
 }

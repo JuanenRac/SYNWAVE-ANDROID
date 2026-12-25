@@ -49,9 +49,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
 /** The first six are on the bar at the bottom; the rest open from the last of them. */
-enum class Page { STATUS, BROADCAST, STATIONS, PROGRAMME, ALARMS, MORE, SPECTRUM, SERVER, SETTINGS, SYSTEM, UPDATES, BACKUP, HELP, ABOUT, HISTORY, CHECKS, NODES, APP, RDS, POWER, RECEPTION }
+enum class Page { STATUS, BROADCAST, STATIONS, PROGRAMME, ALARMS, MORE, SPECTRUM, SERVER, SETTINGS, SYSTEM, UPDATES, BACKUP, HELP, ABOUT, HISTORY, CHECKS, NODES, APP, RDS, POWER, RECEPTION, SERVER_CONFIG, SYNC, NETWORK, NOTICES }
 
-internal val STATION_PAGES = setOf(Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM, Page.STATIONS)
+internal val STATION_PAGES = setOf(Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM, Page.STATIONS, Page.SYNC)
 
 internal fun noticeText(notice: Notice): Int = when (notice) {
     Notice.CODE_REQUIRED -> R.string.notice_code_required
@@ -173,6 +173,10 @@ internal fun pageTitle(page: Page): Int = when (page) {
     Page.RDS -> R.string.page_rds
     Page.POWER -> R.string.page_power
     Page.RECEPTION -> R.string.page_reception
+    Page.SERVER_CONFIG -> R.string.page_server_config
+    Page.SYNC -> R.string.page_sync
+    Page.NETWORK -> R.string.page_network
+    Page.NOTICES -> R.string.page_notices
 }
 
 /** The last page of the bar. Updates and backup appear only for an account that may use them. */
@@ -196,6 +200,11 @@ fun MorePage(account: AccountController, canRead: Boolean, theme: String, onThem
         if (reads && featureOn(Feature.RDS_EDIT)) add(Page.RDS)
         if (reads && featureOn(Feature.POWER_TIMETABLE)) add(Page.POWER)
         if (reads) add(Page.RECEPTION)
+        if (reads && featureOn(Feature.SYNC)) add(Page.SYNC)
+        if (reads && featureOn(Feature.NETWORK)) add(Page.NETWORK)
+        if (reads && featureOn(Feature.NOTICES)) add(Page.NOTICES)
+        // The server gives its configuration to an administrator only.
+        if (reads && account.session?.role == ADMINISTRATOR) add(Page.SERVER_CONFIG)
         if (canRead) add(Page.SYSTEM)
         if (Right.SEE_UPDATES in rights) add(Page.UPDATES)
         if (Right.BACKUP in rights) add(Page.BACKUP)
@@ -358,7 +367,10 @@ private fun BackupPage(account: AccountController) {
 
 @Composable
 private fun HelpPage() {
-    listOf(R.string.help_first_user, R.string.help_connect, R.string.help_sign_in, R.string.help_roles, R.string.help_updates, R.string.help_backup, R.string.help_station, R.string.help_rf)
+    listOf(
+        R.string.help_first_user, R.string.help_connect, R.string.help_sign_in, R.string.help_roles, R.string.help_updates, R.string.help_backup,
+        R.string.help_station, R.string.help_coding, R.string.help_server_config, R.string.help_link, R.string.help_safety, R.string.help_rf,
+    )
         .forEach { Text(stringResource(it), modifier = Modifier.fillMaxWidth()) }
 }
 

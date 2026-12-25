@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The encoder of each streaming station can be chosen from those the station service declares, with its psychoacoustic model where it applies, a warning when it is not installed or does not take the bit rate, and the encoder that codes the station now.
+- The DAB language of a station is chosen from the whole list of ETSI TS 101 756 (European and international languages), named in the language of the application.
+- Server configuration for an administrator: every setting the server offers, in groups, with name, help, limits, factory value and origin; saving and restarting are confirmed.
+- New pages: time synchronisation (reference, time left without it, renewal, clock alarms) and network (discovery, pairing with its code, station service, EDI destinations, output files, MQTT). The about page shows the server version, its services and the source code.
+- Level ceiling on the broadcast page and licensed limit on the power timetable, changed only with their permission and after a confirmation.
+- Alarm channels page with their state and counters, and a confirmed test notice.
+- FM bars of peak deviation, pilot, RDS and multiplex power on the status page, and the FM figures the RF analyzer hears on the spectrum page.
+- Every change from the phone that is new here is off as shipped and every view can be switched off. Eight languages and unit tests. Needs a SYNWAVE-SERVER with these routes. Not tried on a phone or against a running server.
 - RDS is edited from the phone, with the four editor profiles (basic, intermediate, advanced, complete), and the output level timetable is edited as a grid of the week and of dates. A server that changed meanwhile refuses the write. Each section can be switched off.
 - EDI reception of the server with its services and switches; the switches are off as shipped and every change is confirmed.
 - Level meters are redrawn as segmented stereo meters in dBFS (-60 to 0, green, amber and red zones) with fast attack, 20 dB/s fall and peak hold, fed by the fast level stream of the server where it has one (can be switched off); with no data they stay dark, and simulated levels are marked.

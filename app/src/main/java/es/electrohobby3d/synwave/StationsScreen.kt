@@ -53,6 +53,7 @@ private fun alarmWords(code: String): String = when (code) {
     "MUX_INPUT" -> stringResource(R.string.sta_mux_input)
     "CHAIN" -> stringResource(R.string.sta_chain)
     "ZMQ_OFF" -> stringResource(R.string.sta_zmq_off)
+    "ENCODER_FALLBACK" -> stringResource(R.string.sta_encoder_fallback)
     "PORT_TAKEN" -> stringResource(R.string.sta_port_taken)
     "CERTIFICATE" -> stringResource(R.string.sta_certificate)
     else -> code
@@ -138,6 +139,7 @@ private fun StationsContent(controller: StationController) {
                 Line(R.string.stations_source, sourceWords(one.source))
                 // An external encoder is neither heard nor metered here: where it is listened for, instead.
                 val external = externalOf(one.externalEncoder)
+                CodingLines(controller, view, one)
                 if (external.off) {
                     Meters(shownLevels(one, fresh), "station:${one.id}")
                 } else {

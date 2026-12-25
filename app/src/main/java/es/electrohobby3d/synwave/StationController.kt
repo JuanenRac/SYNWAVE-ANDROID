@@ -252,6 +252,24 @@ class StationController(
     }
 
     /** Whether the DAB chain takes network settings from this phone now. */
+    /**
+     * The encoder of one station (empty for the general one) and, when the service takes it, its psychoacoustic model, on a
+     * person's confirmation.
+     */
+    fun saveEncoder(id: Int, encoder: String, psyModel: String?) {
+        val offered = stations?.report?.encoders ?: return
+        if (!mayChangeStations() || offered.installed == null) return
+        val body = JSONObject().put("encoder", encoder)
+        if (offered.takesPsy && psyModel != null) body.put("psy_model", psyModel)
+        stationOrder("/api/stations/$id", body.toString())
+    }
+
+    /** The DAB language code of one station; it restarts the multiplexer, so the person confirms it. */
+    fun saveLanguage(id: Int, code: Int) {
+        if (!mayChangeStations() || code !in DAB_LANGUAGES) return
+        stationOrder("/api/stations/$id", JSONObject().put("language", code).toString())
+    }
+
     fun canChangeChain(): Boolean = chain?.let {
         allows(Feature.CHAIN_NETWORK) && may(CONFIGURE) && chainFresh() && it.enabled && it.canApply && it.takesNetwork && it.inUse != null
     } == true
