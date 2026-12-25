@@ -26,7 +26,7 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-D90429.svg" alt="GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/Language-Kotlin-5E656E.svg" alt="Language: Kotlin">
-  <img src="https://img.shields.io/badge/Version-0.0.3-D90429.svg" alt="Version: 0.0.3">
+  <img src="https://img.shields.io/badge/Version-0.0.4-D90429.svg" alt="Version: 0.0.4">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-0B0B0D.svg" alt="Maturity: scaffolding">
 </p>
 
@@ -40,7 +40,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Version | `0.0.3` |
+| Version | `0.0.4` |
 | Maturité | Phase initiale |
 | Technologies | Kotlin, Jetpack Compose |
 | Cible | Téléphones et tablettes Android |
@@ -65,7 +65,7 @@ C'est un client de SYNWAVE-SERVER sans accès aux bus matériels. Les ordres cri
 
 Réglages de l'adresse du serveur par le réseau de l'équipement et par le Wi-Fi de l'écran mural, en HTTPS, ou en HTTP non chiffré seulement vers une adresse de réseau privé, avec un avertissement que rien n'est chiffré. Connexion avec utilisateur, mot de passe et code à usage unique (ou un jeton d'accès, en lecture seule), avec plusieurs serveurs enregistrés. Pages d'état, de programmation, d'alarmes, de réglages et du programme serveur ; le rôle décide de ce qui est proposé et chaque ordre est confirmé, dont la demande de coupure RF, l'effacement d'un défaut, le forçage manuel et un changement de configuration. Seule la page d'émission mène à émettre : armer puis émettre, deux ordres confirmés du rôle opérateur, sur un serveur où l'armement est activé (aujourd'hui avec un superviseur simulé uniquement) ; aucun d'eux n'est renvoyé de lui-même, et un bouton d'arrêt sans confirmation reste en vue. Un administrateur peut gérer les mises à jour et les sauvegardes, et la session peut être transmise à la montre. Huit langues et tests unitaires. Pas essayée sur un téléphone ni avec un serveur en marche. Les alarmes closes indiquent quand elles se sont terminées, et des avis sur le téléphone pour les nouvelles alarmes graves peuvent être activés tant que l'application est ouverte. Une page des stations DAB+ montre chaque station en streaming du serveur avec sa source, ses textes, ses vumètres et ses alarmes, et en joue une sur le téléphone tant que la page est ouverte ; les stations s'ajoutent et se modifient dans SYNWAVE-STUDIO.
 
-Elle montre aussi l'historique d'une mesure avec ses valeurs minimale et maximale et l'export CSV, un rapport mensuel, les vérifications avant l'antenne, la liste des nœuds et des vumètres. Un verrouillage facultatif par celui du téléphone (désactivé en usine) peut protéger l'ouverture de l'application et les ordres qui modifient quelque chose ; il ne retient jamais l'arrêt. Le téléphone permet aussi de régler le réseau d'un multiplex DAB et l'encodeur externe d'une station, chacun avec son interrupteur (désactivé en usine) et après confirmation.
+Elle montre aussi l'historique d'une mesure avec ses valeurs minimale et maximale et l'export CSV, un rapport mensuel, les vérifications avant l'antenne, la liste des nœuds et des vumètres. Un verrouillage facultatif par celui du téléphone (désactivé en usine) peut protéger l'ouverture de l'application et les ordres qui modifient quelque chose ; il ne retient jamais l'arrêt. Le téléphone permet aussi de régler le réseau d'un multiplex DAB et l'encodeur externe d'une station, chacun avec son interrupteur (désactivé en usine) et après confirmation. Sa vue de toutes les sorties active ou coupe les 8 sorties FM et les 4 DAB, simulées, après confirmation.
 
 ## 📸 Captures d'écran
 

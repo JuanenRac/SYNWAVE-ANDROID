@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.0.4] - Certificate warnings of streaming stations
+
 - Streaming stations: the alarm of a bad certificate and a note on each station whose certificate check is off or covers only the written address (HLS over https); the switch itself is in SYNWAVE-STUDIO and on the screen. Eight languages.
 
 ## [0.0.3] - All outputs, DAB network, application lock, history and level meters
