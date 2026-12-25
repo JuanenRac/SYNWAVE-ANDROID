@@ -118,8 +118,8 @@ def main() -> None:
         for label, name in (("On air", "on-air"), ("Alarms", "alarms"), ("More", "more")):
             tap(wait_for(label))
             capture(name, 405)
-        tap(wait_for("RDS"))
-        capture("rds", 405)
+        tap(wait_for("Checks"))
+        capture("checks", 405)
     finally:
         proxy.kill()
         api.kill()
