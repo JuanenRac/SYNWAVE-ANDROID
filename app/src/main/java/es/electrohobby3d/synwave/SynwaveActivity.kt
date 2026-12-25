@@ -34,6 +34,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -78,6 +79,8 @@ private var sharedAccount: AccountController? = null
 private var sharedStation: StationController? = null
 private var sharedAnalyzer: AnalyzerController? = null
 private var sharedRecords: RecordsController? = null
+private var sharedEditors: EditorsController? = null
+private var sharedLevels: LevelStream? = null
 
 /** The lock of the phone: the rules of the run, the screen over everything and the phone's question of this activity. */
 private var sharedPolicy: LockPolicy? = null
@@ -92,7 +95,7 @@ private val TABS = setOf(Page.STATUS, Page.BROADCAST, Page.STATIONS, Page.PROGRA
 
 private class Section(val page: Page, val label: Int, val icon: ImageVector)
 
-private fun schemesOf(context: Context): SchemeMemory {
+internal fun schemesOf(context: Context): SchemeMemory {
     val preferences = context.applicationContext.getSharedPreferences("schemes", Context.MODE_PRIVATE)
     return SchemeMemory(
         { preferences.getStringSet("https", emptySet()).orEmpty().toSet() },
@@ -112,6 +115,12 @@ private fun controllerOf(context: Context, account: AccountController): StationC
 
 private fun analyzerControllerOf(context: Context): AnalyzerController =
     sharedAnalyzer ?: AnalyzerController(StationApi(httpOf(context)), Executors.newSingleThreadExecutor()).also { sharedAnalyzer = it }
+
+private fun editorsControllerOf(context: Context): EditorsController =
+    sharedEditors ?: EditorsController(StationApi(httpOf(context)), Executors.newSingleThreadExecutor()).also { sharedEditors = it }
+
+private fun levelsOf(context: Context): LevelStream =
+    sharedLevels ?: LevelStream(httpOf(context), Executors.newSingleThreadExecutor(), SystemClock::elapsedRealtime).also { sharedLevels = it }
 
 private fun recordsControllerOf(context: Context): RecordsController =
     sharedRecords ?: RecordsController(StationApi(httpOf(context)), Executors.newSingleThreadExecutor()).also { sharedRecords = it }
@@ -196,6 +205,8 @@ class SynwaveActivity : ComponentActivity() {
                     val access = accessOf(account.session, SessionToken.value, places.firstOrNull { it.network == last?.name } ?: places.firstOrNull())
                     val notify = AlarmNoticeSetting.on
                     SideEffect { station.use(access) }
+                    val levels = levelsOf(this@SynwaveActivity)
+                    SideEffect { levels.use(access) }
                     // The pages of the station read the transmitter themselves; anywhere else it is read for the stop button.
                     if (page !in STATION_PAGES) {
                         LaunchedEffect(Unit) {
@@ -314,7 +325,17 @@ class SynwaveActivity : ComponentActivity() {
                 }
             },
         ) { padding ->
+            // The level stream runs only while a page with meters is shown and the person has not switched it off.
+            val metered = (page == Page.STATUS || page == Page.STATIONS) && featureOn(Feature.METERS) && featureOn(Feature.LIVE_METERS)
+            val levels = levelsOf(this@SynwaveActivity)
+            if (metered) {
+                DisposableEffect(Unit) {
+                    levels.hold()
+                    onDispose { levels.release() }
+                }
+            }
             // Each page has its own place in its own scroll.
+            CompositionLocalProvider(LocalLevels provides levels.takeIf { metered }) {
             key(page) {
                 Column(
                     modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
@@ -345,9 +366,19 @@ class SynwaveActivity : ComponentActivity() {
                                 else -> NodesPage(records)
                             }
                         }
+                        Page.RDS, Page.POWER, Page.RECEPTION -> {
+                            val editors = editorsControllerOf(this@SynwaveActivity)
+                            SideEffect { editors.use(access) }
+                            when (page) {
+                                Page.RDS -> RdsPage(editors)
+                                Page.POWER -> PowerPage(editors)
+                                else -> ReceptionPage(editors)
+                            }
+                        }
                         else -> PageBody(page, account, station)
                     }
                 }
+            }
             }
         }
     }
@@ -388,6 +419,7 @@ class SynwaveActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        sharedLevels?.foreground(true)
         if (sharedPolicy?.returned() == true) appLocked = true
         if (Build.VERSION.SDK_INT >= LOCAL_NETWORK_SDK && checkSelfPermission(LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED) {
             localNetworkDenied = false
@@ -399,6 +431,7 @@ class SynwaveActivity : ComponentActivity() {
     }
 
     override fun onStop() {
+        sharedLevels?.foreground(false)
         worker?.shutdownNow()
         worker = null
         station.stopListening()

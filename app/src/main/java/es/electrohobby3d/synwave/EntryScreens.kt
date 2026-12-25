@@ -7,6 +7,15 @@
 package es.electrohobby3d.synwave
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.material3.Surface
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.automirrored.filled.Login
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -167,7 +176,13 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
         )
     }
 
-    Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding()) {
+    // The same way in as the other applications of the family: the mark on a soft gradient and the fields on one card.
+    val glow = MaterialTheme.colorScheme.primary.copy(alpha = 0.22f).compositeOver(MaterialTheme.colorScheme.background)
+    Box(
+        Modifier.fillMaxSize()
+            .background(Brush.verticalGradient(listOf(glow, MaterialTheme.colorScheme.background, MaterialTheme.colorScheme.background)))
+            .safeDrawingPadding().imePadding(),
+    ) {
         IconButton(onClick = { about = true }, modifier = Modifier.align(Alignment.TopEnd)) {
             Icon(Icons.Filled.Info, contentDescription = stringResource(R.string.about))
         }
@@ -179,6 +194,12 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
             SynwaveLogo(84)
             Text("SYNWAVE", fontSize = 28.sp, fontWeight = FontWeight.Black, letterSpacing = 5.sp, color = MaterialTheme.colorScheme.onBackground)
             Text(stringResource(R.string.tagline), fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(12.dp))
+            Surface(
+                shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surface, tonalElevation = 1.dp,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), modifier = Modifier.fillMaxWidth(),
+            ) {
+            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             ConnectionCard(view, localNetworkDenied)
 
             if (codeStep && !browsing) {
@@ -225,8 +246,8 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
                         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
                     ) { Text(stringResource(R.string.connect)) }
                 } else {
-                    PlainField(user, { user = it.take(64) }, stringResource(R.string.user_name))
-                    SecretField(password, { password = it.take(256) }, stringResource(R.string.password))
+                    PlainField(user, { user = it.take(64) }, stringResource(R.string.user_name), Icons.Filled.Person)
+                    SecretField(password, { password = it.take(256) }, stringResource(R.string.password), leading = Icons.Filled.Lock)
                     Row(
                         modifier = Modifier.fillMaxWidth().toggleable(value = keep, role = Role.Checkbox) {
                             keep = it
@@ -241,9 +262,12 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
                         enabled = !account.busy && !wrong && target != null && user.isNotBlank() && password.isNotEmpty(),
                         onClick = ::signIn,
                         modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                        shape = RoundedCornerShape(14.dp),
                     ) {
                         if (account.busy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-                        else Text(stringResource(R.string.sign_in), fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                        else Icon(Icons.AutoMirrored.Filled.Login, contentDescription = null)
+                        Spacer(Modifier.width(10.dp))
+                        Text(stringResource(R.string.sign_in), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                     }
                 }
             }
@@ -252,6 +276,8 @@ fun LoginScreen(view: LinkView, book: ProfileBook, account: AccountController, l
                     Icon(Icons.Filled.ErrorOutline, contentDescription = null, tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(20.dp))
                     Text(stringResource(noticeText(it), account.detail), color = MaterialTheme.colorScheme.error)
                 }
+            }
+            }
             }
             if (!codeStep) {
                 TextButton(onClick = {

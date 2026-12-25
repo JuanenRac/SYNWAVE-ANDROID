@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- RDS is edited from the phone, with the four editor profiles (basic, intermediate, advanced, complete), and the output level timetable is edited as a grid of the week and of dates. A server that changed meanwhile refuses the write. Each section can be switched off.
+- EDI reception of the server with its services and switches; the switches are off as shipped and every change is confirmed.
+- Level meters are redrawn as segmented stereo meters in dBFS (-60 to 0, green, amber and red zones) with fast attack, 20 dB/s fall and peak hold, fed by the fast level stream of the server where it has one (can be switched off); with no data they stay dark, and simulated levels are marked.
+- The server can be found on the local network or set from the text of its pairing code; the certificate fingerprint is checked. The pairing picture is not read with the camera yet.
+- New sign-in screen.
+- Eight languages and unit tests. Needs a SYNWAVE-SERVER with these routes. Not tried on a phone or against a running server.
+
 ## [0.0.4] - Certificate warnings of streaming stations
 
 - Streaming stations: the alarm of a bad certificate and a note on each station whose certificate check is off or covers only the written address (HLS over https); the switch itself is in SYNWAVE-STUDIO and on the screen. Eight languages.

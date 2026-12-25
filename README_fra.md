@@ -67,6 +67,8 @@ Réglages de l'adresse du serveur par le réseau de l'équipement et par le Wi-F
 
 Elle montre aussi l'historique d'une mesure avec ses valeurs minimale et maximale et l'export CSV, un rapport mensuel, les vérifications avant l'antenne, la liste des nœuds et des vumètres. Un verrouillage facultatif par celui du téléphone (désactivé en usine) peut protéger l'ouverture de l'application et les ordres qui modifient quelque chose ; il ne retient jamais l'arrêt. Le téléphone permet aussi de régler le réseau d'un multiplex DAB et l'encodeur externe d'une station, chacun avec son interrupteur (désactivé en usine) et après confirmation. Sa vue de toutes les sorties active ou coupe les 8 sorties FM et les 4 DAB, simulées, après confirmation.
 
+Le RDS se modifie depuis le téléphone avec quatre profils d'édition, et la grille horaire du niveau de sortie par semaine et par dates. La réception EDI a ses interrupteurs (éteints à la livraison). Les vumètres sont stéréo, segmentés, en dBFS avec maintien de crête, alimentés par le flux rapide de niveaux du serveur. Le serveur peut être recherché sur le réseau local ou réglé avec le texte de son code d'appairage. Tests unitaires seulement.
+
 ## 📸 Captures d'écran
 
 Prises sur l'application en fonctionnement dans un émulateur Android par `tools/screenshots.py` (workflow `Screenshots`). Le serveur est SYNWAVE-SERVER avec son sous-système simulé, derrière un proxy TLS créé pour la capture : rien ne provient d'un matériel.

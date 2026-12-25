@@ -67,6 +67,8 @@ Einstellungen der Serveradresse über das Gerätenetz und das WLAN des Wandbilds
 
 Außerdem zeigt sie den Verlauf eines Messwerts mit Tiefst- und Höchstwerten und CSV-Export, einen Monatsbericht, die Prüfungen vor dem Sendestart, die Liste der Knoten und Pegelanzeigen. Eine optionale Sperre mit der des Telefons (ab Werk aus) kann das Öffnen der App und ändernde Befehle schützen; das Stoppen hält sie nie auf. Vom Telefon aus lassen sich auch das Netzwerk eines DAB-Multiplex und der externe Encoder eines Senders einstellen, jeweils mit eigenem Schalter (ab Werk aus) und nach Bestätigung. Die Ansicht aller Ausgänge schaltet die 8 UKW- und 4 DAB-Ausgänge (simuliert) nach Bestätigung.
 
+RDS wird am Telefon mit vier Editorprofilen bearbeitet, der Zeitplan des Ausgangspegels als Raster der Woche und einzelner Daten. Der EDI-Empfang hat seine Schalter (ab Werk aus). Die Pegelanzeigen sind segmentierte Stereoanzeigen in dBFS mit Spitzenwerthaltung, gespeist vom schnellen Pegelstrom des Servers. Der Server lässt sich im lokalen Netz suchen oder mit dem Text seines Kopplungscodes einstellen. Nur Unit-Tests.
+
 ## 📸 Bildschirmfotos
 
 Aufgenommen von der in einem Android-Emulator laufenden App mit `tools/screenshots.py` (Workflow `Screenshots`). Der Server ist SYNWAVE-SERVER mit seinem simulierten Teilsystem hinter einem eigens für die Aufnahme erzeugten TLS-Proxy: nichts davon stammt von Hardware.

@@ -50,6 +50,20 @@ private val CODES = mapOf(
         "DEGRADED" to R.string.health_degraded, "WARNING" to R.string.sev_warning, "ERROR" to R.string.sev_error,
         "CRITICAL" to R.string.sev_critical, "MAINTENANCE" to R.string.health_maintenance, "OFFLINE" to R.string.health_offline,
     ),
+    "ps_mode" to mapOf(
+        "static" to R.string.ps_static, "frames" to R.string.ps_frames, "scroll" to R.string.ps_scroll, "words" to R.string.ps_words,
+        "blocks" to R.string.ps_blocks,
+    ),
+    "rds_switch" to mapOf(
+        "af" to R.string.rds_af, "other_stations" to R.string.sw_other, "ps_modes" to R.string.sw_ps_modes, "rt_messages" to R.string.sw_rt,
+        "placeholders" to R.string.sw_placeholders, "sequence" to R.string.sw_sequence, "schedule" to R.string.sw_schedule,
+        "timetable" to R.string.sw_timetable, "sources" to R.string.sw_sources,
+    ),
+    "power_reason" to mapOf(
+        "off" to R.string.pr_off, "week" to R.string.pr_week, "date" to R.string.pr_date, "override" to R.string.pr_override,
+        "default" to R.string.pr_default, "clock" to R.string.pr_clock,
+    ),
+    "rx_status" to mapOf("waiting" to R.string.rx_waiting, "receiving" to R.string.rx_receiving, "silent" to R.string.rx_silent),
     "tx" to mapOf(
         "STOPPED" to R.string.tx_stopped, "VALIDATING" to R.string.tx_validating, "PREPARING" to R.string.tx_preparing,
         "READY_MUTED" to R.string.tx_ready_muted, "TX_ACTIVE" to R.string.tx_active, "STOPPING" to R.string.tx_stopping,

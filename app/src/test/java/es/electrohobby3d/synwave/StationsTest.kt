@@ -93,14 +93,23 @@ class StationsTest {
     }
 
     @Test
-    fun thePeakStaysAMomentAndThenFalls() {
-        val hold = PeakHold()
-        assertEquals(-6.0, hold.next(-6.0, 0)!!, 0.0)
-        assertEquals(-6.0, hold.next(-30.0, 1_000)!!, 0.0)
-        assertEquals(-16.0, hold.next(-30.0, 2_000)!!, 0.001)
-        assertEquals(-30.0, hold.next(-30.0, 9_000)!!, 0.0)
-        assertEquals(-3.0, hold.next(-3.0, 9_100)!!, 0.0)
-        assertNull(hold.next(null, 9_200))
+    fun theBarRisesAtOnceAndTheHeldPeakWaitsBeforeItFalls() {
+        val meter = Ballistics()
+        repeat(4) { meter.step(-10.0, -18.0, 33) }
+        assertTrue(meter.present && meter.peak > -12f && meter.average < meter.peak)
+        assertEquals(meter.peak, meter.hold, 0f)
+        val top = meter.hold
+        repeat(10) { meter.step(-40.0, -45.0, 100) }
+        assertEquals(-30f, meter.peak, 0.5f)
+        assertEquals(top, meter.hold, 0f)
+        repeat(40) { meter.step(-40.0, -45.0, 100) }
+        assertEquals(-40f, meter.hold, 0f)
+        assertTrue(meter.still)
+        meter.step(null, null, 33)
+        assertFalse(meter.present)
+        assertEquals(0, segmentsOf(meter.peak))
+        assertEquals(METER_SEGMENTS, segmentsOf(0f))
+        assertEquals(METER_SEGMENTS / 2, segmentsOf(-30f))
     }
 
     @Test

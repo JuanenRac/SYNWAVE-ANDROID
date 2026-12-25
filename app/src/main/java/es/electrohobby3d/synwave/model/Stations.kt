@@ -99,35 +99,12 @@ fun shownLevels(station: StreamStation, fresh: Boolean): Levels? = station.level
 /** The bottom of the level meters. */
 const val METER_FLOOR_DB = -60.0
 
-/** From here up a meter turns amber, and from here up red, as in SYNWAVE-STUDIO. */
+/** From here up a meter turns amber, and from here up red, as on the screen of the equipment. */
 const val METER_AMBER_DB = -18.0
-const val METER_RED_DB = -6.0
+const val METER_RED_DB = -9.0
 
 /** The numbers under the meters. */
-val METER_MARKS = listOf(-60, -40, -18, -6, 0)
-
-private const val HOLD_MS = 1_500L
-private const val FALL_DB_PER_S = 20.0
-
-/** The highest recent peak: it stays for a moment and then falls. No level, no mark. */
-class PeakHold {
-    private var held: Double? = null
-    private var since = 0L
-
-    fun next(peak: Double?, at: Long): Double? {
-        if (peak == null) {
-            held = null
-            return null
-        }
-        val old = held?.let { it - FALL_DB_PER_S * maxOf(0L, at - since - HOLD_MS) / 1_000 }
-        if (old == null || peak >= old) {
-            held = peak
-            since = at
-            return peak
-        }
-        return old
-    }
-}
+val METER_MARKS = listOf(-60, -36, -18, -9, 0)
 
 /** Where a level stands on a meter, from 0 to 1. */
 fun meterFill(db: Double?): Float = if (db == null) 0f else ((db - METER_FLOOR_DB) / -METER_FLOOR_DB).coerceIn(0.0, 1.0).toFloat()

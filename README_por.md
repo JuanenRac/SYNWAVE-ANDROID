@@ -67,6 +67,8 @@ Definições do endereço do servidor pela rede do equipamento e pelo Wi-Fi do e
 
 Mostra ainda o histórico de uma leitura com os valores mínimo e máximo e exportação para CSV, um relatório mensal, as verificações antes de ir para o ar, a lista de nós e medidores de nível. Um bloqueio opcional com o do telemóvel (desligado de fábrica) pode proteger a abertura da aplicação e as ordens que alteram algo; nunca retém a paragem. No telemóvel definem-se também a rede de um múltiplex DAB e o codificador externo de uma estação, cada um com o seu interruptor (desligado de fábrica) e após confirmação. A vista de todas as saídas liga ou desliga as 8 saídas FM e as 4 DAB, simuladas, após confirmação.
 
+O RDS edita-se no telemóvel com quatro perfis de editor, e o horário do nível de saída como uma grelha da semana e de datas. A receção EDI tem os seus interruptores (desligados de fábrica). Os medidores de nível são estéreo segmentados em dBFS com retenção de pico, alimentados pelo fluxo rápido de níveis do servidor. O servidor pode ser procurado na rede local ou configurado com o texto do seu código de emparelhamento. Apenas testes unitários.
+
 ## 📸 Capturas de ecrã
 
 Obtidas da aplicação em execução num emulador Android com `tools/screenshots.py` (workflow `Screenshots`). O servidor é o SYNWAVE-SERVER com o seu subsistema simulado, atrás de um proxy TLS criado para a captura: nada do que se vê vem de hardware.
