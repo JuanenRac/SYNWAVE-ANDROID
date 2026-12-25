@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Stack | Kotlin, Jetpack Compose |
 | Target | Android phones and tablets |
 | License | GPL-3.0-or-later |
-| Tests | 121 (`gradle test`) |
+| Tests | 129 (`gradle test`) |
 
 ## 📡 What it is
 
@@ -65,7 +65,7 @@ It is a client of SYNWAVE-SERVER with no access to hardware buses. Critical orde
 
 Server address settings over the equipment network and over the Wi-Fi of the wall screen, over HTTPS, or plain HTTP only to a private network address, with a warning that nothing is encrypted. Sign-in with user, password and one-time code (or an access token, which only reads), with several saved servers. Pages for status, programme, alarms, settings and the server program; the role decides what is offered and every order is confirmed, among them the request to mute RF, clearing a fault, the manual override and a configuration change. Only the broadcast page leads to a transmission: arm and then go on air, two confirmed orders of the operator role, on a server with arming switched on (today with a simulated supervisor only); no such order is sent again on its own, and a stop button that needs no confirmation stays in view. An administrator can handle program updates and backups, and the session can be handed to the watch. Eight languages and unit tests. Not tried on a phone or against a running server. Closed alarms show when they closed, and phone notices of new serious alarms can be switched on while the application is open. A DAB+ stations page shows each streaming station of the server with its source, texts, level meters and alarms, and plays one on the phone while the page is open; stations are added and changed in SYNWAVE-STUDIO.
 
-It also shows the history of a reading with its lowest and highest values and CSV export, a monthly report, the checks before going on air, the list of nodes and level meters. An optional lock with the phone (off from the factory) can guard opening the application and orders that change something; it never holds back the stop.
+It also shows the history of a reading with its lowest and highest values and CSV export, a monthly report, the checks before going on air, the list of nodes and level meters. An optional lock with the phone (off from the factory) can guard opening the application and orders that change something; it never holds back the stop. The network of a DAB multiplex and the external encoder of a station can also be set from the phone, each with its own switch (off from the factory) and after a confirmation.
 
 ## 📸 Screenshots
 

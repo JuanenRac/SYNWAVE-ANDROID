@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Tecnologia | Kotlin, Jetpack Compose |
 | Destino | Telemóveis e tablets Android |
 | Licença | GPL-3.0-or-later |
-| Testes | 121 (`gradle test`) |
+| Testes | 129 (`gradle test`) |
 
 ## 📡 O que é
 
@@ -65,7 +65,7 @@ O SYNWAVE é um projeto de emissor e excitador digital FM (87-108 MHz) e DAB (17
 
 Definições do endereço do servidor pela rede do equipamento e pelo Wi-Fi do ecrã de parede, por HTTPS, ou por HTTP sem cifra apenas para um endereço de rede privada, com o aviso de que nada é cifrado. Início de sessão com utilizador, palavra-passe e código de uso único (ou um token de acesso, só de leitura), com vários servidores guardados. Páginas de estado, programação, alarmes, definições e programa do servidor; o perfil decide o que é oferecido e cada ordem é confirmada, entre elas o pedido de silêncio de RF, a limpeza de uma falha, a sobreposição manual e uma alteração de configuração. Só a página de emissão leva a emitir: armar e depois emitir, duas ordens confirmadas da função de operador, num servidor com o armamento ativado (hoje só com um supervisor simulado); nenhuma delas é reenviada sozinha, e um botão de parar sem confirmação fica sempre à vista. Um administrador pode gerir atualizações e cópias de segurança, e a sessão pode ser passada ao relógio. Oito idiomas e testes unitários. Não foi experimentada num telemóvel nem com um servidor em funcionamento. Os alarmes encerrados mostram quando encerraram, e podem ligar-se avisos no telemóvel de novos alarmes graves enquanto a aplicação está aberta. Uma página de estações DAB+ mostra cada estação em streaming do servidor com a fonte, os textos, os medidores de nível e os alarmes, e toca uma no telemóvel enquanto a página está aberta; as estações são adicionadas e alteradas no SYNWAVE-STUDIO.
 
-Mostra ainda o histórico de uma leitura com os valores mínimo e máximo e exportação para CSV, um relatório mensal, as verificações antes de ir para o ar, a lista de nós e medidores de nível. Um bloqueio opcional com o do telemóvel (desligado de fábrica) pode proteger a abertura da aplicação e as ordens que alteram algo; nunca retém a paragem.
+Mostra ainda o histórico de uma leitura com os valores mínimo e máximo e exportação para CSV, um relatório mensal, as verificações antes de ir para o ar, a lista de nós e medidores de nível. Um bloqueio opcional com o do telemóvel (desligado de fábrica) pode proteger a abertura da aplicação e as ordens que alteram algo; nunca retém a paragem. No telemóvel definem-se também a rede de um múltiplex DAB e o codificador externo de uma estação, cada um com o seu interruptor (desligado de fábrica) e após confirmação.
 
 ## 📸 Capturas de ecrã
 
