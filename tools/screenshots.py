@@ -115,10 +115,11 @@ def main() -> None:
             answer.read()
         time.sleep(8)
         capture("mute-request", 405)
-        proxy.kill()
-        api.kill()
-        wait_for("The server does not answer")
-        capture("no-answer", 405)
+        for label, name in (("On air", "on-air"), ("Alarms", "alarms"), ("More", "more")):
+            tap(wait_for(label))
+            capture(name, 405)
+        tap(wait_for("RDS"))
+        capture("rds", 405)
     finally:
         proxy.kill()
         api.kill()
