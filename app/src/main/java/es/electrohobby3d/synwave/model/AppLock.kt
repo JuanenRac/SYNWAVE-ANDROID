@@ -64,7 +64,8 @@ class LockSettings(private val store: KeyValueStore) {
 class LockPolicy(
     private val settings: LockSettings,
     private val availability: () -> LockAvailability,
-    private val clock: () -> Long = { System.nanoTime() / 1_000_000 },
+    /** Milliseconds that also count while the phone sleeps: the application gives `SystemClock::elapsedRealtime`. */
+    private val clock: () -> Long,
 ) {
     private var lastAuthAt: Long? = null
     private var leftAt: Long? = null

@@ -18,6 +18,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 private class LockStore : KeyValueStore {
     val values = mutableMapOf<String, String>()
@@ -101,6 +102,13 @@ class AppLockTest {
         policy.left()
         now = 500_000
         assertFalse(policy.returned())
+    }
+
+    @Test
+    fun theLockOfTheApplicationCountsTheTimeThePhoneSleeps() {
+        // A clock that stops while the phone sleeps would open the application, hours later, without asking.
+        val activity = File("src/main/java/es/electrohobby3d/synwave/SynwaveActivity.kt").readText()
+        assertTrue(activity.contains("LockAvailability.None }, SystemClock::elapsedRealtime)"))
     }
 
     @Test

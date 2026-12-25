@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The lock of the application now counts the time the phone sleeps: it used a clock that stops then, so an application left for hours could open, or send an order, without asking.
 - README (eight languages) and architecture page: what the repository does today and the current number of automated tests.
 - CI: a push starts the workflow only on `main`, so a pull request is checked once.
 - DAB+ stations page: the DAB network of the streaming stations and of the DAB chain (ZeroMQ encoder inputs, live multiplex changes and EDI destinations over UDP or TCP with PFT and FEC), and the external encoder of a station (ZeroMQ, TCP or UDP) with its `ZMQ_OFF` and `PORT_TAKEN` alarms and the `external` state. Each of the three changes has its own switch, off as shipped, and every order is confirmed. It needs a server with those routes. Eight languages and tests. Tried only with unit tests against a stand-in of the server: not on a device, not against a running server, and nothing is transmitted.

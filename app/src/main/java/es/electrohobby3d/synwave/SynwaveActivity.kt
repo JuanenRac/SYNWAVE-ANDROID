@@ -162,7 +162,7 @@ class SynwaveActivity : ComponentActivity() {
         val phone = PhoneLock(this)
         currentPhone = phone
         val first = sharedPolicy == null
-        val policy = sharedPolicy ?: LockPolicy(settingsOfLock, { currentPhone?.availability() ?: LockAvailability.None }).also { sharedPolicy = it }
+        val policy = sharedPolicy ?: LockPolicy(settingsOfLock, { currentPhone?.availability() ?: LockAvailability.None }, SystemClock::elapsedRealtime).also { sharedPolicy = it }
         gate = LockGate(policy, settingsOfLock, phone)
         // A new run of the application starts locked when the person chose so, also when the activity is being restored.
         if (first) appLocked = policy.openRequired()
