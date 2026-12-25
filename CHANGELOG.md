@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README (eight languages) and architecture page: what the repository does today and the current number of automated tests.
+- CI: a push starts the workflow only on `main`, so a pull request is checked once.
 - DAB+ stations page: the DAB network of the streaming stations and of the DAB chain (ZeroMQ encoder inputs, live multiplex changes and EDI destinations over UDP or TCP with PFT and FEC), and the external encoder of a station (ZeroMQ, TCP or UDP) with its `ZMQ_OFF` and `PORT_TAKEN` alarms and the `external` state. Each of the three changes has its own switch, off as shipped, and every order is confirmed. It needs a server with those routes. Eight languages and tests. Tried only with unit tests against a stand-in of the server: not on a device, not against a running server, and nothing is transmitted.
 - Optional lock with the phone (fingerprint, face, PIN, pattern or password): to open the application, before orders that change something, and how long one check counts. Both off by factory; a phone without a screen lock is never shut out, the locked screen offers signing in again with the password, and the stop button stays under it. Stopping a transmission is never held back by it.
 - History of a reading (1 h, 6 h, 24 h, 7 days) with its band of lowest and highest values and CSV export, monthly report, checks before going on air and the list of nodes, as SYNWAVE-SERVER gives them. Read only; simulated data is marked.
