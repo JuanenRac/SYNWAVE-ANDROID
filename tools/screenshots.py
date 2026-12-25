@@ -49,10 +49,13 @@ def nodes() -> list[ElementTree.Element]:
 
 
 def wait_for(text: str) -> ElementTree.Element:
-    for _ in range(60):
+    for attempt in range(60):
         for node in nodes():
             if node.get("text", "").startswith(text) or node.get("content-desc", "") == text:
                 return node
+        # A long list: what is wanted may be further down.
+        if attempt % 6 == 5:
+            shell("input", "swipe", "500", "1700", "500", "1100")
         time.sleep(1)
     raise SystemExit(f"the screen never showed {text!r}: {[n.get('text') for n in nodes() if n.get('text')]}")
 
@@ -120,6 +123,10 @@ def main() -> None:
             capture(name, 405)
         tap(wait_for("Checks"))
         capture("checks", 405)
+        for label, name in (("Synchronisation", "sync"), ("Network", "network")):
+            tap(wait_for("More"))
+            tap(wait_for(label))
+            capture(name, 405)
     finally:
         proxy.kill()
         api.kill()
