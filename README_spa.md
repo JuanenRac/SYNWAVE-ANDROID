@@ -67,6 +67,8 @@ Ajustes de la dirección del servidor por la red del equipo y por la Wi-Fi de la
 
 Muestra además el histórico de una lectura con sus valores mínimo y máximo y exportación a CSV, un informe mensual, las comprobaciones antes de salir al aire, la lista de nodos y medidores de nivel. Un bloqueo opcional con el del teléfono (apagado de fábrica) puede proteger la apertura de la aplicación y las órdenes que cambian algo; nunca retiene la parada. Desde el teléfono se pueden fijar además la red de un múltiplex DAB y el codificador externo de una emisora, cada cosa con su interruptor (apagado de fábrica) y tras confirmar. Su vista de todas las salidas enciende o apaga las 8 FM y las 4 DAB, simuladas, tras una confirmación.
 
+El RDS se edita desde el teléfono con cuatro perfiles de editor, y el horario del nivel de salida como una parrilla de la semana y de fechas. La recepción EDI tiene sus interruptores (apagados de fábrica). Los vúmetros son estéreo segmentados en dBFS con retención de pico, alimentados por el flujo rápido de niveles del servidor. El servidor se puede buscar en la red local o configurar con el texto de su código de emparejamiento. Solo pruebas unitarias.
+
 ## 📸 Capturas de pantalla
 
 Tomadas de la aplicación en marcha en un emulador de Android con `tools/screenshots.py` (workflow `Screenshots`). El servidor es SYNWAVE-SERVER con su subsistema simulado, detrás de un proxy TLS creado para la captura: nada de lo que se ve viene de hardware.

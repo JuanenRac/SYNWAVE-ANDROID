@@ -91,8 +91,8 @@ fun LiveReadings(station: StationController, fresh: Boolean) {
         Item(name("fm.audio_level_right"), shown(fm.levelRight, "dBFS"))
         if (meters) {
             val live = fresh && station.fmFresh()
-            LevelMeter(name("fm.audio_level_left"), fm.levelLeft?.toDoubleOrNull()?.takeIf { live })
-            LevelMeter(name("fm.audio_level_right"), fm.levelRight?.toDoubleOrNull()?.takeIf { live })
+            LevelMeter(name("fm.audio_level_left"), fm.levelLeft?.toDoubleOrNull()?.takeIf { live }, "fm:${fm.channel}:audio".takeIf { live }, 0)
+            LevelMeter(name("fm.audio_level_right"), fm.levelRight?.toDoubleOrNull()?.takeIf { live }, "fm:${fm.channel}:audio".takeIf { live }, 1)
         }
         Item(R.string.preemphasis, shown(fm.preemphasisUs, "µs"))
         Item(R.string.stereo, yesNo(fm.stereo))
@@ -122,8 +122,8 @@ fun LiveReadings(station: StationController, fresh: Boolean) {
             Plain("${service.label}: ${shown(service.bitrateKbps, "kbit/s")} · L ${shown(service.levelLeft, "dBFS")} · R ${shown(service.levelRight, "dBFS")}")
             if (meters) {
                 val live = fresh && station.dabFresh()
-                LevelMeter(service.label + " L", service.levelLeft?.toDoubleOrNull()?.takeIf { live })
-                LevelMeter(service.label + " R", service.levelRight?.toDoubleOrNull()?.takeIf { live })
+                LevelMeter(service.label + " L", service.levelLeft?.toDoubleOrNull()?.takeIf { live }, service.liveId?.takeIf { live }, 0)
+                LevelMeter(service.label + " R", service.levelRight?.toDoubleOrNull()?.takeIf { live }, service.liveId?.takeIf { live }, 1)
             }
         }
         Item("FIC CRC", shown(dab.ficCrcErrors))

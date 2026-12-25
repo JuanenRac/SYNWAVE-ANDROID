@@ -99,14 +99,13 @@ private fun StationsContent(controller: StationController) {
         return
     }
     val fresh = controller.stationsFresh()
-    val readAt = controller.stationsAt ?: 0L
     if (!fresh && !controller.stationsSilent) Text(stringResource(R.string.data_old), color = MaterialTheme.colorScheme.error)
     if (controller.listenFailed) Text(stringResource(R.string.stations_listen_failed), color = MaterialTheme.colorScheme.error)
 
     // The station being heard has its meters at the top, with the levels the server reports.
     report.stations.firstOrNull { it.id == controller.listening }?.let { one ->
         Panel(stringResource(R.string.stations_playing, one.name)) {
-            key(one.id) { Meters(shownLevels(one, fresh), readAt) }
+            key(one.id) { Meters(shownLevels(one, fresh), "station:${one.id}") }
             OutlinedButton(onClick = { controller.listen(one.id) }) { Text(stringResource(R.string.stations_stop_listen)) }
         }
     }
@@ -140,7 +139,7 @@ private fun StationsContent(controller: StationController) {
                 // An external encoder is neither heard nor metered here: where it is listened for, instead.
                 val external = externalOf(one.externalEncoder)
                 if (external.off) {
-                    Meters(shownLevels(one, fresh), readAt)
+                    Meters(shownLevels(one, fresh), "station:${one.id}")
                 } else {
                     Line(R.string.ext_title, "${externalName(external.kind)}  ${external.address}:${external.port}")
                 }

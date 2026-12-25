@@ -13,6 +13,8 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,7 +49,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
 /** The first six are on the bar at the bottom; the rest open from the last of them. */
-enum class Page { STATUS, BROADCAST, STATIONS, PROGRAMME, ALARMS, MORE, SPECTRUM, SERVER, SETTINGS, SYSTEM, UPDATES, BACKUP, HELP, ABOUT, HISTORY, CHECKS, NODES, APP }
+enum class Page { STATUS, BROADCAST, STATIONS, PROGRAMME, ALARMS, MORE, SPECTRUM, SERVER, SETTINGS, SYSTEM, UPDATES, BACKUP, HELP, ABOUT, HISTORY, CHECKS, NODES, APP, RDS, POWER, RECEPTION }
 
 internal val STATION_PAGES = setOf(Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM, Page.STATIONS)
 
@@ -73,11 +75,12 @@ internal fun noticeText(notice: Notice): Int = when (notice) {
 }
 
 @Composable
-fun PlainField(value: String, onChange: (String) -> Unit, label: String) {
+fun PlainField(value: String, onChange: (String) -> Unit, label: String, leading: ImageVector? = null) {
     OutlinedTextField(
         value = value,
         onValueChange = onChange,
         label = { Text(label) },
+        leadingIcon = leading?.let { { Icon(it, contentDescription = null) } },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii, autoCorrectEnabled = false),
         modifier = Modifier.fillMaxWidth(),
@@ -167,6 +170,9 @@ internal fun pageTitle(page: Page): Int = when (page) {
     Page.CHECKS -> R.string.page_checks
     Page.NODES -> R.string.feature_nodes
     Page.APP -> R.string.page_app
+    Page.RDS -> R.string.page_rds
+    Page.POWER -> R.string.page_power
+    Page.RECEPTION -> R.string.page_reception
 }
 
 /** The last page of the bar. Updates and backup appear only for an account that may use them. */
@@ -187,6 +193,9 @@ fun MorePage(account: AccountController, canRead: Boolean, theme: String, onThem
     val stationPages = buildList {
         add(Page.SERVER)
         if (reads) add(Page.SETTINGS)
+        if (reads && featureOn(Feature.RDS_EDIT)) add(Page.RDS)
+        if (reads && featureOn(Feature.POWER_TIMETABLE)) add(Page.POWER)
+        if (reads) add(Page.RECEPTION)
         if (canRead) add(Page.SYSTEM)
         if (Right.SEE_UPDATES in rights) add(Page.UPDATES)
         if (Right.BACKUP in rights) add(Page.BACKUP)

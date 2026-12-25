@@ -115,6 +115,10 @@ fun ServerPage(book: ProfileBook, onBook: (ProfileBook) -> Unit) {
     val tokenWrong = token.isNotBlank() && !isToken(token.trim())
     val plain = listOf(ethernet, screenWifi).mapNotNull(::parseAddress).filter { !it.secure }
 
+    FindServerCard { address, found ->
+        ethernet = address
+        if (found.isNotEmpty()) fingerprint = found
+    }
     AddressField(ethernet, { ethernet = it }, R.string.ethernet_address, ethernetWrong, R.string.address_wrong)
     AddressField(screenWifi, { screenWifi = it }, R.string.screen_wifi_address, screenWifiWrong, R.string.address_wrong)
     AddressField(fingerprint, { fingerprint = it }, R.string.fingerprint, fingerprintWrong, R.string.fingerprint_wrong)

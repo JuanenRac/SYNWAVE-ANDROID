@@ -67,6 +67,8 @@ Server address settings over the equipment network and over the Wi-Fi of the wal
 
 It also shows the history of a reading with its lowest and highest values and CSV export, a monthly report, the checks before going on air, the list of nodes and level meters. An optional lock with the phone (off from the factory) can guard opening the application and orders that change something; it never holds back the stop. The network of a DAB multiplex and the external encoder of a station can also be set from the phone, each with its own switch (off from the factory) and after a confirmation. Its All outputs view switches the 8 FM and 4 DAB outputs, simulated, after a confirmation.
 
+RDS is edited from the phone with four editor profiles, and the output level timetable as a grid of the week and of dates. The EDI reception has its switches (off as shipped). Level meters are segmented stereo meters in dBFS with peak hold, fed by the fast level stream of the server. The server can be found on the local network or set from the text of its pairing code. Unit tests only.
+
 ## 📸 Screenshots
 
 Taken from the application running in an Android emulator by `tools/screenshots.py` (workflow `Screenshots`). The server is SYNWAVE-SERVER with its simulated subsystem, behind a TLS proxy made for the capture: nothing shown comes from hardware.

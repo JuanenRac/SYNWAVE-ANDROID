@@ -67,6 +67,8 @@ Impostazioni dell'indirizzo del server sulla rete dell'apparato e sul Wi-Fi dell
 
 Mostra inoltre lo storico di una lettura con i valori minimo e massimo ed esportazione CSV, un rapporto mensile, i controlli prima di andare in onda, l'elenco dei nodi e indicatori di livello. Un blocco facoltativo con quello del telefono (spento di fabbrica) può proteggere l'apertura dell'applicazione e gli ordini che modificano qualcosa; non trattiene mai l'arresto. Dal telefono si impostano anche la rete di un multiplex DAB e il codificatore esterno di un'emittente, ciascuno con il suo interruttore (spento di fabbrica) e dopo conferma. La vista di tutte le uscite accende o spegne le 8 uscite FM e le 4 DAB, simulate, dopo conferma.
 
+L'RDS si modifica dal telefono con quattro profili dell'editor, e l'orario del livello di uscita come griglia della settimana e delle date. La ricezione EDI ha i suoi interruttori (spenti di fabbrica). I VU meter sono stereo a segmenti in dBFS con tenuta del picco, alimentati dal flusso rapido dei livelli del server. Il server si può cercare nella rete locale o impostare con il testo del suo codice di associazione. Solo test unitari.
+
 ## 📸 Schermate
 
 Prese dall'app in esecuzione in un emulatore Android con `tools/screenshots.py` (workflow `Screenshots`). Il server è SYNWAVE-SERVER con il sottosistema simulato, dietro un proxy TLS creato per la cattura: nulla proviene da hardware.

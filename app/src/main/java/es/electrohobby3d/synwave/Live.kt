@@ -127,7 +127,7 @@ fun fmChannelsOf(data: JSONObject): List<FmChannel> = data.optJSONArray("channel
     )
 }
 
-data class DabService(val label: String, val bitrateKbps: String?, val levelLeft: String?, val levelRight: String?)
+data class DabService(val label: String, val bitrateKbps: String?, val levelLeft: String?, val levelRight: String?, val liveId: String? = null)
 
 data class DabChannel(
     val channel: Int,
@@ -160,10 +160,14 @@ fun dabChannelsOf(data: JSONObject): List<DabChannel> = data.optJSONArray("chann
     val usable = quality in WITH_VALUE
     val all = Snapshot(usable, it)
     val bitrates = it.optJSONArray("subchannels").map { sub -> sub.optInt("id") to sub.textOrNull("bitrate_kbps") }.toMap()
+    val channel = it.optInt("channel")
     val services = it.optJSONArray("services").map { service ->
         val audio = Snapshot(usable, service.optJSONObject("audio"))
         val first = service.optJSONArray("subchannel_ids")?.takeIf { ids -> ids.length() > 0 }?.optInt(0)
-        DabService(service.optString("label"), if (usable) bitrates[first] else null, audio.text("level_left_dbfs"), audio.text("level_right_dbfs"))
+        DabService(
+            service.optString("label"), if (usable) bitrates[first] else null, audio.text("level_left_dbfs"), audio.text("level_right_dbfs"),
+            first?.let { id -> "chain:$channel:$id" },
+        )
     }
     val ensemble = all.part("ensemble")
     val capacity = all.part("capacity")
