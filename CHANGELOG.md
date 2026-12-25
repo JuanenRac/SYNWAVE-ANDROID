@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Streaming stations: the alarm of a bad certificate and a note on each station whose certificate check is off or covers only the written address (HLS over https); the switch itself is in SYNWAVE-STUDIO and on the screen. Eight languages.
+
 ## [0.0.3] - All outputs, DAB network, application lock, history and level meters
 
 - "All outputs" on the station page: the 8 FM stations and 4 DAB multiplexes, each switched on or off after a confirmation by who may configure; the section can be switched off. Eight languages. Simulation; needs a server with `GET /api/v1/outputs`.

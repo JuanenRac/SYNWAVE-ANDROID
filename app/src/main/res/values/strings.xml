@@ -417,6 +417,9 @@
     <string name="st_off">Not running</string>
     <string name="sta_silence">Silence: no source gives audio</string>
     <string name="sta_backup">The backup stream is on air of the multiplex</string>
+    <string name="sta_certificate">The certificate of the address is not good: the station is not read</string>
+    <string name="sta_tls_off">Certificate check off for this station: any server is believed</string>
+    <string name="sta_tls_hls">HLS over https: only the certificate of the written address is checked</string>
     <string name="sta_file">The fallback file is playing</string>
     <string name="sta_dead_air">The stream sends only silence</string>
     <string name="sta_encoder">The encoder is not running</string>

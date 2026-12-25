@@ -415,6 +415,9 @@
     <string name="st_off">Parada</string>
     <string name="sta_silence">Silêncio: nenhuma fonte dá áudio</string>
     <string name="sta_backup">Está a ser usado o streaming de reserva</string>
+    <string name="sta_certificate">O certificado do endereço não é válido: a estação não é lida</string>
+    <string name="sta_tls_off">Verificação do certificado desligada nesta estação: acredita-se em qualquer servidor</string>
+    <string name="sta_tls_hls">HLS por https: só é verificado o certificado do endereço escrito</string>
     <string name="sta_file">Está a tocar o ficheiro de reserva</string>
     <string name="sta_dead_air">O streaming só envia silêncio</string>
     <string name="sta_encoder">O codificador não está a funcionar</string>

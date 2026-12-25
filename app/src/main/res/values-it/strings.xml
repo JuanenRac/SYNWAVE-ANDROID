@@ -415,6 +415,9 @@
     <string name="st_off">Ferma</string>
     <string name="sta_silence">Silenzio: nessuna fonte dà audio</string>
     <string name="sta_backup">È in uso il flusso di riserva</string>
+    <string name="sta_certificate">Il certificato dell\'indirizzo non è valido: la stazione non viene letta</string>
+    <string name="sta_tls_off">Controllo del certificato disattivato per questa stazione: si crede a qualunque server</string>
+    <string name="sta_tls_hls">HLS su https: si controlla solo il certificato dell\'indirizzo scritto</string>
     <string name="sta_file">Sta suonando il file di riserva</string>
     <string name="sta_dead_air">Il flusso invia solo silenzio</string>
     <string name="sta_encoder">Il codificatore non funziona</string>

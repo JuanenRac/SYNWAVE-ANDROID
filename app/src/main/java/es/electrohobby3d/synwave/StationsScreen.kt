@@ -54,6 +54,7 @@ private fun alarmWords(code: String): String = when (code) {
     "CHAIN" -> stringResource(R.string.sta_chain)
     "ZMQ_OFF" -> stringResource(R.string.sta_zmq_off)
     "PORT_TAKEN" -> stringResource(R.string.sta_port_taken)
+    "CERTIFICATE" -> stringResource(R.string.sta_certificate)
     else -> code
 }
 
@@ -145,6 +146,10 @@ private fun StationsContent(controller: StationController) {
                 }
                 Line(R.string.stations_stream_title, one.title.ifEmpty { "—" })
                 Line(R.string.stations_dls, one.dls.ifEmpty { "—" })
+                when (one.certificate) {
+                    "off" -> Text(stringResource(R.string.sta_tls_off), color = MaterialTheme.colorScheme.error, modifier = Modifier.fillMaxWidth())
+                    "address_only" -> Plain(stringResource(R.string.sta_tls_hls))
+                }
                 one.alarms.forEach { Text(alarmWords(it.code), color = MaterialTheme.colorScheme.error, modifier = Modifier.fillMaxWidth()) }
                 Text(
                     "${one.label} · ${one.serviceId} · ${one.bitrateKbps ?: "—"} kbit/s",

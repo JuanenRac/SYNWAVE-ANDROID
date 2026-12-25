@@ -415,6 +415,9 @@
     <string name="st_off">未运行</string>
     <string name="sta_silence">静音：没有任何来源提供音频</string>
     <string name="sta_backup">正在使用备用流</string>
+    <string name="sta_certificate">地址的证书无效：不读取该电台</string>
+    <string name="sta_tls_off">该电台已关闭证书检查：任何服务器都被信任</string>
+    <string name="sta_tls_hls">https 上的 HLS：只检查所填地址的证书</string>
     <string name="sta_file">正在播放备用文件</string>
     <string name="sta_dead_air">流只发送静音</string>
     <string name="sta_encoder">编码器未运行</string>
