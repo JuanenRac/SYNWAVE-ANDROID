@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Tecnología | Kotlin, Jetpack Compose |
 | Destino | Móviles y tabletas Android |
 | Licencia | GPL-3.0-or-later |
-| Pruebas | 121 (`gradle test`) |
+| Pruebas | 129 (`gradle test`) |
 
 ## 📡 Qué es
 
@@ -65,7 +65,7 @@ Es un cliente de SYNWAVE-SERVER sin acceso a los buses del hardware. Las órdene
 
 Ajustes de la dirección del servidor por la red del equipo y por la Wi-Fi de la pantalla mural, por HTTPS, o por HTTP sin cifrar solo hacia una dirección de red privada, avisando de que nada va cifrado. Inicio de sesión con usuario, contraseña y código de un solo uso (o un token de acceso, que solo lee), con varios servidores guardados. Páginas de estado, programación, alarmas, ajustes y programa del servidor; el rol decide qué se ofrece y cada orden se confirma, entre ellas la petición de silenciar la RF, borrar un fallo, la anulación manual y un cambio de configuración. Solo la página de emisión lleva a transmitir: armar y después emitir, dos órdenes confirmadas del rol operador, en un servidor con el armado activado (hoy solo con un supervisor simulado); ninguna de ellas se vuelve a enviar sola, y un botón de parar que no pide confirmación queda siempre a la vista. Un administrador puede gestionar actualizaciones y copias de seguridad, y la sesión se puede pasar al reloj. Ocho idiomas y pruebas unitarias. No se ha probado en un teléfono ni contra un servidor en marcha. Las alarmas cerradas muestran cuándo se cerraron, y se pueden activar avisos en el teléfono de las nuevas alarmas graves mientras la aplicación está abierta. Una página de emisoras DAB+ muestra cada emisora de streaming del servidor con su fuente, textos, vúmetros y alarmas, y hace sonar una en el móvil mientras la página está abierta; las emisoras se añaden y se cambian en SYNWAVE-STUDIO.
 
-Muestra además el histórico de una lectura con sus valores mínimo y máximo y exportación a CSV, un informe mensual, las comprobaciones antes de salir al aire, la lista de nodos y medidores de nivel. Un bloqueo opcional con el del teléfono (apagado de fábrica) puede proteger la apertura de la aplicación y las órdenes que cambian algo; nunca retiene la parada.
+Muestra además el histórico de una lectura con sus valores mínimo y máximo y exportación a CSV, un informe mensual, las comprobaciones antes de salir al aire, la lista de nodos y medidores de nivel. Un bloqueo opcional con el del teléfono (apagado de fábrica) puede proteger la apertura de la aplicación y las órdenes que cambian algo; nunca retiene la parada. Desde el teléfono se pueden fijar además la red de un múltiplex DAB y el codificador externo de una emisora, cada cosa con su interruptor (apagado de fábrica) y tras confirmar.
 
 ## 📸 Capturas de pantalla
 
