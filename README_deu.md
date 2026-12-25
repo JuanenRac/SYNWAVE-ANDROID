@@ -26,7 +26,7 @@ GPL-3.0-or-later - see LICENSE
 <p align="center">
   <img src="https://img.shields.io/badge/License-GPL%203.0--or--later-D90429.svg" alt="GPL-3.0-or-later">
   <img src="https://img.shields.io/badge/Language-Kotlin-5E656E.svg" alt="Language: Kotlin">
-  <img src="https://img.shields.io/badge/Version-0.0.3-D90429.svg" alt="Version: 0.0.3">
+  <img src="https://img.shields.io/badge/Version-0.0.4-D90429.svg" alt="Version: 0.0.4">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-0B0B0D.svg" alt="Maturity: scaffolding">
 </p>
 
@@ -40,7 +40,7 @@ GPL-3.0-or-later - see LICENSE
 
 | | |
 |---|---|
-| Version | `0.0.3` |
+| Version | `0.0.4` |
 | Reifegrad | Frühe Phase |
 | Technik | Kotlin, Jetpack Compose |
 | Ziel | Android-Telefone und -Tablets |
@@ -65,7 +65,7 @@ Sie ist ein Client von SYNWAVE-SERVER ohne Zugriff auf Hardwarebusse. Kritische 
 
 Einstellungen der Serveradresse über das Gerätenetz und das WLAN des Wandbildschirms, über HTTPS oder unverschlüsseltes HTTP nur zu einer Adresse im privaten Netz, mit dem Hinweis, dass nichts verschlüsselt ist. Anmeldung mit Benutzer, Passwort und Einmalcode (oder Zugriffstoken, das nur liest), mit mehreren gespeicherten Servern. Seiten für Status, Programm, Alarme, Einstellungen und das Serverprogramm; die Rolle bestimmt das Angebot und jeder Befehl wird bestätigt, darunter die Anforderung zum Stummschalten, das Löschen eines Fehlers, die manuelle Übersteuerung und eine Konfigurationsänderung. Nur die Seite Sendebetrieb führt zu einer Aussendung: erst scharfschalten, dann senden, zwei bestätigte Befehle der Rolle Bediener, auf einem Server mit aktiviertem Scharfschalten (heute nur mit simuliertem Überwacher); keiner davon wird von selbst erneut gesendet, und eine Stopp-Taste ohne Rückfrage bleibt sichtbar. Ein Administrator kann Updates und Sicherungen verwalten, und die Sitzung kann an die Uhr übergeben werden. Acht Sprachen und Unit-Tests. Nicht auf einem Telefon oder gegen einen laufenden Server erprobt. Geschlossene Alarme zeigen, wann sie endeten, und Telefonhinweise zu neuen schweren Alarmen lassen sich einschalten, solange die App offen ist. Eine Seite für DAB+-Sender zeigt jeden Streaming-Sender des Servers mit Quelle, Texten, Pegelanzeigen und Alarmen und spielt einen auf dem Telefon, solange die Seite geöffnet ist; Sender werden in SYNWAVE-STUDIO angelegt und geändert.
 
-Außerdem zeigt sie den Verlauf eines Messwerts mit Tiefst- und Höchstwerten und CSV-Export, einen Monatsbericht, die Prüfungen vor dem Sendestart, die Liste der Knoten und Pegelanzeigen. Eine optionale Sperre mit der des Telefons (ab Werk aus) kann das Öffnen der App und ändernde Befehle schützen; das Stoppen hält sie nie auf. Vom Telefon aus lassen sich auch das Netzwerk eines DAB-Multiplex und der externe Encoder eines Senders einstellen, jeweils mit eigenem Schalter (ab Werk aus) und nach Bestätigung.
+Außerdem zeigt sie den Verlauf eines Messwerts mit Tiefst- und Höchstwerten und CSV-Export, einen Monatsbericht, die Prüfungen vor dem Sendestart, die Liste der Knoten und Pegelanzeigen. Eine optionale Sperre mit der des Telefons (ab Werk aus) kann das Öffnen der App und ändernde Befehle schützen; das Stoppen hält sie nie auf. Vom Telefon aus lassen sich auch das Netzwerk eines DAB-Multiplex und der externe Encoder eines Senders einstellen, jeweils mit eigenem Schalter (ab Werk aus) und nach Bestätigung. Die Ansicht aller Ausgänge schaltet die 8 UKW- und 4 DAB-Ausgänge (simuliert) nach Bestätigung.
 
 ## 📸 Bildschirmfotos
 

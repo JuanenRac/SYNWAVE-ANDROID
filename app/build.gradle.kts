@@ -15,8 +15,8 @@ android {
         applicationId = "es.electrohobby3d.synwave"
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "0.0.3"
+        versionCode = 4
+        versionName = "0.0.4"
     }
     buildFeatures { compose = true }
     // Each test is named in the log, so that their number can be read from a run.
