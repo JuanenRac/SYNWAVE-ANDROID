@@ -16,6 +16,7 @@ const val READ = "read"
 const val ACKNOWLEDGE = "acknowledge"
 const val CONFIGURE = "configure"
 const val ADMINISTER = "administer"
+const val ADMINISTRATOR = "administrator"
 const val INHIBIT = "inhibit"
 const val CLEAR_FAULT = "clear_fault"
 const val AUDIT = "audit"
@@ -71,6 +72,10 @@ data class StationState(
     val canonical: String = "",
     /** The server counts the time without a time reference. */
     val referenceLost: Boolean = false,
+    /** When the reference was lost, and the seconds left without it; null when the server does not say. */
+    val lostAt: String = "",
+    val holdoverFm: Long? = null,
+    val holdoverDab: Long? = null,
 )
 
 /** A confirmation of the mute is not repeated against the RF condition. */
@@ -99,6 +104,9 @@ fun stationOf(data: JSONObject): StationState {
         mute = muteOf(transmitter),
         reference = reference?.let { it.textOrNull("source") ?: "UNKNOWN" },
         referenceLost = reference?.textOrNull("lost_at") != null,
+        lostAt = reference?.textOrNull("lost_at").orEmpty(),
+        holdoverFm = reference?.optJSONObject("remaining_s")?.longOrNull("fm"),
+        holdoverDab = reference?.optJSONObject("remaining_s")?.longOrNull("dab"),
         // A lock that cannot be read is taken as set.
         localOnly = lock?.let { if (!it.optBoolean("readable")) "UNREADABLE" else if (it.optBoolean("locked")) "SET" else "OFF" },
     )

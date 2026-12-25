@@ -191,6 +191,7 @@ internal fun PowerPage(editors: EditorsController) {
         doc.limitDb?.let { Text(stringResource(R.string.power_limit, db(it))) }
         if (doc.simulated) Text(stringResource(R.string.simulated_data))
     }
+    LimitCard(editors, doc)
     SettingsCard(stringResource(R.string.power_grid)) {
         SwitchRow(stringResource(R.string.power_enabled), "", plan.enabled, may) { plan = plan.copy(enabled = it) }
         PlainField(fallback, { typed ->
