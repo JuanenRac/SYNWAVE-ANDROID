@@ -34,10 +34,14 @@ class EditorsController(api: StationApi, work: Executor) : RemoteController(api,
         traffic = null
         sources = null
         profile = RdsProfile.BASIC
+        unkept = null
     }
 
+    /** A choice the server has not taken: it stands for this visit. */
+    private var unkept: RdsProfile? = null
+
     fun refreshRds() {
-        read("/api/v1/preferences") { rdsProfileOf(it.data)?.let { kept -> profile = kept } }
+        read("/api/v1/preferences") { rdsProfileOf(it.data)?.let { kept -> profile = unkept ?: kept } }
         read("/api/v1/rds") {
             rds = rdsDocOf(it.data)
             traffic = trafficOf(it.data)
@@ -70,9 +74,14 @@ class EditorsController(api: StationApi, work: Executor) : RemoteController(api,
     /** Kept for this visit even when the server has no preferences. */
     fun choose(next: RdsProfile) {
         profile = next
+        unkept = next
         val at = access ?: return
         val actor = me?.actor ?: return
-        work.execute { runCatching { api.send(at.target, at.bearer, actor, rdsProfileCommand(next)) } }
+        // A server that does not take the choice says nothing to the person: it simply is not kept.
+        work.execute {
+            val answered = runCatching { api.send(at.target, at.bearer, actor, rdsProfileCommand(next)) }.getOrNull()
+            synchronized(this) { if (answered is Answered.Ok && unkept == next) unkept = null }
+        }
     }
 
     fun saveRds(revision: Long, settings: org.json.JSONObject) {

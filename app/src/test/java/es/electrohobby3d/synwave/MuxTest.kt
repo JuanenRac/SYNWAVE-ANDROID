@@ -138,6 +138,54 @@ class MuxTest {
     }
 
     @Test
+    fun theRds2ProfileShowsAllThatCompleteShows() {
+        assertTrue(RdsProfile.RDS2.shows(RdsProfile.COMPLETE))
+        assertFalse(RdsProfile.COMPLETE.shows(RdsProfile.RDS2))
+        assertEquals(RdsProfile.RDS2, rdsProfileOf(JSONObject("""{"preferences":{"rds_profile":"rds2"}}""")))
+    }
+
+    @Test
+    fun aChoiceTheServerDoesNotTakeStandsForTheVisit() {
+        val api = object : StationApi(Http { _, _ -> null }) {
+            override fun read(target: Target, bearer: String, route: String): Answered<Envelope> = Answered.Ok(
+                Envelope(
+                    JSONObject(
+                        when (route) {
+                            "/api/v1/me" -> """{"actor":"e","role":"engineer","permissions":["read"]}"""
+                            "/api/v1/preferences" -> """{"preferences":{"rds_profile":"basic"}}"""
+                            else -> "{}"
+                        },
+                    ),
+                    "boot",
+                ),
+            )
+
+            override fun send(target: Target, bearer: String, actor: String, command: Command): Answered<Envelope> = Answered.Forbidden
+        }
+        val editors = EditorsController(api) { it.run() }
+        editors.use(access)
+        editors.refreshRds()
+        editors.choose(RdsProfile.RDS2)
+        editors.refreshRds()
+        assertEquals(RdsProfile.RDS2, editors.profile)
+        assertNull(editors.notice)
+    }
+
+    @Test
+    fun theSupervisionOfTheInputsHasFiguresOnlyFromAReportThatIsRead() {
+        val good = inputSupervisionOf(JSONObject("""{"enabled":true,"link":"ok","state":{"on_air":"Backup","alarms":1},
+            "inputs":[{"input":"primary","health":"Faulty","open":false,"connected":null,"lost":3,"silent_ms":1500}]}"""))!!
+        assertEquals("Backup", good.onAir)
+        assertEquals(listOf("lost" to 3L), good.inputs[0].counters)
+        assertFalse(good.inputs[0].open)
+        assertNull(good.inputs[0].connected)
+        val stale = inputSupervisionOf(JSONObject("""{"enabled":true,"link":"stale","state":{"on_air":"Backup"},"inputs":[{}]}"""))!!
+        assertNull(stale.onAir)
+        assertTrue(stale.inputs.isEmpty())
+        assertNull(inputSupervisionOf(null))
+    }
+
+    @Test
     fun theProfileHidesWhatTheUnitIsNotFor() {
         val equipment = EquipmentController(MuxFake(), { it.run() })
         equipment.use(access)

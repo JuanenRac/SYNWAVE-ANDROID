@@ -6,6 +6,10 @@
 // The pages that change RDS, the output level by time of day and the EDI reception.
 package es.electrohobby3d.synwave
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
@@ -49,6 +53,7 @@ private fun profileName(profile: RdsProfile): Int = when (profile) {
     RdsProfile.INTERMEDIATE -> R.string.profile_intermediate
     RdsProfile.ADVANCED -> R.string.profile_advanced
     RdsProfile.COMPLETE -> R.string.profile_complete
+    RdsProfile.RDS2 -> R.string.profile_rds2
 }
 
 @Composable
@@ -58,9 +63,15 @@ internal fun RdsPage(editors: EditorsController) {
     Text(stringResource(R.string.rds_profile))
     Chips {
         RdsProfile.entries.forEach {
-            FilterChip(selected = editors.profile == it, onClick = { editors.choose(it) }, label = { Text(stringResource(profileName(it))) })
+            FilterChip(
+                selected = editors.profile == it,
+                onClick = { editors.choose(it) },
+                label = { Text(stringResource(profileName(it))) },
+                leadingIcon = if (editors.profile == it) ({ Icon(Icons.Filled.CheckCircle, contentDescription = null, modifier = Modifier.size(18.dp)) }) else null,
+            )
         }
     }
+    if (editors.profile == RdsProfile.RDS2) Text(stringResource(R.string.profile_rds2_note), style = MaterialTheme.typography.bodySmall)
     val doc = editors.rds
     if (doc == null) {
         OutlinedButton(onClick = { editors.refreshRds() }) { Text(stringResource(R.string.refresh)) }
@@ -71,7 +82,7 @@ internal fun RdsPage(editors: EditorsController) {
         if (doc.onRt.isNotEmpty()) Text(doc.onRt)
         if (!doc.encoderConnected) Text(stringResource(R.string.rds_no_encoder), style = MaterialTheme.typography.bodySmall)
     }
-    doc.rds2?.let { Rds2Card(it) }
+    if (editors.profile == RdsProfile.RDS2) doc.rds2?.let { Rds2Card(it) } ?: Text(stringResource(R.string.not_available))
     TrafficCard(editors)
     SourcesCard(editors)
     // the draft starts again when the server has a newer revision

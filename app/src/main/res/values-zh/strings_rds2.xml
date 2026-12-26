@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The RDS2 editor profile and the supervision of the inputs. -->
+<resources>
+    <string name="profile_rds2">RDS2</string>
+    <string name="profile_rds2_note">包含“完整”的全部内容以及 RDS2 附加副载波的规划。</string>
+    <string name="sup_title">输入监控</string>
+    <string name="sup_on_air">播出中的信号源</string>
+    <string name="sup_primary">主路</string>
+    <string name="sup_backup">备路</string>
+    <string name="sup_silence">静音</string>
+    <string name="sup_alarms">告警</string>
+    <string name="sup_changes">信号源切换次数</string>
+    <string name="sup_clients">TCP 连接</string>
+    <string name="sup_refused">已拒绝</string>
+    <string name="sup_healthy">正常</string>
+    <string name="sup_faulty">故障</string>
+    <string name="sup_closed">无法打开信号源</string>
+    <string name="sup_good">正常数据包</string>
+    <string name="sup_damaged">损坏</string>
+    <string name="sup_blank">空白</string>
+    <string name="sup_lost">丢失</string>
+    <string name="sup_duplicated">重复</string>
+    <string name="sup_reordered">乱序</string>
+    <string name="sup_restarts">重启次数</string>
+    <string name="sup_quiet">无数据时长</string>
+</resources>

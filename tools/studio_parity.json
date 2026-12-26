@@ -39,8 +39,7 @@
     "/api/admin/update/{}": "The two orders of an update, install and rollback, built from the name of the action",
     "/api/pairing/{}": "What a phone does to pair itself; the Studio is on the other side of the pairing",
     "/api/v1/reports/monthly": "The monthly report is shared from the phone",
-    "/api/v1/transmitter": "The orders of the transmitter, stop among them, which the Studio sends through its own client",
-    "/api/multiplex/control": "Remote control of the multiplexer, offered by the server; the Studio has no page for it yet"
+    "/api/v1/transmitter": "The orders of the transmitter, stop among them, which the Studio sends through its own client"
   },
   "routes_left_out": {
     "/api/admin/backup/restore": "Restoring replaces the whole server and is done at the Studio, next to the equipment",
@@ -223,7 +222,9 @@
         "sbr": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
         "silence_after_s": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
         "tls_verify": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
-        "chosen": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio"
+        "chosen": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "resample": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "input_rate": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio"
       }
     },
     "ChosenSource": {
@@ -235,7 +236,9 @@
         "input": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
         "sbr": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
         "silence_after_s": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
-        "tls_verify": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio"
+        "tls_verify": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "resample": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "input_rate": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio"
       }
     },
     "DabMultiplexView": {
@@ -248,7 +251,8 @@
         "request_id": "A setting of the server that the phone does not offer to change yet",
         "can_revert": "A setting of the server that the phone does not offer to change yet",
         "takes_sources": "A setting of the server that the phone does not offer to change yet",
-        "sources_on": "A setting of the server that the phone does not offer to change yet"
+        "sources_on": "A setting of the server that the phone does not offer to change yet",
+        "source_fields": "A setting of the server that the phone does not offer to change yet"
       }
     },
     "DabOutput": {
@@ -956,6 +960,19 @@
       "in": [
         "model/UnitProfile.kt"
       ]
+    },
+    "MuxControlView": {
+      "in": [
+        "model/Mux.kt"
+      ]
+    },
+    "SupervisionStatus": {
+      "in": [
+        "model/Supervision.kt"
+      ],
+      "fields_left_out": {
+        "age_ms": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail"
+      }
     }
   },
   "types_left_out": {
