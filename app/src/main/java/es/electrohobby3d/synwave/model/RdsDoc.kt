@@ -11,8 +11,11 @@ import es.electrohobby3d.synwave.network.Command
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** How much of the editor is shown (preference `rds_profile` of the server). It grants nothing. */
-enum class RdsProfile { BASIC, INTERMEDIATE, ADVANCED, COMPLETE;
+/**
+ * How much of the editor is shown (preference `rds_profile` of the server). It grants nothing. RDS2 shows what complete
+ * shows and the plan of the additional carriers; the other four leave those out.
+ */
+enum class RdsProfile { BASIC, INTERMEDIATE, ADVANCED, COMPLETE, RDS2;
     val key: String get() = name.lowercase()
     fun shows(needed: RdsProfile): Boolean = ordinal >= needed.ordinal
 }

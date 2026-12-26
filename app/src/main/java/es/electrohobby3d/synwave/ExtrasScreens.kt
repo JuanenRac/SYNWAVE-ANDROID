@@ -89,7 +89,7 @@ internal fun SourcesCard(editors: EditorsController) {
     }
 }
 
-private fun chainLink(link: String): Int = when (link) {
+internal fun chainLink(link: String): Int = when (link) {
     "ok" -> R.string.chain_link_ok
     "stale" -> R.string.chain_link_stale
     "unreadable" -> R.string.chain_link_unreadable
@@ -117,7 +117,6 @@ internal fun AirChainCard(chain: OnAirChain?, fresh: Boolean) {
         chain.ewsActive?.let { Line(R.string.ews_title, yesNo(it)) }
         chain.packets?.let { Line(R.string.chain_packets, it.toString()) }
         chain.outputErrors?.let { Line(R.string.chain_errors, it.toString()) }
-        chain.inputs.forEach { Line(it.name, it.health.ifEmpty { "-" }) }
     }
 }
 

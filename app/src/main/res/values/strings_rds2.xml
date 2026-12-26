@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The RDS2 editor profile and the supervision of the inputs. -->
+<resources>
+    <string name="profile_rds2">RDS2</string>
+    <string name="profile_rds2_note">Everything of complete and the plan of the additional RDS2 carriers.</string>
+    <string name="sup_title">Input supervision</string>
+    <string name="sup_on_air">Source on air</string>
+    <string name="sup_primary">Primary</string>
+    <string name="sup_backup">Backup</string>
+    <string name="sup_silence">Silence</string>
+    <string name="sup_alarms">Alarms</string>
+    <string name="sup_changes">Changes of source</string>
+    <string name="sup_clients">TCP connections</string>
+    <string name="sup_refused">Refused</string>
+    <string name="sup_healthy">Good</string>
+    <string name="sup_faulty">Faulty</string>
+    <string name="sup_closed">The source could not be opened</string>
+    <string name="sup_good">Good packets</string>
+    <string name="sup_damaged">Damaged</string>
+    <string name="sup_blank">Blank</string>
+    <string name="sup_lost">Lost</string>
+    <string name="sup_duplicated">Duplicated</string>
+    <string name="sup_reordered">Out of order</string>
+    <string name="sup_restarts">Restarts</string>
+    <string name="sup_quiet">Without data for</string>
+</resources>

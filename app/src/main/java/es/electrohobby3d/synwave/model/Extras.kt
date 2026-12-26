@@ -96,6 +96,7 @@ data class OnAirChain(
     val packets: Long?,
     val outputErrors: Long?,
     val inputs: List<ChainInput>,
+    val supervision: InputSupervision? = null,
 )
 
 data class ChainInput(val name: String, val health: String)
@@ -113,6 +114,7 @@ fun onAirChainOf(data: JSONObject): OnAirChain {
         rds?.textOrNull("ps").orEmpty(), rds?.textOrNull("rt").orEmpty(), data.optJSONObject("ews")?.boolOrNull("active"),
         state?.longOrNull("packets_sent"), state?.longOrNull("output_errors"),
         supervision?.optJSONArray("inputs").map { ChainInput(it.optString("input"), it.textOrNull("health").orEmpty()) },
+        inputSupervisionOf(data.optJSONObject("supervision")),
     )
 }
 
