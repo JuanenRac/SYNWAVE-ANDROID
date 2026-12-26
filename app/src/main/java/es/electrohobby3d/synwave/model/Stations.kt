@@ -36,14 +36,14 @@ data class StreamStation(
     /** The encoder chosen for the station, empty for the general one, and the one that codes it now. */
     val encoder: String = "",
     val encoderInUse: String = "",
-    /** The loudness leveller asked for (empty for the general one) and what levels it now. */
-    val leveller: String = "",
-    val levellerInUse: String = "",
     val psyModel: String = "",
     val codec: String = "dab+",
     val channelMode: String = "stereo",
     /** The DAB language code of the service; null when the service does not say. */
     val language: Int? = null,
+    /** The loudness leveller asked for (empty for the general one) and what levels it now. */
+    val leveller: String = "",
+    val levellerInUse: String = "",
 )
 
 data class StationsReport(
