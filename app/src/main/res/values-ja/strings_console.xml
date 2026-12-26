@@ -72,7 +72,7 @@
     <string name="link_off">オフ</string>
     <string name="link_unreachable">到達できません</string>
     <string name="ceiling_title">レベル上限</string>
-    <string name="ceiling_intro">出力レベルの上限です。RFオフ時のみ変更できます。シミュレーションのため測定も制限もしません。</string>
+    <string name="ceiling_intro">出力レベルの上限です。RFオフ時のみ変更できます。測定も制限もしません。</string>
     <string name="ceiling_none">上限なし</string>
     <string name="ceiling_new">新しい上限（dBm、-100～40）</string>
     <string name="ceiling_no_right">このアカウントは上限を変更できません。</string>

@@ -191,7 +191,6 @@ internal fun PowerPage(editors: EditorsController) {
         Text(db(doc.inForceDb), style = MaterialTheme.typography.headlineSmall)
         Text(said("power_reason", doc.reason))
         doc.limitDb?.let { Text(stringResource(R.string.power_limit, db(it))) }
-        if (doc.simulated) Text(stringResource(R.string.simulated_data))
     }
     LimitCard(editors, doc)
     SettingsCard(stringResource(R.string.power_grid), pageIcon(Page.PROGRAMME)) {

@@ -160,7 +160,7 @@
     <string name="page_settings">Settings</string>
     <string name="page_system">System</string>
     <string name="data_old">No recent data: actions are off until the server answers</string>
-    <string name="simulated_data">The server works on a simulated subsystem</string>
+    <string name="simulated_data">Simulated data</string>
     <string name="health">Health</string>
     <string name="tx_state">Transmitter</string>
     <string name="rf_condition">RF</string>
@@ -326,7 +326,6 @@
     <string name="notice_channel">Alarms</string>
     <string name="catalog_language">en</string>
     <string name="not_available">not available</string>
-    <string name="simulated_mark">simulated</string>
     <string name="answer_yes">yes</string>
     <string name="answer_no">no</string>
     <string name="fm_channel">FM channel %1$d</string>
@@ -460,7 +459,7 @@
     <string name="analyzer_waterfall">Waterfall</string>
     <string name="analyzer_legend">Thick line: now. Thin lines: average and maximum held.</string>
     <string name="outputs_title">All outputs</string>
-    <string name="outputs_note">8 FM stations and 4 DAB multiplexes. Simulation: nothing is armed or transmitted.</string>
+    <string name="outputs_note">8 FM stations and 4 DAB multiplexes. Nothing is armed or transmitted.</string>
     <string name="outputs_confirm">Change the output %1$s? Only the configuration changes.</string>
     <string name="feature_outputs">Overview of all outputs</string>
     <string name="ews_title">FM emergency warning</string>

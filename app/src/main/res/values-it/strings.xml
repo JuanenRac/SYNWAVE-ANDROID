@@ -158,7 +158,7 @@
     <string name="page_settings">Impostazioni</string>
     <string name="page_system">Sistema</string>
     <string name="data_old">Nessun dato recente: le azioni restano disattivate finché il server non risponde</string>
-    <string name="simulated_data">Il server lavora su un sottosistema simulato</string>
+    <string name="simulated_data">Dati simulati</string>
     <string name="health">Salute</string>
     <string name="tx_state">Trasmettitore</string>
     <string name="rf_condition">RF</string>
@@ -324,7 +324,6 @@
     <string name="notice_channel">Allarmi</string>
     <string name="catalog_language">it</string>
     <string name="not_available">non disponibile</string>
-    <string name="simulated_mark">simulato</string>
     <string name="answer_yes">sì</string>
     <string name="answer_no">no</string>
     <string name="fm_channel">Canale FM %1$d</string>
@@ -458,7 +457,7 @@
     <string name="analyzer_waterfall">Cascata</string>
     <string name="analyzer_legend">Linea spessa: ora. Linee sottili: media e massimo trattenuto.</string>
     <string name="outputs_title">Tutte le uscite</string>
-    <string name="outputs_note">8 stazioni FM e 4 multiplex DAB. Simulazione: nulla viene armato o trasmesso.</string>
+    <string name="outputs_note">8 stazioni FM e 4 multiplex DAB. Nulla viene armato o trasmesso.</string>
     <string name="outputs_confirm">Cambiare l’uscita %1$s? Cambia solo la configurazione.</string>
     <string name="feature_outputs">Vista di tutte le uscite</string>
     <string name="ews_title">Allerta di emergenza FM</string>

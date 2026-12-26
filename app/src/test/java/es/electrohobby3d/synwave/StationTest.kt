@@ -76,6 +76,18 @@ class StationTest {
     }
 
     @Test
+    fun theMarkOfSimulatedDataFollowsWhatIsRead() {
+        val api = FakeApi()
+        val analyzer = AnalyzerController(api, { it.run() })
+        val records = RecordsController(api, { it.run() })
+        val editors = EditorsController(api, { it.run() })
+        val console = ConsoleController(api, { it.run() })
+        val empty = StationController(api, { it.run() }, { now }, {})
+        assertFalse(simulatedShown(empty, analyzer, records, editors, console))
+        assertTrue(simulatedShown(controller(api), analyzer, records, editors, console))
+    }
+
+    @Test
     fun plainHttpOnlyToPrivateAddresses() {
         listOf("10.0.0.1", "172.16.0.1", "172.31.255.1", "192.168.0.180", "127.0.0.1", "localhost").forEach { assertTrue(it, isPrivateLanHost(it)) }
         listOf("8.8.8.8", "172.32.0.1", "192.169.0.1", "010.0.0.1", "10.example.com", "synwave.local", "").forEach { assertFalse(it, isPrivateLanHost(it)) }

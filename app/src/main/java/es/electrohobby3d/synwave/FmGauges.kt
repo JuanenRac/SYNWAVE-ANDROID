@@ -94,7 +94,6 @@ internal fun AnalyzerFmBars(fm: AnalyzerFm) {
         Text(stringResource(R.string.analyzer_fm_none, fm.status))
         return
     }
-    if (fm.simulated) Text(stringResource(R.string.simulated_data), color = MaterialTheme.colorScheme.error)
     if (fm.stale) Text(stringResource(R.string.data_old), color = MaterialTheme.colorScheme.error)
     val live = !fm.stale
     FigureBar(stringResource(R.string.fm_deviation), fm.peakDeviationHz?.takeIf { live }?.div(1_000.0), "kHz", DEVIATION_SCALE)

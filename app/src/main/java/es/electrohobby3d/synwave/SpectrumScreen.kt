@@ -68,7 +68,6 @@ fun SpectrumPage(analyzer: AnalyzerController, mayTune: Boolean) {
         Text(stringResource(R.string.analyzer_no_link), color = MaterialTheme.colorScheme.error)
         return
     }
-    if (summary.simulated == true) Text(stringResource(R.string.simulated_data), color = MaterialTheme.colorScheme.error)
     if (summary.stale) Text(stringResource(R.string.data_old), color = MaterialTheme.colorScheme.error)
     var markers by rememberSaveable { mutableStateOf(longArrayOf()) }
     val spectrum = analyzer.spectrum

@@ -72,7 +72,7 @@
     <string name="link_off">关闭</string>
     <string name="link_unreachable">无法访问</string>
     <string name="ceiling_title">电平上限</string>
-    <string name="ceiling_intro">输出电平允许的最大值。仅在射频关闭时可更改。仿真：不测量也不限制任何电平。</string>
+    <string name="ceiling_intro">输出电平允许的最大值。仅在射频关闭时可更改。不测量也不限制任何电平。</string>
     <string name="ceiling_none">无上限</string>
     <string name="ceiling_new">新上限（dBm，-100 至 40）</string>
     <string name="ceiling_no_right">此账户无权更改上限。</string>

@@ -72,7 +72,7 @@
     <string name="link_off">Off</string>
     <string name="link_unreachable">Not reachable</string>
     <string name="ceiling_title">Level ceiling</string>
-    <string name="ceiling_intro">The most the output level may ever be. It changes only with the RF off. Simulation: no level is measured or limited.</string>
+    <string name="ceiling_intro">The most the output level may ever be. It changes only with the RF off. No level is measured or limited.</string>
     <string name="ceiling_none">No ceiling</string>
     <string name="ceiling_new">New ceiling (dBm, -100 to 40)</string>
     <string name="ceiling_no_right">This account may not change the ceiling.</string>

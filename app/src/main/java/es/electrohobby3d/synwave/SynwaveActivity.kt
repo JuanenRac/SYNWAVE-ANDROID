@@ -320,6 +320,10 @@ class SynwaveActivity : ComponentActivity() {
                             Text(stringResource(stateText(view.connection)), style = MaterialTheme.typography.bodySmall)
                         }
                     }
+                    val context = this@SynwaveActivity
+                    if (simulatedShown(station, analyzerControllerOf(context), recordsControllerOf(context), editorsControllerOf(context), consoleControllerOf(context))) {
+                        SimulatedMark()
+                    }
                     IconButton(onClick = { profile = true }) { Icon(Icons.Filled.Person, contentDescription = stringResource(R.string.account)) }
                 }
             },

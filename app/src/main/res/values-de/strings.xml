@@ -158,7 +158,7 @@
     <string name="page_settings">Einstellungen</string>
     <string name="page_system">System</string>
     <string name="data_old">Keine aktuellen Daten: Aktionen sind aus, bis der Server antwortet</string>
-    <string name="simulated_data">Der Server arbeitet mit einem simulierten Teilsystem</string>
+    <string name="simulated_data">Simulierte Daten</string>
     <string name="health">Zustand</string>
     <string name="tx_state">Sender</string>
     <string name="rf_condition">HF</string>
@@ -324,7 +324,6 @@
     <string name="notice_channel">Alarme</string>
     <string name="catalog_language">de</string>
     <string name="not_available">nicht verfügbar</string>
-    <string name="simulated_mark">simuliert</string>
     <string name="answer_yes">ja</string>
     <string name="answer_no">nein</string>
     <string name="fm_channel">UKW-Kanal %1$d</string>
@@ -458,7 +457,7 @@
     <string name="analyzer_waterfall">Wasserfall</string>
     <string name="analyzer_legend">Dicke Linie: jetzt. Dünne Linien: Mittelwert und gehaltenes Maximum.</string>
     <string name="outputs_title">Alle Ausgänge</string>
-    <string name="outputs_note">8 UKW-Sender und 4 DAB-Multiplexe. Simulation: nichts wird scharfgeschaltet oder gesendet.</string>
+    <string name="outputs_note">8 UKW-Sender und 4 DAB-Multiplexe. Nichts wird scharfgeschaltet oder gesendet.</string>
     <string name="outputs_confirm">Ausgang %1$s ändern? Nur die Konfiguration ändert sich.</string>
     <string name="feature_outputs">Übersicht aller Ausgänge</string>
     <string name="ews_title">UKW-Notfallwarnung</string>

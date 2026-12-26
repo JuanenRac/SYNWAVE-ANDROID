@@ -72,7 +72,7 @@
     <string name="link_off">Aus</string>
     <string name="link_unreachable">Nicht erreichbar</string>
     <string name="ceiling_title">Pegelobergrenze</string>
-    <string name="ceiling_intro">Höchstwert des Ausgangspegels. Nur bei ausgeschalteter HF änderbar. Simulation: Es wird nichts gemessen oder begrenzt.</string>
+    <string name="ceiling_intro">Höchstwert des Ausgangspegels. Nur bei ausgeschalteter HF änderbar. Es wird nichts gemessen oder begrenzt.</string>
     <string name="ceiling_none">Keine Obergrenze</string>
     <string name="ceiling_new">Neue Obergrenze (dBm, -100 bis 40)</string>
     <string name="ceiling_no_right">Dieses Konto darf die Obergrenze nicht ändern.</string>

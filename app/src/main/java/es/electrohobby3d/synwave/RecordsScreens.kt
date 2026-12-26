@@ -3,7 +3,7 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 // GPL-3.0-or-later - see LICENSE
 // =============================================================================
-// History and monthly report, checks before going on air and nodes. These pages only read; simulated data is said.
+// History and monthly report, checks before going on air and nodes. These pages only read; the mark in the corner says when data is simulated.
 package es.electrohobby3d.synwave
 
 import androidx.compose.material3.Icon
@@ -139,7 +139,6 @@ fun HistoryPage(records: RecordsController, showReport: Boolean) {
                 if (series.low == null) {
                     Text(stringResource(R.string.history_none))
                 } else {
-                    if (series.simulated) Text(stringResource(R.string.simulated_mark), color = MaterialTheme.colorScheme.tertiary)
                     Chart(series)
                     Text(stringResource(R.string.history_range, number(series.low), number(series.high), series.unit))
                     Text(series.points.first().time + " – " + series.points.last().time, style = MaterialTheme.typography.bodySmall)
@@ -150,7 +149,6 @@ fun HistoryPage(records: RecordsController, showReport: Boolean) {
     val report = records.report
     if (showReport && report != null) {
         SettingsCard(stringResource(R.string.report_title, report.month), pageIcon(Page.HISTORY)) {
-            if (report.simulated) Text(stringResource(R.string.simulated_mark), color = MaterialTheme.colorScheme.tertiary)
             if (!report.complete) Text(stringResource(R.string.report_incomplete), style = MaterialTheme.typography.bodySmall)
             fractionOf(report.onAirHours, report.recordedHours)?.let { part ->
                 RingGauge(part, "${(part * 100).toInt()} %", stringResource(R.string.vis_on_air_share), Tone.IDLE, Modifier.fillMaxWidth())
@@ -195,7 +193,6 @@ fun ChecksPage(records: RecordsController) {
     Problem(records)
     OutlinedButton(enabled = !records.busy, onClick = { records.refreshPreflight() }) { Text(stringResource(R.string.refresh)) }
     val preflight = records.preflight ?: return
-    if (preflight.simulated) Text(stringResource(R.string.simulated_mark), color = MaterialTheme.colorScheme.tertiary)
     val verdict = if (preflight.ready) Tone.GOOD else Tone.BAD
     Raised(Modifier.fillMaxWidth(), tint = toneColour(verdict)) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -245,7 +242,6 @@ fun NodesPage(records: RecordsController) {
     Problem(records)
     OutlinedButton(enabled = !records.busy, onClick = { records.refreshNodes() }) { Text(stringResource(R.string.refresh)) }
     val found = records.nodes ?: return
-    if (found.simulated) Text(stringResource(R.string.simulated_mark), color = MaterialTheme.colorScheme.tertiary)
     if (found.nodes.isEmpty()) Text(stringResource(R.string.nodes_none))
     found.nodes.forEach { node ->
         SettingsCard(node.id, pageIcon(Page.NODES)) {

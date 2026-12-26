@@ -24,7 +24,6 @@ internal fun AboutServer(console: ConsoleController, account: AccountController)
     }
     SettingsCard(stringResource(R.string.about_server), pageIcon(Page.SERVER)) {
         Text(stringResource(R.string.about_server_version, console.serverVersion ?: "-"))
-        if (console.capabilities?.simulated == true) Text(stringResource(R.string.simulated_data))
         if (updates) account.updates?.programs?.forEach { program ->
             program.installed?.let { Text(stringResource(R.string.program_version, program.id, it)) }
         }

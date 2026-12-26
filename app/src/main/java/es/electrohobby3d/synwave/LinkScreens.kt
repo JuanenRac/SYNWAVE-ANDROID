@@ -37,7 +37,6 @@ internal fun SyncPage(station: StationController) {
     val state = station.station ?: return
     val fresh = station.fresh()
     if (!fresh) Text(stringResource(R.string.data_old), color = MaterialTheme.colorScheme.error)
-    if (state.simulated) Text(stringResource(R.string.simulated_data))
     var renewing by remember { mutableStateOf(false) }
     SettingsCard(stringResource(R.string.sync_reference), pageIcon(Page.SYNC)) {
         Text(state.reference ?: stringResource(R.string.not_available))

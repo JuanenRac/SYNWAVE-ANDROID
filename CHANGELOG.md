@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Simulated data is now said once, by one discreet mark in the top corner that every page shows. The lines, suffixes and asterisks that repeated it on readings, cards and lists are gone. Eight languages and unit tests. Not tried on a phone.
+
 - RDS page: traffic announcements of the own station and of the other networks that carry them, started for 1 to 60 minutes and stopped after a confirmation; and the RDS data sources with their state, each switched on or off. Both changes are off as shipped. Eight languages and unit tests. Not tried on a phone.
 - On air and RF, to read: what the broadcasting chain says it is sending (deviation, MPX power, stereo, pilot, RDS, inputs) on the broadcast page, and the DAB spectrum mask, the RF limits, the FM deviation history and the measurement campaigns on the spectrum page. Each block has its switch and what is not measured is shown as not measured. Eight languages and unit tests. Not tried on a phone.
 - Stations page: start and stop the output of the multiplex and load a saved multiplex, each after a confirmation and off as shipped. Updates page: a scheduled installation is shown and can be cancelled. Eight languages and unit tests. Not tried on a phone.
