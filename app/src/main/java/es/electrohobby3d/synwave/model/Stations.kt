@@ -41,6 +41,9 @@ data class StreamStation(
     val channelMode: String = "stereo",
     /** The DAB language code of the service; null when the service does not say. */
     val language: Int? = null,
+    /** The loudness leveller asked for (empty for the general one) and what levels it now. */
+    val leveller: String = "",
+    val levellerInUse: String = "",
 )
 
 data class StationsReport(
@@ -59,6 +62,8 @@ data class StationsReport(
     /** The network settings of this multiplex; null when the service does not report them. */
     val network: NetSettings? = null,
     val encoders: Encoders = Encoders(null, emptyList(), ""),
+    /** Null with a station service that has no choice of leveller. */
+    val levellers: Levellers? = null,
 )
 
 /** [enabled] is false when the server has no station service set up. */
@@ -90,6 +95,7 @@ fun stationsOf(data: JSONObject): StationsView {
                     one.textOrNull("tls").orEmpty(), one.textOrNull("encoder").orEmpty(), one.textOrNull("encoder_in_use").orEmpty(),
                     one.textOrNull("psy_model").orEmpty(), one.textOrNull("codec") ?: "dab+", one.textOrNull("channel_mode") ?: "stereo",
                     one.longOrNull("language")?.toInt(),
+                    one.textOrNull("leveller").orEmpty(), one.textOrNull("leveller_in_use").orEmpty(),
                 )
             },
             all.optJSONArray("external_inputs").let { kinds ->
@@ -97,6 +103,7 @@ fun stationsOf(data: JSONObject): StationsView {
             },
             netOf(all.optJSONObject("network")),
             encodersOf(all),
+            levellersOf(all),
         )
     }
     val switches = data.optJSONObject("switches")

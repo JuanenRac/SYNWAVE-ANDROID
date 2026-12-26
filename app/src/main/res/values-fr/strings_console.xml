@@ -132,4 +132,13 @@
     <string name="sys_off_server">Désactivé dans les réglages du serveur.</string>
     <string name="sys_not_quiet">Coupez et désarmez d\'abord l\'émetteur.</string>
     <string name="feature_system_packages">Mettre à jour les paquets du système</string>
+    <string name="leveller_title">Égaliseur de sonie</string>
+    <string name="leveller_service">Celui du service des stations</string>
+    <string name="leveller_general">Le général</string>
+    <string name="leveller_synwave">SYNWAVE (léger)</string>
+    <string name="leveller_in_use">Sonie réglée par</string>
+    <string name="leveller_confirm">Changer l\'égaliseur de sonie de %1$s ? Son audio redémarre. Rien n\'est émis.</string>
+    <string name="leveller_confirm_all">Changer l\'égaliseur de sonie du multiplex ? L\'audio redémarre. Rien n\'est émis.</string>
+    <string name="sta_leveller">L\'égaliseur de sonie choisi n\'est pas installé : l\'autre le remplace.</string>
+    <string name="feature_station_leveller">Choisir l\'égaliseur de sonie</string>
 </resources>

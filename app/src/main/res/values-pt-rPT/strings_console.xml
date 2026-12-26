@@ -132,4 +132,13 @@
     <string name="sys_off_server">Desligado nas definições do servidor.</string>
     <string name="sys_not_quiet">Silencie e desarme primeiro o emissor.</string>
     <string name="feature_system_packages">Atualizar os pacotes do sistema</string>
+    <string name="leveller_title">Nivelador de sonoridade</string>
+    <string name="leveller_service">O do serviço de estações</string>
+    <string name="leveller_general">O geral</string>
+    <string name="leveller_synwave">SYNWAVE (leve)</string>
+    <string name="leveller_in_use">Nivelado com</string>
+    <string name="leveller_confirm">Mudar o nivelador de sonoridade de %1$s? O áudio reinicia. Nada é transmitido.</string>
+    <string name="leveller_confirm_all">Mudar o nivelador de sonoridade do multiplex? O áudio reinicia. Nada é transmitido.</string>
+    <string name="sta_leveller">O nivelador de sonoridade escolhido não está instalado: está a nivelar o outro.</string>
+    <string name="feature_station_leveller">Escolher o nivelador de sonoridade</string>
 </resources>

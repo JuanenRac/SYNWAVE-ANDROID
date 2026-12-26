@@ -46,6 +46,7 @@ private fun featureName(feature: Feature): Int = when (feature) {
     Feature.CEILING -> R.string.ceiling_title
     Feature.STATION_ENCODER -> R.string.feature_station_encoder
     Feature.STATION_LANGUAGE -> R.string.feature_station_language
+    Feature.STATION_LEVELLER -> R.string.feature_station_leveller
     Feature.SERVER_CONFIG_EDIT -> R.string.feature_server_config
     Feature.PAIRING_SWITCHES -> R.string.feature_pairing
     Feature.CEILING_EDIT -> R.string.feature_ceiling_edit

@@ -132,4 +132,13 @@
     <string name="sys_off_server">サーバー設定で無効になっています。</string>
     <string name="sys_not_quiet">先に送信機をミュートして解除してください。</string>
     <string name="feature_system_packages">システムパッケージを更新する</string>
+    <string name="leveller_title">ラウドネス調整方式</string>
+    <string name="leveller_service">局サービスの設定</string>
+    <string name="leveller_general">全体の設定</string>
+    <string name="leveller_synwave">SYNWAVE（軽量）</string>
+    <string name="leveller_in_use">使用中の調整方式</string>
+    <string name="leveller_confirm">%1$s のラウドネス調整方式を変更しますか？音声が再起動します。送信はしません。</string>
+    <string name="leveller_confirm_all">マルチプレックスのラウドネス調整方式を変更しますか？音声が再起動します。送信はしません。</string>
+    <string name="sta_leveller">選んだラウドネス調整方式がインストールされていないため、もう一方で調整しています。</string>
+    <string name="feature_station_leveller">ラウドネス調整方式を選ぶ</string>
 </resources>

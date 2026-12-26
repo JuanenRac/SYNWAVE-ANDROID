@@ -132,4 +132,13 @@
     <string name="sys_off_server">已在服务器设置中关闭。</string>
     <string name="sys_not_quiet">请先将发射机静音并解除待发。</string>
     <string name="feature_system_packages">更新系统软件包</string>
+    <string name="leveller_title">响度均衡器</string>
+    <string name="leveller_service">电台服务的设置</string>
+    <string name="leveller_general">通用设置</string>
+    <string name="leveller_synwave">SYNWAVE（轻量）</string>
+    <string name="leveller_in_use">当前均衡器</string>
+    <string name="leveller_confirm">更换 %1$s 的响度均衡器？其音频将重启。不会发射任何信号。</string>
+    <string name="leveller_confirm_all">更换复用的响度均衡器？音频将重启。不会发射任何信号。</string>
+    <string name="sta_leveller">所选响度均衡器未安装：正在使用另一个。</string>
+    <string name="feature_station_leveller">选择响度均衡器</string>
 </resources>

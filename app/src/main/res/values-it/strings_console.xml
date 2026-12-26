@@ -132,4 +132,13 @@
     <string name="sys_off_server">Disattivato nelle impostazioni del server.</string>
     <string name="sys_not_quiet">Silenzia e disarma prima il trasmettitore.</string>
     <string name="feature_system_packages">Aggiornare i pacchetti di sistema</string>
+    <string name="leveller_title">Livellatore del volume percepito</string>
+    <string name="leveller_service">Quello del servizio delle stazioni</string>
+    <string name="leveller_general">Quello generale</string>
+    <string name="leveller_synwave">SYNWAVE (leggero)</string>
+    <string name="leveller_in_use">Livellato con</string>
+    <string name="leveller_confirm">Cambiare il livellatore di %1$s? L\'audio riparte. Non si trasmette nulla.</string>
+    <string name="leveller_confirm_all">Cambiare il livellatore del multiplex? L\'audio riparte. Non si trasmette nulla.</string>
+    <string name="sta_leveller">Il livellatore scelto non è installato: sta livellando l\'altro.</string>
+    <string name="feature_station_leveller">Scegliere il livellatore del volume</string>
 </resources>

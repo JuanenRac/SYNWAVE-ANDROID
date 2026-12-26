@@ -132,4 +132,13 @@
     <string name="sys_off_server">In den Servereinstellungen ausgeschaltet.</string>
     <string name="sys_not_quiet">Zuerst den Sender stummschalten und entschärfen.</string>
     <string name="feature_system_packages">Systempakete aktualisieren</string>
+    <string name="leveller_title">Lautheitsregler</string>
+    <string name="leveller_service">Der des Senderdienstes</string>
+    <string name="leveller_general">Der allgemeine</string>
+    <string name="leveller_synwave">SYNWAVE (leicht)</string>
+    <string name="leveller_in_use">Geregelt mit</string>
+    <string name="leveller_confirm">Lautheitsregler von %1$s ändern? Der Ton startet neu. Es wird nichts gesendet.</string>
+    <string name="leveller_confirm_all">Lautheitsregler des Multiplex ändern? Der Ton startet neu. Es wird nichts gesendet.</string>
+    <string name="sta_leveller">Der gewählte Lautheitsregler ist nicht installiert: der andere regelt.</string>
+    <string name="feature_station_leveller">Lautheitsregler wählen</string>
 </resources>

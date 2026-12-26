@@ -56,6 +56,7 @@ private fun alarmWords(code: String): String = when (code) {
     "ENCODER_FALLBACK" -> stringResource(R.string.sta_encoder_fallback)
     "PORT_TAKEN" -> stringResource(R.string.sta_port_taken)
     "CERTIFICATE" -> stringResource(R.string.sta_certificate)
+    "LEVELLER_FALLBACK" -> stringResource(R.string.sta_leveller)
     else -> code
 }
 
@@ -116,6 +117,7 @@ private fun StationsContent(controller: StationController) {
     Line(R.string.stations_channel, report.channel + " — " + stringResource(R.string.stations_not_air))
     Line(R.string.stations_encoder, report.encoder)
     Line(R.string.stations_capacity, "${report.capacityUsed ?: "—"} / ${report.capacityTotal ?: "—"}")
+    LevellerLines(controller, view, null)
     Line(R.string.stations_chain, report.chainState ?: "—")
     Line(R.string.frames, report.chainFrames ?: "—")
 
@@ -140,6 +142,7 @@ private fun StationsContent(controller: StationController) {
                 // An external encoder is neither heard nor metered here: where it is listened for, instead.
                 val external = externalOf(one.externalEncoder)
                 CodingLines(controller, view, one)
+                LevellerLines(controller, view, one)
                 if (external.off) {
                     Meters(shownLevels(one, fresh), "station:${one.id}")
                 } else {
