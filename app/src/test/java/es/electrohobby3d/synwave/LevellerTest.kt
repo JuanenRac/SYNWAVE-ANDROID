@@ -8,6 +8,7 @@ package es.electrohobby3d.synwave
 
 import es.electrohobby3d.synwave.model.*
 import es.electrohobby3d.synwave.network.*
+import es.electrohobby3d.synwave.network.Target
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
