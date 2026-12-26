@@ -82,9 +82,10 @@ class StationTest {
         val records = RecordsController(api, { it.run() })
         val editors = EditorsController(api, { it.run() })
         val console = ConsoleController(api, { it.run() })
+        val equipment = EquipmentController(api, { it.run() })
         val empty = StationController(api, { it.run() }, { now }, {})
-        assertFalse(simulatedShown(empty, analyzer, records, editors, console))
-        assertTrue(simulatedShown(controller(api), analyzer, records, editors, console))
+        assertFalse(simulatedShown(empty, analyzer, records, editors, console, equipment))
+        assertTrue(simulatedShown(controller(api), analyzer, records, editors, console, equipment))
     }
 
     @Test
