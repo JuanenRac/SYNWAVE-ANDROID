@@ -20,13 +20,15 @@
     "settings": "SERVER_CONFIG",
     "maintenance": "UPDATES",
     "help": "HELP",
-    "about": "ABOUT"
+    "about": "ABOUT",
+    "continuity": "CONTINUITY",
+    "recorder": "RECORDER"
   },
   "areas_left_out": {
     "rf": "Placeholder in Studio: it has nothing to show yet"
   },
   "areas_pending": {
-    "security": "The application signs in and reads the audit log; users, password and second factor are still managed in the Studio"
+    "security": "The application signs in, reads the audit log and shows what each role may do; users, the permissions of the roles, password and second factor are still managed in the Studio"
   },
   "routes_built": {
     "/api/admin/update/install": "\"$UPDATE/$action\"",
@@ -50,7 +52,10 @@
     "/api/stations/files": "Choosing the files the multiplex writes to is done in the Studio",
     "/api/stations/monitor": "Listening on the server computer is chosen in the Studio; the phone has its own player",
     "/api/stations/switches": "Which functions of the server are on is decided in the Studio",
-    "/ws": "The phone reads at intervals while a page is on the screen and keeps no live channel open"
+    "/ws": "The phone reads at intervals while a page is on the screen and keeps no live channel open",
+    "/api/recorder/export": "It writes a copy of a period into a folder of the server, to be picked up there; it is asked for at a computer",
+    "/api/recorder/file": "Recorded files are large and are fetched at a computer; the phone lists them with their times and marks",
+    "/api/blackbox/{}": "The file of a capture is for study at a computer; the phone lists the captures and keeps them from being removed"
   },
   "routes_pending": {
     "/api/admin/users": "Managing users from the phone is not done yet",
@@ -551,7 +556,8 @@
     "RdsSettings": {
       "in": [
         "model/Extras.kt",
-        "model/RdsDoc.kt"
+        "model/RdsDoc.kt",
+        "model/Equipment.kt"
       ],
       "fields_pending": {
         "music": "A setting of the server that the phone does not offer to change yet",
@@ -596,7 +602,10 @@
         "fallback_rt": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
         "blocked_words": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
         "replacements": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
-        "title_case": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came"
+        "title_case": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "strip_brackets": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "min_chars": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "hide_words": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came"
       }
     },
     "RdsSourceTest": {
@@ -636,7 +645,8 @@
       "in": [
         "model/Extras.kt",
         "model/RdsDoc.kt",
-        "model/StationModel.kt"
+        "model/StationModel.kt",
+        "model/Equipment.kt"
       ],
       "fields_pending": {
         "effective.ta": "A reading of the server that the phone does not show yet",
@@ -926,6 +936,16 @@
       "fields_pending": {
         "users": "Users are not managed from the phone yet"
       }
+    },
+    "Rds2Plan": {
+      "in": [
+        "model/Equipment.kt"
+      ]
+    },
+    "Rds2View": {
+      "in": [
+        "model/Equipment.kt"
+      ]
     }
   },
   "types_left_out": {

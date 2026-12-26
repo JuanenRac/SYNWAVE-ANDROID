@@ -12,6 +12,9 @@ import es.electrohobby3d.synwave.KeyValueStore
 /** [shipped] is how the switch stands before the person touches it; [changes] marks one that lets the phone change something. */
 enum class Feature(val shipped: Boolean = true, val changes: Boolean = false) {
     METERS, LIVE_METERS, HISTORY, REPORT, CHECKS, NODES, OUTPUTS, FM_METERS, ANALYZER_FM, SYNC, NETWORK, NOTICES, CEILING, EWS, AIR_CHAIN, ANALYZER_CHECKS,
+    CONTINUITY, RECORDER, ROLES, RDS2,
+    RECORDER_MARK(shipped = false, changes = true),
+    BLACKBOX_KEEP(shipped = false, changes = true),
     STATION_NETWORK(shipped = false, changes = true),
     EXTERNAL_ENCODER(shipped = false, changes = true),
     CHAIN_NETWORK(shipped = false, changes = true),

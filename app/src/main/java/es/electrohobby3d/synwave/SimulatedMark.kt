@@ -31,6 +31,7 @@ internal fun simulatedShown(
     records: RecordsController,
     editors: EditorsController,
     console: ConsoleController,
+    equipment: EquipmentController,
 ): Boolean =
     station.station?.simulated == true ||
         station.readings.any { it.simulated } ||
@@ -49,7 +50,10 @@ internal fun simulatedShown(
         records.nodes?.simulated == true ||
         editors.power?.simulated == true ||
         console.capabilities?.simulated == true ||
-        console.ceiling?.simulated == true
+        console.ceiling?.simulated == true ||
+        equipment.continuity?.let { it.enabled && it.simulated } == true ||
+        equipment.blackBox?.captures?.any { it.simulated } == true ||
+        editors.rds?.rds2?.let { it.on && it.simulated } == true
 
 @Composable
 internal fun SimulatedMark() {

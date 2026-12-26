@@ -85,6 +85,7 @@ private var sharedAnalyzer: AnalyzerController? = null
 private var sharedRecords: RecordsController? = null
 private var sharedEditors: EditorsController? = null
 private var sharedConsole: ConsoleController? = null
+private var sharedEquipment: EquipmentController? = null
 private var sharedLevels: LevelStream? = null
 
 /** The lock of the phone: the rules of the run, the screen over everything and the phone's question of this activity. */
@@ -126,6 +127,12 @@ private fun editorsControllerOf(context: Context): EditorsController =
 
 private fun consoleControllerOf(context: Context): ConsoleController =
     sharedConsole ?: ConsoleController(StationApi(httpOf(context)), Executors.newSingleThreadExecutor()).also { sharedConsole = it }
+
+private fun equipmentControllerOf(context: Context): EquipmentController =
+    sharedEquipment ?: EquipmentController(StationApi(httpOf(context)), Executors.newSingleThreadExecutor()).also {
+        it.allows = AppFeatures(PreferencesStore(context.applicationContext.getSharedPreferences("app_choices", Context.MODE_PRIVATE)))::on
+        sharedEquipment = it
+    }
 
 private fun levelsOf(context: Context): LevelStream =
     sharedLevels ?: LevelStream(httpOf(context), Executors.newSingleThreadExecutor(), SystemClock::elapsedRealtime).also { sharedLevels = it }
@@ -321,7 +328,7 @@ class SynwaveActivity : ComponentActivity() {
                         }
                     }
                     val context = this@SynwaveActivity
-                    if (simulatedShown(station, analyzerControllerOf(context), recordsControllerOf(context), editorsControllerOf(context), consoleControllerOf(context))) {
+                    if (simulatedShown(station, analyzerControllerOf(context), recordsControllerOf(context), editorsControllerOf(context), consoleControllerOf(context), equipmentControllerOf(context))) {
                         SimulatedMark()
                     }
                     IconButton(onClick = { profile = true }) { Icon(Icons.Filled.Person, contentDescription = stringResource(R.string.account)) }
@@ -414,6 +421,15 @@ class SynwaveActivity : ComponentActivity() {
                             }
                         }
                         Page.SYNC -> SyncPage(station)
+                        Page.CONTINUITY, Page.RECORDER, Page.ROLES -> {
+                            val equipment = equipmentControllerOf(this@SynwaveActivity)
+                            SideEffect { equipment.use(access) }
+                            when (page) {
+                                Page.CONTINUITY -> ContinuityPage(equipment)
+                                Page.RECORDER -> RecorderPage(equipment)
+                                else -> RolesPage(equipment)
+                            }
+                        }
                         Page.SERVER_CONFIG, Page.NETWORK, Page.NOTICES -> {
                             val console = consoleControllerOf(this@SynwaveActivity)
                             SideEffect { console.use(access) }

@@ -39,7 +39,10 @@ import androidx.compose.material.icons.automirrored.filled.Help
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Campaign
+import androidx.compose.material.icons.filled.FiberManualRecord
+import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.CellTower
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Dns
@@ -146,6 +149,9 @@ internal fun pageIcon(page: Page): ImageVector = when (page) {
     Page.SYNC -> Icons.Filled.Sync
     Page.NETWORK -> Icons.Filled.Lan
     Page.NOTICES -> Icons.Filled.Campaign
+    Page.CONTINUITY -> Icons.Filled.Restore
+    Page.RECORDER -> Icons.Filled.FiberManualRecord
+    Page.ROLES -> Icons.Filled.AdminPanelSettings
 }
 
 /** A card with a thin border and a faint wash of its tint. */

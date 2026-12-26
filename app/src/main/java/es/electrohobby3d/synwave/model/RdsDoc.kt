@@ -24,14 +24,14 @@ fun rdsProfileCommand(profile: RdsProfile) =
     Command("/api/v1/preferences", "preferences.write", "preferences", JSONObject().put("changes", JSONObject().put("rds_profile", profile.key)))
 
 /** [settings] is the whole document, kept as it came so that what the phone does not edit goes back untouched. */
-data class RdsDoc(val revision: Long, val settings: JSONObject, val onPs: String, val onRt: String, val encoderConnected: Boolean)
+data class RdsDoc(val revision: Long, val settings: JSONObject, val onPs: String, val onRt: String, val encoderConnected: Boolean, val rds2: Rds2? = null)
 
 fun rdsDocOf(data: JSONObject): RdsDoc? {
     val settings = data.optJSONObject("settings") ?: return null
     val on = data.optJSONObject("effective")
     return RdsDoc(
         data.optLong("revision", -1), settings, on?.optString("ps").orEmpty(), on?.optString("radiotext").orEmpty(),
-        data.optBoolean("encoder_connected"),
+        data.optBoolean("encoder_connected"), rds2Of(data),
     )
 }
 
