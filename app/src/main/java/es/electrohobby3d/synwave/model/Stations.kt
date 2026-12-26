@@ -64,11 +64,12 @@ data class StationsReport(
     val encoders: Encoders = Encoders(null, emptyList(), ""),
     /** Null with a station service that has no choice of leveller. */
     val levellers: Levellers? = null,
+    val multiplex: MultiplexOutput? = null,
 )
 
 /** [enabled] is false when the server has no station service set up. */
 /** [mayEdit] and [mayNetwork] are the switches of the server: a function that is off is refused there. */
-data class StationsView(val enabled: Boolean, val report: StationsReport?, val mayEdit: Boolean = true, val mayNetwork: Boolean = true)
+data class StationsView(val enabled: Boolean, val report: StationsReport?, val mayEdit: Boolean = true, val mayNetwork: Boolean = true, val mayOutput: Boolean = true, val maySetups: Boolean = true)
 
 private fun JSONObject.decibels(name: String): Double? = if (isNull(name)) null else optDouble(name).takeIf { !it.isNaN() }
 
@@ -104,11 +105,13 @@ fun stationsOf(data: JSONObject): StationsView {
             netOf(all.optJSONObject("network")),
             encodersOf(all),
             levellersOf(all),
+            multiplexOutputOf(all),
         )
     }
     val switches = data.optJSONObject("switches")
     return StationsView(
         data.optBoolean("enabled"), report, switches?.optBoolean("edit", true) != false, switches?.optBoolean("network", true) != false,
+        switches?.optBoolean("output", true) != false, switches?.optBoolean("setups", true) != false,
     )
 }
 

@@ -26,6 +26,14 @@ class AnalyzerController(private val api: StationApi, private val work: Executor
         private set
     var fm by mutableStateOf<AnalyzerFm?>(null)
         private set
+    var mask by mutableStateOf<MaskVerdict?>(null)
+        private set
+    var limits by mutableStateOf<List<LimitCheck>>(emptyList())
+        private set
+    var history by mutableStateOf<FmHistory?>(null)
+        private set
+    var campaigns by mutableStateOf<Campaigns?>(null)
+        private set
 
     /** Why the last reading or order failed; null when it did not. */
     var notice by mutableStateOf<Notice?>(null)
@@ -50,6 +58,10 @@ class AnalyzerController(private val api: StationApi, private val work: Executor
         spectrum = null
         waterfall = emptyList()
         fm = null
+        mask = null
+        limits = emptyList()
+        history = null
+        campaigns = null
         notice = null
         detail = ""
     }
@@ -75,9 +87,33 @@ class AnalyzerController(private val api: StationApi, private val work: Executor
                 reading = false
                 fm = (heard as? Answered.Ok)?.let { analyzerFmOf(it.value.data) }
                 summary = (head as? Answered.Ok)?.let { analyzerOf(it.value.data) }
+                mask = if (there) (head as Answered.Ok).let { maskVerdictOf(it.value.data) } else null
                 spectrum = (drawn as? Answered.Ok)?.let { spectrumOf(it.value.data) }
                 waterfall = (fallen as? Answered.Ok)?.let { waterfallOf(it.value.data) }.orEmpty()
                 if (head !is Answered.Ok) failed(head)
+            }
+        }
+    }
+
+    /** The verdicts the server keeps. A server without one of them leaves its part out without a word. */
+    fun refreshVerdicts() {
+        val at: Access
+        val mine: Int
+        synchronized(this) {
+            at = access ?: return
+            mine = epoch
+        }
+        work.execute {
+            fun data(route: String): JSONObject? =
+                (runCatching { api.read(at.target, at.bearer, route) }.getOrNull() as? Answered.Ok)?.value?.data
+            val checks = data("/api/analyzer/alarms")
+            val fmHistory = data("/api/analyzer/fm/history")
+            val runs = data("/api/analyzer/campaigns")
+            synchronized(this) {
+                if (mine != epoch) return@execute
+                limits = checks?.let { limitChecksOf(it) }.orEmpty()
+                history = fmHistory?.let { fmHistoryOf(it) }
+                campaigns = runs?.let { campaignsOf(it) }
             }
         }
     }

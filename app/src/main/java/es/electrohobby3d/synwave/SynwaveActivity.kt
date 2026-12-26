@@ -387,6 +387,7 @@ class SynwaveActivity : ComponentActivity() {
                             val analyzer = analyzerControllerOf(this@SynwaveActivity)
                             SideEffect { analyzer.use(access) }
                             SpectrumPage(analyzer, access?.signedIn == true && (station.may("configure") || station.may("administer")))
+                            AnalyzerVerdicts(analyzer)
                         }
                         Page.SERVER -> ServerPage(book, ::useBook)
                         Page.APP -> AppPage()

@@ -97,6 +97,9 @@ class StationController(
     private var listens = 0
     /** The switches of this phone; a change that is off is not sent. */
     var allows: (Feature) -> Boolean = { false }
+    /** What the broadcasting chain says of itself; null until read, or with a server without the route. */
+    var onAirChain by mutableStateOf<OnAirChain?>(null)
+        private set
     /** The network settings of the DAB chain; null until read, or with a server without the route. */
     var chain by mutableStateOf<ChainNetwork?>(null)
         private set
@@ -164,6 +167,7 @@ class StationController(
         stopListening()
         listenFailed = false
         stations = null
+        onAirChain = null
         stationsMissing = false
         stationsSilent = false
         stationsAt = null
@@ -297,6 +301,19 @@ class StationController(
         if (!canChangeChain() || busy || !fresh() || netProblem(net) != null) return
         chainAsked = null
         order(chainNetworkCommand(net), CONFIGURE, Data.STATIONS)
+    }
+
+    /** Stopping is never held back by the switch of the server; starting is. */
+    fun saveOutput(running: Boolean) {
+        val view = stations ?: return
+        if (view.report?.multiplex?.on == null || running && !view.mayOutput) return
+        stationOrder("/api/stations/output", JSONObject().put("running", running).toString())
+    }
+
+    fun loadMultiplex(name: String) {
+        val view = stations ?: return
+        if (!view.maySetups || view.report?.multiplex?.saved?.any { it.name == name } != true) return
+        stationOrder("/api/stations/setups", JSONObject().put("action", "load").put("name", name).toString())
     }
 
     private fun stationOrder(route: String, body: String) {
@@ -559,7 +576,10 @@ class StationController(
                 readStations(at, mine)
                 readChain(at, mine)
             }
-            Data.BROADCAST -> getOffered(at, mine, "/api/v1/capabilities") { armOffered = it.data.optBoolean("arm") }
+            Data.BROADCAST -> {
+                getOffered(at, mine, "/api/v1/capabilities") { armOffered = it.data.optBoolean("arm") }
+                getOffered(at, mine, "/api/broadcast") { onAirChain = onAirChainOf(it.data) }
+            }
             Data.STATION -> {
                 readLive(at, mine)
                 get(at, mine, "/api/v1/alarms") { keepAlarms(it) }

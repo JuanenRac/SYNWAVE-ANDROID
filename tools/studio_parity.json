@@ -1,0 +1,943 @@
+{
+  "about": "What the phone application has of SYNWAVE-STUDIO and what it does not, with the reason. left_out does not belong on a phone; pending does and is not done yet. Fields are matched by their name in the listed files. Checked by tools/check_studio_parity.py.",
+  "areas": {
+    "dashboard": "STATUS",
+    "outputs": "STATUS",
+    "broadcast": "BROADCAST",
+    "fm": "BROADCAST",
+    "dab": "STATIONS",
+    "programme": "PROGRAMME",
+    "rds": "RDS",
+    "profiles": "SETTINGS",
+    "validation": "CHECKS",
+    "analyzer": "SPECTRUM",
+    "pa": "STATUS",
+    "sync": "SYNC",
+    "power": "POWER",
+    "network": "NETWORK",
+    "nodes": "NODES",
+    "alarms": "ALARMS",
+    "settings": "SERVER_CONFIG",
+    "maintenance": "UPDATES",
+    "help": "HELP",
+    "about": "ABOUT"
+  },
+  "areas_left_out": {
+    "rf": "Placeholder in Studio: it has nothing to show yet"
+  },
+  "areas_pending": {
+    "security": "The application signs in and reads the audit log; users, password and second factor are still managed in the Studio"
+  },
+  "routes_built": {
+    "/api/admin/update/install": "\"$UPDATE/$action\"",
+    "/api/admin/update/rollback": "\"$UPDATE/$action\""
+  },
+  "app_routes_alone": {
+    "/api/admin/update/{}": "The two orders of an update, install and rollback, built from the name of the action",
+    "/api/pairing/{}": "What a phone does to pair itself; the Studio is on the other side of the pairing",
+    "/api/v1/reports/monthly": "The monthly report is shared from the phone",
+    "/api/v1/transmitter": "The orders of the transmitter, stop among them, which the Studio sends through its own client"
+  },
+  "routes_left_out": {
+    "/api/admin/backup/restore": "Restoring replaces the whole server and is done at the Studio, next to the equipment",
+    "/api/admin/backup/verify": "A backup file is checked in the Studio before it is restored there",
+    "/api/admin/system/diagnostics": "The diagnostics file is for support work at a computer",
+    "/api/admin/system/analyzer": "The analyzer service is installed and switched by an administrator in the Studio",
+    "/api/analyzer/options": "What the analyzer measures is set up once, in the Studio",
+    "/api/nodes/{}/enrol": "Enrolling needs comparing long fingerprints; it is done in the Studio",
+    "/api/nodes/{}/delete": "A node is removed where it is enrolled, in the Studio",
+    "/api/rds/sources/test": "A data source is tried in the Studio, where it is written",
+    "/api/stations/files": "Choosing the files the multiplex writes to is done in the Studio",
+    "/api/stations/monitor": "Listening on the server computer is chosen in the Studio; the phone has its own player",
+    "/api/stations/switches": "Which functions of the server are on is decided in the Studio",
+    "/ws": "The phone reads at intervals while a page is on the screen and keeps no live channel open"
+  },
+  "routes_pending": {
+    "/api/admin/users": "Managing users from the phone is not done yet",
+    "/api/admin/users/{}": "Managing users from the phone is not done yet",
+    "/api/admin/users/{}/delete": "Managing users from the phone is not done yet",
+    "/api/auth/password": "Changing the own password from the phone is not done yet",
+    "/api/auth/two-factor/start": "Setting up the second factor from the phone is not done yet",
+    "/api/auth/two-factor/confirm": "Setting up the second factor from the phone is not done yet",
+    "/api/auth/two-factor/off": "Setting up the second factor from the phone is not done yet",
+    "/api/auth/two-factor/recovery": "Setting up the second factor from the phone is not done yet",
+    "/api/stations/ensemble": "Changing the name of the multiplex is not done yet",
+    "/api/stations/order": "Changing the order of the stations is not done yet",
+    "/api/stations/levels": "The phone reads the levels with the list of stations, not with this faster route",
+    "/api/stations/preview": "Trying an address before adding a station is not done yet",
+    "/api/stations/{}/delete": "Removing a station from the phone is not done yet",
+    "/api/stations/{}/logo": "Changing the picture of a station is not done yet",
+    "/api/stations/{}/logo/delete": "Changing the picture of a station is not done yet",
+    "/api/v1/analyzer/dab": "What the analyzer decodes of a DAB multiplex is not shown yet",
+    "/api/v1/dab/multiplex/revert": "Going back to the previous multiplex is not done yet",
+    "/api/v1/input-modules": "Input modules are not listed yet",
+    "/api/v1/input-modules/{}/authorize": "Input modules are authorised in the Studio; not done on the phone yet",
+    "/api/v1/input-modules/{}/revoke": "Input modules are revoked in the Studio; not done on the phone yet",
+    "/api/v1/settings/catalog": "The catalog of transmitter settings is not read yet",
+    "/api/v1/settings/rollback": "Going back to earlier settings is not done yet"
+  },
+  "types": {
+    "Account": {
+      "in": [
+        "network/ServerApi.kt"
+      ],
+      "fields_left_out": {
+        "kind": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "Alarm": {
+      "in": [
+        "model/StationModel.kt"
+      ]
+    },
+    "AnalyzerAnswer": {
+      "in": [
+        "model/Reception.kt"
+      ],
+      "fields_left_out": {
+        "link_age_ms": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail"
+      }
+    },
+    "AnalyzerCheck": {
+      "in": [
+        "model/Extras.kt"
+      ],
+      "fields_left_out": {
+        "code": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "measured_at": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "AnalyzerMask": {
+      "in": [
+        "model/Extras.kt"
+      ],
+      "fields_left_out": {
+        "measured_at": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "AnalyzerService": {
+      "in": [
+        "model/Extras.kt"
+      ],
+      "fields_left_out": {
+        "installed": "The analyzer service is installed and watched from the Studio, by an administrator",
+        "pending": "The analyzer service is installed and watched from the Studio, by an administrator",
+        "last": "The analyzer service is installed and watched from the Studio, by an administrator"
+      }
+    },
+    "AnalyzerSummary": {
+      "in": [
+        "model/Extras.kt"
+      ]
+    },
+    "Answer": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_left_out": {
+        "boot_id": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "at": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "ArmView": {
+      "in": [
+        "model/Air.kt"
+      ],
+      "fields_left_out": {
+        "summary.mode": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "summary.simulated": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "AuditCheck": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_left_out": {
+        "head": "Handles of secrets and integrity that the phone passes on or never needs to see"
+      }
+    },
+    "AuditEntry": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_left_out": {
+        "prev_hash": "Handles of secrets and integrity that the phone passes on or never needs to see",
+        "hash": "Handles of secrets and integrity that the phone passes on or never needs to see"
+      }
+    },
+    "BackupDocument": {
+      "in": [
+        "network/StationApi.kt"
+      ],
+      "fields_left_out": {
+        "format": "Handles of secrets and integrity that the phone passes on or never needs to see",
+        "salt": "Handles of secrets and integrity that the phone passes on or never needs to see",
+        "iv": "Handles of secrets and integrity that the phone passes on or never needs to see",
+        "tag": "Handles of secrets and integrity that the phone passes on or never needs to see"
+      }
+    },
+    "BackupRestored": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_left_out": {
+        "restart_pending": "The phone keeps and restores the backup file as it is; its contents are not shown field by field",
+        "settings_left_out": "The phone keeps and restores the backup file as it is; its contents are not shown field by field"
+      }
+    },
+    "BroadcastStatus": {
+      "in": [
+        "model/Extras.kt"
+      ],
+      "fields_left_out": {
+        "age_ms": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "rds_set": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "uecp": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail"
+      }
+    },
+    "Capabilities": {
+      "in": [
+        "model/Machine.kt"
+      ],
+      "fields_left_out": {
+        "arm": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "ChainAudioSetting": {
+      "in": [
+        "model/Stations.kt"
+      ],
+      "fields_left_out": {
+        "subchannel": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "input": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "sbr": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "silence_after_s": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "tls_verify": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "chosen": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio"
+      }
+    },
+    "ChosenSource": {
+      "in": [
+        "model/Stations.kt"
+      ],
+      "fields_left_out": {
+        "subchannel": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "input": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "sbr": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "silence_after_s": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "tls_verify": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio"
+      }
+    },
+    "DabMultiplexView": {
+      "in": [
+        "model/DabNetwork.kt",
+        "model/Machine.kt",
+        "model/StationModel.kt"
+      ],
+      "fields_pending": {
+        "request_id": "A setting of the server that the phone does not offer to change yet",
+        "can_revert": "A setting of the server that the phone does not offer to change yet",
+        "takes_sources": "A setting of the server that the phone does not offer to change yet",
+        "sources_on": "A setting of the server that the phone does not offer to change yet"
+      }
+    },
+    "DabOutput": {
+      "in": [
+        "model/Outputs.kt",
+        "model/Reception.kt",
+        "model/Stations.kt"
+      ],
+      "fields_pending": {
+        "quality": "A reading of the server that the phone does not show yet",
+        "used_cu": "A reading of the server that the phone does not show yet"
+      }
+    },
+    "EncoderCapability": {
+      "in": [
+        "model/StationEncoders.kt"
+      ],
+      "fields_left_out": {
+        "default": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "codecs.sample_rates_hz": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "codecs.sbr": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "options.default": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail"
+      }
+    },
+    "Ensemble": {
+      "in": [
+        "model/Stations.kt"
+      ],
+      "fields_pending": {
+        "short_label": "A setting of the server that the phone does not offer to change yet",
+        "ecc": "A setting of the server that the phone does not offer to change yet"
+      }
+    },
+    "EwsView": {
+      "in": [
+        "model/Ews.kt"
+      ],
+      "fields_pending": {
+        "since": "A reading of the server that the phone does not show yet",
+        "max_minutes": "A reading of the server that the phone does not show yet"
+      }
+    },
+    "FmOutput": {
+      "in": [
+        "model/Stations.kt"
+      ],
+      "fields_pending": {
+        "frequency_hz": "A reading of the server that the phone does not show yet",
+        "quality": "A reading of the server that the phone does not show yet",
+        "deviation_peak_hz": "A reading of the server that the phone does not show yet"
+      }
+    },
+    "FmSnapshot": {
+      "in": [
+        "model/Analyzer.kt",
+        "model/Extras.kt",
+        "model/Stations.kt"
+      ],
+      "fields_pending": {
+        "quality": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "timestamp": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "input.source": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "input.level_left_dbfs": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "input.level_right_dbfs": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "input.peak_left_dbfs": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "input.peak_right_dbfs": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "input.silence": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "processing": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "mpx.pilot_frequency_hz": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "mpx.spectrum.step_hz": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "mpx.spectrum.level_db": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "rds.pty": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "rds.ta": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "rds.ms": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "rds.ct": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "rds.af_hz": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "rds.groups_per_second": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet",
+        "rds.block_error_rate": "Audio levels, processing and RDS detail of the FM analysis are not shown on the phone yet"
+      }
+    },
+    "HistoryExport": {
+      "in": [
+        "model/Analyzer.kt"
+      ],
+      "fields_left_out": {
+        "filename": "The phone draws the history; the CSV file is downloaded from the Studio",
+        "truncated": "The phone draws the history; the CSV file is downloaded from the Studio",
+        "csv": "The phone draws the history; the CSV file is downloaded from the Studio"
+      }
+    },
+    "HistorySeries": {
+      "in": [
+        "model/Records.kt",
+        "model/SystemPackages.kt"
+      ],
+      "fields_left_out": {
+        "thinned": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "Identity": {
+      "in": [
+        "model/StationModel.kt"
+      ]
+    },
+    "InputModuleView": {
+      "in": [
+        "model/Extras.kt"
+      ],
+      "fields_left_out": {
+        "serial": "Long identifiers used when a module is enrolled, which is done in the Studio",
+        "fingerprint": "Long identifiers used when a module is enrolled, which is done in the Studio"
+      }
+    },
+    "LevelCeiling": {
+      "in": [
+        "model/Safety.kt"
+      ]
+    },
+    "Levels": {
+      "in": [
+        "model/Stations.kt"
+      ],
+      "fields_pending": {
+        "hold_l": "A reading of the server that the phone does not show yet",
+        "hold_r": "A reading of the server that the phone does not show yet",
+        "clip_l": "A reading of the server that the phone does not show yet",
+        "clip_r": "A reading of the server that the phone does not show yet",
+        "silent": "A reading of the server that the phone does not show yet"
+      }
+    },
+    "LogLine": {
+      "in": [
+        "model/StationModel.kt"
+      ]
+    },
+    "MuteRequest": {
+      "in": [
+        "network/StationApi.kt"
+      ],
+      "fields_left_out": {
+        "requested_at": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "deadline": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "MuxLinks": {
+      "in": [
+        "model/Machine.kt"
+      ]
+    },
+    "NodeList": {
+      "in": [
+        "model/Records.kt"
+      ]
+    },
+    "NodeView": {
+      "in": [
+        "model/Records.kt"
+      ],
+      "fields_left_out": {
+        "fingerprint": "Long identifiers used when a node is enrolled, which is done in the Studio",
+        "answering": "Long identifiers used when a node is enrolled, which is done in the Studio"
+      }
+    },
+    "NoticeChannel": {
+      "in": [
+        "model/Safety.kt"
+      ]
+    },
+    "NotificationsView": {
+      "in": [
+        "model/Safety.kt"
+      ]
+    },
+    "Outputs": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_left_out": {
+        "origin": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "PairingCode": {
+      "in": [
+        "model/Machine.kt"
+      ]
+    },
+    "PairingView": {
+      "in": [
+        "model/Machine.kt"
+      ]
+    },
+    "PowerSlot": {
+      "in": [
+        "model/PowerTimetable.kt"
+      ]
+    },
+    "PowerTimetable": {
+      "in": [
+        "model/PowerTimetable.kt"
+      ],
+      "fields_pending": {
+        "override_level_db": "A reading of the server that the phone does not show yet",
+        "override_until": "A reading of the server that the phone does not show yet"
+      }
+    },
+    "PowerView": {
+      "in": [
+        "model/PowerTimetable.kt",
+        "model/StationModel.kt"
+      ],
+      "fields_pending": {
+        "configured_level_db": "A reading of the server that the phone does not show yet",
+        "target_level_db": "A reading of the server that the phone does not show yet",
+        "ramping": "A reading of the server that the phone does not show yet",
+        "on_air": "A reading of the server that the phone does not show yet",
+        "clock.now": "A reading of the server that the phone does not show yet",
+        "clock.synchronised": "A reading of the server that the phone does not show yet"
+      }
+    },
+    "Preflight": {
+      "in": [
+        "model/Records.kt"
+      ]
+    },
+    "ProgrammeChange": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_left_out": {
+        "at_utc": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "sources": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "ProgrammeFields": {
+      "in": [
+        "model/StationModel.kt"
+      ]
+    },
+    "ProgrammePreview": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_pending": {
+        "from_utc": "A reading of the server that the phone does not show yet",
+        "skipped": "A reading of the server that the phone does not show yet",
+        "truncated": "A reading of the server that the phone does not show yet"
+      }
+    },
+    "ProgrammeProblem": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_pending": {
+        "fields": "A reading of the server that the phone does not show yet"
+      }
+    },
+    "ProgrammeView": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_left_out": {
+        "now_utc": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "sources": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "override.since": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "QuantityCatalog": {
+      "in": [
+        "model/ServerConfig.kt"
+      ],
+      "fields_left_out": {
+        "catalog_version": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "quantities": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "QuantitySpec": {
+      "in": [
+        "model/Extras.kt",
+        "model/Records.kt"
+      ],
+      "fields_left_out": {
+        "names": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "decimals": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "values": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "instance.dimension": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "RdsFrame": {
+      "in": [
+        "model/Ews.kt"
+      ],
+      "fields_left_out": {
+        "seconds": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "repeats": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail"
+      }
+    },
+    "RdsMessage": {
+      "in": [
+        "model/Extras.kt"
+      ],
+      "fields_left_out": {
+        "text": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "also": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "seconds": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "count": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "every": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "from": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio"
+      }
+    },
+    "RdsSettings": {
+      "in": [
+        "model/Extras.kt",
+        "model/RdsDoc.kt"
+      ],
+      "fields_pending": {
+        "music": "A setting of the server that the phone does not offer to change yet",
+        "clock_time": "A setting of the server that the phone does not offer to change yet",
+        "follow_programme": "A setting of the server that the phone does not offer to change yet"
+      }
+    },
+    "RdsShown": {
+      "in": [
+        "model/RdsDoc.kt"
+      ],
+      "fields_left_out": {
+        "raw": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail"
+      }
+    },
+    "RdsSlot": {
+      "in": [
+        "model/PowerTimetable.kt"
+      ],
+      "fields_left_out": {
+        "preset": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio"
+      }
+    },
+    "RdsSource": {
+      "in": [
+        "model/Extras.kt",
+        "model/SystemPackages.kt"
+      ],
+      "fields_left_out": {
+        "url": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "topic": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "path": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "file": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "username": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "insecure": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "ps_template": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "rt_template": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "priority": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "refresh_s": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "max_age_s": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "fallback_ps": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "fallback_rt": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "blocked_words": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "replacements": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came",
+        "title_case": "A data source is written and tried in the Studio; the phone switches it and sends the rest back as it came"
+      }
+    },
+    "RdsSourceTest": {
+      "in": [
+        "model/Extras.kt"
+      ]
+    },
+    "RdsSourcesView": {
+      "in": [
+        "model/Extras.kt"
+      ],
+      "fields_left_out": {
+        "types": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "RdsTimed": {
+      "in": [
+        "model/PowerTimetable.kt"
+      ],
+      "fields_left_out": {
+        "target": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "text": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio"
+      }
+    },
+    "RdsTimetable": {
+      "in": [
+        "model/PowerTimetable.kt"
+      ],
+      "fields_left_out": {
+        "default_preset": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "override_preset": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "override_until": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio",
+        "change_pi": "Belongs to an editor that needs a keyboard and a wide screen; it is set up in the Studio"
+      }
+    },
+    "RdsView": {
+      "in": [
+        "model/Extras.kt",
+        "model/RdsDoc.kt",
+        "model/StationModel.kt"
+      ],
+      "fields_pending": {
+        "effective.ta": "A reading of the server that the phone does not show yet",
+        "effective.ta_source": "A reading of the server that the phone does not show yet",
+        "effective.altered": "A reading of the server that the phone does not show yet",
+        "effective.sourced": "A reading of the server that the phone does not show yet",
+        "encoder_settings": "A reading of the server that the phone does not show yet",
+        "unsupported": "A reading of the server that the phone does not show yet",
+        "clock.now": "A reading of the server that the phone does not show yet",
+        "clock.synchronised": "A reading of the server that the phone does not show yet",
+        "frequency_mhz": "A reading of the server that the phone does not show yet",
+        "active.preset": "A reading of the server that the phone does not show yet"
+      }
+    },
+    "Reading": {
+      "in": [
+        "model/Records.kt"
+      ],
+      "fields_left_out": {
+        "source_id": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "quality": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "sample_period_ms": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "age_ms": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "timestamp": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "sequence": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail"
+      }
+    },
+    "ReceptionView": {
+      "in": [
+        "model/Reception.kt"
+      ]
+    },
+    "ReferenceView": {
+      "in": [
+        "model/StationModel.kt"
+      ]
+    },
+    "SavedMultiplex": {
+      "in": [
+        "model/Extras.kt"
+      ]
+    },
+    "ServerEvent": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_left_out": {
+        "event_id": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "boot_id": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "payload": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "ServerInfo": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_left_out": {
+        "ecosystem": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "ServerSetting": {
+      "in": [
+        "model/ServerConfig.kt"
+      ],
+      "fields_left_out": {
+        "redacted": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "ServerSettingsView": {
+      "in": [
+        "model/ServerConfig.kt"
+      ]
+    },
+    "SettingError": {
+      "in": [
+        "network/ServerApi.kt"
+      ],
+      "fields_left_out": {
+        "setting": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "SettingSpec": {
+      "in": [
+        "model/Records.kt",
+        "model/ServerConfig.kt"
+      ],
+      "fields_left_out": {
+        "names": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "step": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "values": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "max_length": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "permission": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "apply": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "instance.dimension": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "Snapshot": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_left_out": {
+        "boot_id": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "telemetry": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "Station": {
+      "in": [
+        "model/Stations.kt"
+      ],
+      "fields_pending": {
+        "logo": "A setting of the server that the phone does not offer to change yet",
+        "capacity_units": "A setting of the server that the phone does not offer to change yet",
+        "mux_input": "A setting of the server that the phone does not offer to change yet"
+      }
+    },
+    "StationAlarm": {
+      "in": [
+        "model/Stations.kt"
+      ]
+    },
+    "StationFields": {
+      "in": [
+        "model/Stations.kt"
+      ],
+      "fields_pending": {
+        "tls_verify": "A setting of the server that the phone does not offer to change yet",
+        "short_label": "A setting of the server that the phone does not offer to change yet",
+        "url": "A setting of the server that the phone does not offer to change yet",
+        "backup_url": "A setting of the server that the phone does not offer to change yet",
+        "fallback_file": "A setting of the server that the phone does not offer to change yet",
+        "text": "A setting of the server that the phone does not offer to change yet",
+        "genre": "A setting of the server that the phone does not offer to change yet",
+        "loudness": "A setting of the server that the phone does not offer to change yet",
+        "logo_from_stream": "A setting of the server that the phone does not offer to change yet",
+        "sbr": "A setting of the server that the phone does not offer to change yet",
+        "protection": "A setting of the server that the phone does not offer to change yet"
+      }
+    },
+    "StationLevels": {
+      "in": [
+        "model/Stations.kt"
+      ],
+      "fields_pending": {
+        "preview": "A reading of the server that the phone does not show yet"
+      }
+    },
+    "StationLevelsView": {
+      "in": [
+        "model/SystemPackages.kt"
+      ]
+    },
+    "StationPreview": {
+      "in": [
+        "model/Stations.kt"
+      ],
+      "fields_pending": {
+        "url": "A reading of the server that the phone does not show yet",
+        "failed": "A reading of the server that the phone does not show yet",
+        "certificate_refused": "A reading of the server that the phone does not show yet",
+        "seconds_left": "A reading of the server that the phone does not show yet"
+      }
+    },
+    "StationsReport": {
+      "in": [
+        "model/Extras.kt",
+        "model/StationEncoders.kt",
+        "model/StationModel.kt",
+        "model/Stations.kt"
+      ],
+      "fields_pending": {
+        "levellers": "A setting of the server that the phone does not offer to change yet",
+        "loudness_target": "A setting of the server that the phone does not offer to change yet",
+        "files": "A setting of the server that the phone does not offer to change yet",
+        "languages": "A setting of the server that the phone does not offer to change yet",
+        "sbr_available": "A setting of the server that the phone does not offer to change yet",
+        "tls_switch": "A setting of the server that the phone does not offer to change yet",
+        "outputs": "A setting of the server that the phone does not offer to change yet",
+        "on_air_rf": "A setting of the server that the phone does not offer to change yet",
+        "ensemble.ecc": "A setting of the server that the phone does not offer to change yet",
+        "mode": "A setting of the server that the phone does not offer to change yet",
+        "preview": "A setting of the server that the phone does not offer to change yet",
+        "monitor": "A setting of the server that the phone does not offer to change yet",
+        "events.time": "A setting of the server that the phone does not offer to change yet"
+      }
+    },
+    "StationsView": {
+      "in": [
+        "model/Stations.kt"
+      ]
+    },
+    "StoredTimetable": {
+      "in": [
+        "model/StationModel.kt"
+      ]
+    },
+    "SupervisorService": {
+      "in": [
+        "model/Records.kt"
+      ],
+      "fields_pending": {
+        "service_usb": "A reading of the server that the phone does not show yet",
+        "front_leds": "A reading of the server that the phone does not show yet",
+        "fan_test": "A reading of the server that the phone does not show yet",
+        "fans_saved": "A reading of the server that the phone does not show yet"
+      }
+    },
+    "SystemInfo": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_left_out": {
+        "node": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "host_uptime_s": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "memory.process_bytes": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "load": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "data.persisted": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "data.save_failed": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+        "analyzer_service": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail"
+      }
+    },
+    "SystemPackagesView": {
+      "in": [
+        "model/SystemPackages.kt"
+      ],
+      "fields_left_out": {
+        "confirmation.expires_at": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "report.finished_at": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "report.log": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "SystemView": {
+      "in": [
+        "model/StationModel.kt"
+      ]
+    },
+    "Timetable": {
+      "in": [
+        "model/StationModel.kt"
+      ]
+    },
+    "Transaction": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_left_out": {
+        "boot_id": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "payload_digest": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "deadline": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "error_code": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "Transmitter": {
+      "in": [
+        "model/StationModel.kt"
+      ],
+      "fields_left_out": {
+        "tx_request": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "TxRequest": {
+      "in": [
+        "model/Air.kt"
+      ],
+      "fields_left_out": {
+        "requested_at": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "deadline": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "UpdateView": {
+      "in": [
+        "model/Extras.kt",
+        "network/ServerApi.kt"
+      ],
+      "fields_left_out": {
+        "max_bytes": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "quiet": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "confirmation.expires_at": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "plan.sha256": "Bookkeeping of the server; nothing a person does on the phone depends on it",
+        "plan.source": "Bookkeeping of the server; nothing a person does on the phone depends on it"
+      }
+    },
+    "UserList": {
+      "in": [
+        "model/SystemPackages.kt",
+        "network/ServerApi.kt"
+      ],
+      "fields_pending": {
+        "users": "Users are not managed from the phone yet"
+      }
+    }
+  },
+  "types_left_out": {
+    "BackupCheck": "The phone keeps and restores the backup file as it is; its contents are not shown field by field",
+    "DabChain": "Raw figure for engineering diagnosis; the phone shows the judged state and the Studio has the detail",
+    "RdsExtra": "The RDS document goes back to the server as it came; the long name, messages, presets and timetables are edited in the Studio"
+  },
+  "types_pending": {
+    "DabSnapshot": "What the analyzer decodes of a DAB multiplex is not shown on the phone yet",
+    "InputModuleList": "Input modules are not listed on the phone yet",
+    "SettingsCatalog": "The phone reads the settings of the server computer, not yet the catalog of the transmitter",
+    "SettingsView": "The history of settings and going back to an earlier one are not on the phone yet",
+    "StationOutputs": "The ETI and EDI destinations of the multiplex are not shown on the phone yet"
+  }
+}

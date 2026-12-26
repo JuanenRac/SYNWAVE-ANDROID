@@ -71,6 +71,8 @@ internal fun RdsPage(editors: EditorsController) {
         if (doc.onRt.isNotEmpty()) Text(doc.onRt)
         if (!doc.encoderConnected) Text(stringResource(R.string.rds_no_encoder), style = MaterialTheme.typography.bodySmall)
     }
+    TrafficCard(editors)
+    SourcesCard(editors)
     // the draft starts again when the server has a newer revision
     var draft by remember(doc.revision) { mutableStateOf(doc.settings.toString()) }
     var frequencies by remember(doc.revision) { mutableStateOf(frequencyText(doc.settings)) }
