@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Technologies | Kotlin, Jetpack Compose |
 | Cible | Téléphones et tablettes Android |
 | Licence | GPL-3.0-or-later |
-| Tests | 129 (`gradle test`) |
+| Tests | 147 (`gradle test`) |
 
 ## 📡 De quoi il s'agit
 
@@ -66,6 +66,8 @@ C'est un client de SYNWAVE-SERVER sans accès aux bus matériels. Les ordres cri
 Réglages de l'adresse du serveur par le réseau de l'équipement et par le Wi-Fi de l'écran mural, en HTTPS, ou en HTTP non chiffré seulement vers une adresse de réseau privé, avec un avertissement que rien n'est chiffré. Connexion avec utilisateur, mot de passe et code à usage unique (ou un jeton d'accès, en lecture seule), avec plusieurs serveurs enregistrés. Pages d'état, de programmation, d'alarmes, de réglages et du programme serveur ; le rôle décide de ce qui est proposé et chaque ordre est confirmé, dont la demande de coupure RF, l'effacement d'un défaut, le forçage manuel et un changement de configuration. Seule la page d'émission mène à émettre : armer puis émettre, deux ordres confirmés du rôle opérateur, sur un serveur où l'armement est activé (aujourd'hui avec un superviseur simulé uniquement) ; aucun d'eux n'est renvoyé de lui-même, et un bouton d'arrêt sans confirmation reste en vue. Un administrateur peut gérer les mises à jour et les sauvegardes, et la session peut être transmise à la montre. Huit langues et tests unitaires. Pas essayée sur un téléphone ni avec un serveur en marche. Les alarmes closes indiquent quand elles se sont terminées, et des avis sur le téléphone pour les nouvelles alarmes graves peuvent être activés tant que l'application est ouverte. Une page des stations DAB+ montre chaque station en streaming du serveur avec sa source, ses textes, ses vumètres et ses alarmes, et en joue une sur le téléphone tant que la page est ouverte ; les stations s'ajoutent et se modifient dans SYNWAVE-STUDIO.
 
 Elle montre aussi l'historique d'une mesure avec ses valeurs minimale et maximale et l'export CSV, un rapport mensuel, les vérifications avant l'antenne, la liste des nœuds et des vumètres. Un verrouillage facultatif par celui du téléphone (désactivé en usine) peut protéger l'ouverture de l'application et les ordres qui modifient quelque chose ; il ne retient jamais l'arrêt. Le téléphone permet aussi de régler le réseau d'un multiplex DAB et l'encodeur externe d'une station, chacun avec son interrupteur (désactivé en usine) et après confirmation. Sa vue de toutes les sorties active ou coupe les 8 sorties FM et les 4 DAB, simulées, après confirmation.
+
+Le RDS se modifie avec quatre profils d'édition, l'horaire du niveau de sortie comme une grille de la semaine et des dates, et la réception EDI a ses interrupteurs (désactivés d'origine). Les vumètres sont stéréo segmentés, alimentés par le flux rapide de niveaux du serveur, et le serveur peut être trouvé sur le réseau local ou réglé à partir du texte de son code d'appairage. Depuis le téléphone on choisit l'encodeur de chaque station et sa langue DAB, un administrateur modifie les réglages du serveur, et il y a des pages de synchronisation horaire et de réseau, le plafond de niveau, les canaux d'alarme et les valeurs FM. Tout changement depuis le téléphone qui est nouveau ici est désactivé d'origine. Il faut un SYNWAVE-SERVER avec ces routes.
 
 ## 📸 Captures d'écran
 

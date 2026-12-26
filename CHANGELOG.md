@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- README files and architecture page (eight languages) brought up to date with what is merged.
+
 ## [0.0.5] - Encoder and language of each station, server settings and FM figures
 
 - Screenshots of the README taken again in the emulator from the current application, with the pages On air, Alarms, More, Checks, Synchronisation and Network.
