@@ -6,6 +6,12 @@
 // History and monthly report, checks before going on air and nodes. These pages only read; simulated data is said.
 package es.electrohobby3d.synwave
 
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Alignment
+import es.electrohobby3d.synwave.model.Tone
+import es.electrohobby3d.synwave.model.fractionOf
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
@@ -105,7 +111,7 @@ fun HistoryPage(records: RecordsController, showReport: Boolean) {
     if (reading == null) {
         Text(stringResource(R.string.not_available))
     } else {
-        SettingsCard(stringResource(R.string.history_readings)) {
+        SettingsCard(stringResource(R.string.history_readings), pageIcon(Page.HISTORY)) {
             Box {
                 OutlinedButton(onClick = { open = true }) { Text(label(reading)) }
                 DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
@@ -143,9 +149,12 @@ fun HistoryPage(records: RecordsController, showReport: Boolean) {
     }
     val report = records.report
     if (showReport && report != null) {
-        SettingsCard(stringResource(R.string.report_title, report.month)) {
+        SettingsCard(stringResource(R.string.report_title, report.month), pageIcon(Page.HISTORY)) {
             if (report.simulated) Text(stringResource(R.string.simulated_mark), color = MaterialTheme.colorScheme.tertiary)
             if (!report.complete) Text(stringResource(R.string.report_incomplete), style = MaterialTheme.typography.bodySmall)
+            fractionOf(report.onAirHours, report.recordedHours)?.let { part ->
+                RingGauge(part, "${(part * 100).toInt()} %", stringResource(R.string.vis_on_air_share), Tone.IDLE, Modifier.fillMaxWidth())
+            }
             Text(stringResource(R.string.report_recorded, number(report.recordedHours)))
             Text(stringResource(R.string.report_on_air, number(report.onAirHours)))
             Text(stringResource(R.string.report_interruptions, report.interruptions?.toString() ?: "—"))
@@ -187,18 +196,33 @@ fun ChecksPage(records: RecordsController) {
     OutlinedButton(enabled = !records.busy, onClick = { records.refreshPreflight() }) { Text(stringResource(R.string.refresh)) }
     val preflight = records.preflight ?: return
     if (preflight.simulated) Text(stringResource(R.string.simulated_mark), color = MaterialTheme.colorScheme.tertiary)
-    Text(
-        stringResource(if (preflight.ready) R.string.checks_ready else R.string.checks_not_ready),
-        color = if (preflight.ready) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
-        style = MaterialTheme.typography.titleMedium,
-    )
+    val verdict = if (preflight.ready) Tone.GOOD else Tone.BAD
+    Raised(Modifier.fillMaxWidth(), tint = toneColour(verdict)) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            IconBadge(toneIcon(verdict), toneColour(verdict), 56.dp)
+            Text(
+                stringResource(if (preflight.ready) R.string.checks_ready else R.string.checks_not_ready),
+                style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f),
+            )
+        }
+    }
     listOf("transmitter" to R.string.checks_transmitter, "server" to R.string.checks_server).forEach { (group, title) ->
-        SettingsCard(stringResource(title)) {
+        SettingsCard(stringResource(title), pageIcon(Page.CHECKS)) {
             preflight.checks.filter { it.group == group }.forEach {
-                Text(
-                    checkName(it.id) + ": " + resultWords(it.result),
-                    color = if (it.result == CheckResult.BLOCK) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
-                )
+                val tone = when (it.result) {
+                    CheckResult.PASS -> Tone.GOOD
+                    CheckResult.WARNING -> Tone.WARN
+                    CheckResult.BLOCK -> Tone.BAD
+                    else -> Tone.IDLE
+                }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Icon(toneIcon(tone), contentDescription = null, tint = toneColour(tone), modifier = Modifier.size(20.dp))
+                    Text(
+                        checkName(it.id) + ": " + resultWords(it.result),
+                        color = if (it.result == CheckResult.BLOCK) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
             }
         }
     }
@@ -224,8 +248,17 @@ fun NodesPage(records: RecordsController) {
     if (found.simulated) Text(stringResource(R.string.simulated_mark), color = MaterialTheme.colorScheme.tertiary)
     if (found.nodes.isEmpty()) Text(stringResource(R.string.nodes_none))
     found.nodes.forEach { node ->
-        SettingsCard(node.id) {
-            Text(node.kind + " · " + nodeStatus(node.status))
+        SettingsCard(node.id, pageIcon(Page.NODES)) {
+            val tone = when (node.status) {
+                "online" -> Tone.GOOD
+                "discovered", "replaced" -> Tone.WARN
+                "silent", "fault", "conflict" -> Tone.BAD
+                else -> Tone.IDLE
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Icon(toneIcon(tone), contentDescription = null, tint = toneColour(tone), modifier = Modifier.size(20.dp))
+                Text(node.kind + " · " + nodeStatus(node.status), modifier = Modifier.weight(1f))
+            }
             node.firmware?.let { Text(stringResource(R.string.node_firmware, it)) }
             node.seenSecondsAgo?.let { Text(stringResource(R.string.node_seen, it)) }
         }

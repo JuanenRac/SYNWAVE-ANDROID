@@ -6,6 +6,8 @@
 // The pages behind the bar at the bottom: the list of the last one, updates, backup, help and about.
 package es.electrohobby3d.synwave
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Person
 import es.electrohobby3d.synwave.model.*
 import es.electrohobby3d.synwave.network.*
 import es.electrohobby3d.synwave.model.Feature
@@ -209,14 +211,14 @@ fun MorePage(account: AccountController, canRead: Boolean, theme: String, onThem
         if (Right.SEE_UPDATES in rights) add(Page.UPDATES)
         if (Right.BACKUP in rights) add(Page.BACKUP)
     }
-    OutlinedButton(onClick = onAccount, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.account)) }
+    MenuTile(Icons.Filled.Person, stringResource(R.string.account), Modifier.fillMaxWidth(), onAccount)
     listOf(
         R.string.group_monitoring to monitoring,
         R.string.group_station to stationPages,
         R.string.group_app to listOf(Page.APP, Page.HELP, Page.ABOUT),
     ).filter { it.second.isNotEmpty() }.forEach { (title, pages) ->
-        Text(stringResource(title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.fillMaxWidth())
-        pages.forEach { page -> OutlinedButton(onClick = { onOpen(page) }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(pageTitle(page))) } }
+        Heading(stringResource(title))
+        Pairs(pages) { page, place -> MenuTile(pageIcon(page), stringResource(pageTitle(page)), place) { onOpen(page) } }
     }
     ThemePicker(theme, onTheme)
 }

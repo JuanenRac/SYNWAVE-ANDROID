@@ -470,4 +470,8 @@
     <string name="ews_end">结束警报</string>
     <string name="ews_end_confirm">现在结束紧急警报吗？</string>
     <string name="feature_ews_end">结束紧急警报</string>
+    <string name="vis_tap_detail">点按方块可查看详情</string>
+    <string name="vis_since_open">自打开本页以来</string>
+    <string name="vis_memory_used">已用内存</string>
+    <string name="vis_on_air_share">播出时间</string>
 </resources>

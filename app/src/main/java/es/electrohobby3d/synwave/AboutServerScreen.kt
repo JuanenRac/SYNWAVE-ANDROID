@@ -22,7 +22,7 @@ internal fun AboutServer(console: ConsoleController, account: AccountController)
         console.refreshAbout()
         if (updates) account.refreshUpdates()
     }
-    SettingsCard(stringResource(R.string.about_server)) {
+    SettingsCard(stringResource(R.string.about_server), pageIcon(Page.SERVER)) {
         Text(stringResource(R.string.about_server_version, console.serverVersion ?: "-"))
         if (console.capabilities?.simulated == true) Text(stringResource(R.string.simulated_data))
         if (updates) account.updates?.programs?.forEach { program ->
@@ -30,7 +30,7 @@ internal fun AboutServer(console: ConsoleController, account: AccountController)
         }
     }
     console.capabilities?.let { present ->
-        SettingsCard(stringResource(R.string.about_services)) {
+        SettingsCard(stringResource(R.string.about_services), pageIcon(Page.NODES)) {
             if (present.services.isEmpty()) Text(stringResource(R.string.not_available))
             present.services.forEach { Text(it) }
             Text(stringResource(R.string.page_spectrum) + ": " + stringResource(if (present.analyzer) R.string.answer_yes else R.string.answer_no))
@@ -38,7 +38,7 @@ internal fun AboutServer(console: ConsoleController, account: AccountController)
         }
     }
     console.links?.services?.takeIf { it.isNotEmpty() }?.let { units ->
-        SettingsCard(stringResource(R.string.about_computer)) {
+        SettingsCard(stringResource(R.string.about_computer), pageIcon(Page.SYSTEM)) {
             units.forEach {
                 val state = stringResource(
                     when (it.state) {
@@ -51,7 +51,7 @@ internal fun AboutServer(console: ConsoleController, account: AccountController)
             }
         }
     }
-    SettingsCard(stringResource(R.string.about_source)) {
+    SettingsCard(stringResource(R.string.about_source), pageIcon(Page.ABOUT)) {
         SOURCES.forEach { Text("https://github.com/JuanenRac/$it") }
     }
 }

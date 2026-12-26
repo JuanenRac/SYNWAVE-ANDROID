@@ -6,6 +6,14 @@
 // The figures of an FM signal drawn as bars with their zones.
 package es.electrohobby3d.synwave
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
+import es.electrohobby3d.synwave.model.Tone
 import es.electrohobby3d.synwave.model.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,9 +40,10 @@ private val OVER = Color(0xFFD13438)
 internal fun FigureBar(name: String, value: Double?, unit: String, scale: FigureScale, decimals: Int = 1) {
     val words = name + ": " + if (value == null) stringResource(R.string.not_available) else String.format(Locale.getDefault(), "%.${decimals}f %s", value, unit)
     Text(words, modifier = Modifier.fillMaxWidth())
-    val track = MaterialTheme.colorScheme.surfaceVariant
+    val track = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
     val mark = MaterialTheme.colorScheme.onSurface
-    Canvas(Modifier.fillMaxWidth().height(10.dp).semantics { contentDescription = words }) {
+    val shown by animateFloatAsState(if (value == null) 0f else scale.fill(value), tween(400), label = "figure")
+    Canvas(Modifier.fillMaxWidth().height(12.dp).clip(RoundedCornerShape(6.dp)).semantics { contentDescription = words }) {
         drawRect(track)
         if (value != null) {
             val colour = when (scale.zone(value)) {
@@ -42,7 +51,7 @@ internal fun FigureBar(name: String, value: Double?, unit: String, scale: Figure
                 1 -> NEAR
                 else -> NORMAL
             }
-            drawRect(colour, size = Size(size.width * scale.fill(value), size.height))
+            drawRect(colour, size = Size(size.width * shown, size.height))
         }
         val x = size.width * scale.fill(scale.red)
         drawLine(mark, Offset(x, 0f), Offset(x, size.height), 2f)
@@ -53,10 +62,28 @@ internal fun FigureBar(name: String, value: Double?, unit: String, scale: Figure
 @Composable
 internal fun FmBars(fm: FmChannel, live: Boolean) {
     fun kilo(hz: String?): Double? = hz?.toDoubleOrNull()?.takeIf { live }?.div(1_000.0)
+    val deviation = kilo(fm.deviationPeakHz)
+    val power = fm.mpxPowerDbr?.toDoubleOrNull()?.takeIf { live }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+        FigureRing(stringResource(R.string.fm_deviation), deviation, "kHz", DEVIATION_SCALE)
+        FigureRing(stringResource(R.string.fm_mpx_power), power, "dBr", MPX_SCALE)
+    }
     FigureBar(stringResource(R.string.fm_deviation), kilo(fm.deviationPeakHz), "kHz", DEVIATION_SCALE)
     FigureBar(stringResource(R.string.fm_pilot), kilo(fm.pilotDeviationHz), "kHz", PILOT_SCALE, 2)
     FigureBar("RDS", kilo(fm.rdsDeviationHz), "kHz", RDS_SCALE, 2)
     FigureBar(stringResource(R.string.fm_mpx_power), fm.mpxPowerDbr?.toDoubleOrNull()?.takeIf { live }, "dBr", MPX_SCALE)
+}
+
+@Composable
+private fun FigureRing(name: String, value: Double?, unit: String, scale: FigureScale) {
+    val tone = when {
+        value == null -> Tone.IDLE
+        scale.zone(value) == 2 -> Tone.BAD
+        scale.zone(value) == 1 -> Tone.WARN
+        else -> Tone.GOOD
+    }
+    val words = if (value == null) "—" else String.format(Locale.getDefault(), "%.1f %s", value, unit)
+    RingGauge(value?.let { scale.fill(it) }, words, name, tone)
 }
 
 /** What the analyzer hears on the air. Reception only. */

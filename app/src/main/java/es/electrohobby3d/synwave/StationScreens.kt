@@ -6,6 +6,37 @@
 // Status, programme, alarms, settings and system. Every state is told in words.
 package es.electrohobby3d.synwave
 
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.FactCheck
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Hub
+import androidx.compose.material.icons.automirrored.filled.Label
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material.icons.filled.Radio
+import androidx.compose.material.icons.filled.SettingsInputAntenna
+import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.Subtitles
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
+import androidx.compose.material.icons.filled.MonitorHeart
+import es.electrohobby3d.synwave.model.Tone
+import es.electrohobby3d.synwave.model.healthTone
+import es.electrohobby3d.synwave.model.rfTone
+import es.electrohobby3d.synwave.model.severityTone
+import es.electrohobby3d.synwave.model.transmitterTone
+import es.electrohobby3d.synwave.model.fractionOf
 import es.electrohobby3d.synwave.model.*
 import es.electrohobby3d.synwave.network.*
 import android.Manifest
@@ -118,20 +149,70 @@ private val CODES = mapOf(
 @Composable
 internal fun said(group: String, code: String): String = CODES[group]?.get(code)?.let { stringResource(it) } ?: code
 
+/** A name and what it says: side by side while it is short, one under the other when it is long. */
 @Composable
 internal fun Line(label: Int, value: String) {
-    Text(stringResource(label) + ": " + value, modifier = Modifier.fillMaxWidth())
+    Line(stringResource(label), value)
+}
+
+@Composable
+internal fun Line(name: String, value: String) {
+    val whole = Modifier.fillMaxWidth().semantics(mergeDescendants = true) { }.padding(vertical = 2.dp)
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    if (value.length <= SHORT_VALUE) {
+        Row(whole, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text(name, color = muted, modifier = Modifier.weight(1f))
+            Text(value, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.End, modifier = Modifier.weight(1f))
+        }
+    } else {
+        Column(whole) {
+            Text(name, color = muted)
+            Text(value, fontWeight = FontWeight.SemiBold)
+        }
+    }
+}
+
+private const val SHORT_VALUE = 22
+
+/** The icon of a section, by its title; a title with none of its own takes a plain mark. */
+private fun headingIcon(label: Int): ImageVector = when (label) {
+    R.string.section_audio -> Icons.Filled.MusicNote
+    R.string.section_dab -> Icons.Filled.Radio
+    R.string.section_rds -> Icons.Filled.Subtitles
+    R.string.active_alarms -> Icons.Filled.NotificationsActive
+    R.string.closed_alarms, R.string.recent_events -> Icons.Filled.History
+    R.string.telemetry -> Icons.Filled.Speed
+    R.string.next_change, R.string.preview_week, R.string.weekly_grid, R.string.one_off_events -> Icons.Filled.CalendarMonth
+    R.string.current_settings, R.string.new_change, R.string.defaults -> Icons.Filled.Tune
+    R.string.server_program, R.string.server_log -> Icons.Filled.Dns
+    R.string.audit_log -> Icons.AutoMirrored.Filled.FactCheck
+    R.string.stations_ensemble -> Icons.Filled.Hub
+    R.string.air_destination, R.string.air_summary, R.string.override_title -> Icons.Filled.SettingsInputAntenna
+    R.string.analyzer_fm_title, R.string.analyzer_markers, R.string.analyzer_signals, R.string.analyzer_tuning -> Icons.Filled.GraphicEq
+    else -> Icons.AutoMirrored.Filled.Label
 }
 
 @Composable
 internal fun Heading(label: Int) {
-    Heading(stringResource(label))
+    HeadingRow(headingIcon(label), stringResource(label))
 }
 
 @Composable
 internal fun Heading(label: String) {
-    HorizontalDivider()
-    Text(label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.fillMaxWidth())
+    HeadingRow(Icons.AutoMirrored.Filled.Label, label)
+}
+
+@Composable
+private fun HeadingRow(icon: ImageVector, label: String) {
+    Row(
+        Modifier.fillMaxWidth().padding(top = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        IconBadge(icon, size = 32.dp)
+        Text(label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+    }
+    HorizontalDivider(color = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
 }
 
 @Composable
@@ -193,12 +274,22 @@ private fun StatusBody(station: StationController, fresh: Boolean) {
     val state = station.station ?: return
     var asking by remember { mutableStateOf(false) }
     var renewing by remember { mutableStateOf(false) }
-    Line(R.string.health, said("health", if (fresh) state.health else "UNKNOWN"))
     // The canonical state is the one to show; an older server only has the other.
     val words = if (state.canonical.isEmpty()) said("tx", state.state) else said("cst", state.canonical)
-    Line(R.string.tx_state, if (fresh) words else "—")
-    Line(R.string.rf_condition, said("rf", if (fresh) state.rfCondition else "UNKNOWN"))
-    Line(R.string.mute_request_title, muteWords(if (fresh) state.mute else Mute.UNKNOWN))
+    val canonical = state.canonical.ifEmpty { state.state }
+    val navigate = LocalNavigate.current
+    val mute = if (fresh) state.mute else Mute.UNKNOWN
+    Pairs(
+        listOf(
+            Tile(Icons.Filled.MonitorHeart, stringResource(R.string.health), said("health", if (fresh) state.health else "UNKNOWN"),
+                if (fresh) healthTone(state.health) else Tone.IDLE, Page.SYSTEM),
+            Tile(Icons.Filled.Bolt, stringResource(R.string.tx_state), if (fresh) words else "—",
+                if (fresh) transmitterTone(canonical) else Tone.IDLE, Page.BROADCAST),
+            Tile(Icons.Filled.SettingsInputAntenna, stringResource(R.string.rf_condition), said("rf", if (fresh) state.rfCondition else "UNKNOWN"),
+                if (fresh) rfTone(state.rfCondition) else Tone.IDLE, Page.BROADCAST),
+            Tile(Icons.AutoMirrored.Filled.VolumeOff, stringResource(R.string.mute_request_title), muteWords(mute), muteTone(mute), Page.BROADCAST),
+        ),
+    ) { tile, place -> StateTile(tile.icon, tile.label, tile.value, tile.tone, place) { navigate(tile.page) } }
     if (fresh) {
         state.reference?.let { Line(R.string.reference, it) }
         state.localOnly?.let { Line(R.string.local_only, said("lock", it)) }
@@ -229,7 +320,24 @@ private fun StatusBody(station: StationController, fresh: Boolean) {
     Heading(R.string.active_alarms)
     val active = station.alarms.filter { it.active }
     if (active.isEmpty()) Text(stringResource(R.string.no_alarms))
-    active.forEach { Text("${said("sev", it.severity)}: ${it.code}", modifier = Modifier.fillMaxWidth()) }
+    active.forEach { alarm ->
+        val tone = severityTone(alarm.severity)
+        Raised(Modifier.fillMaxWidth(), tint = toneColour(tone), onClick = { navigate(Page.ALARMS) }) {
+            Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                IconBadge(toneIcon(tone), toneColour(tone))
+                Text("${said("sev", alarm.severity)}: ${alarm.code}", modifier = Modifier.weight(1f))
+            }
+        }
+    }
+}
+
+private class Tile(val icon: ImageVector, val label: String, val value: String, val tone: Tone, val page: Page)
+
+private fun muteTone(mute: Mute): Tone = when (mute) {
+    Mute.CONFIRMED -> Tone.GOOD
+    Mute.REQUESTED, Mute.NO_REPORT, Mute.NO_TOKEN -> Tone.WARN
+    Mute.UNCONFIRMED, Mute.REFUSED -> Tone.BAD
+    Mute.UNKNOWN -> Tone.IDLE
 }
 
 @Composable
@@ -423,7 +531,7 @@ private fun NoticeSwitch() {
 @Composable
 private fun EwsCard(station: StationController, ews: Ews, free: Boolean) {
     var ending by remember { mutableStateOf(false) }
-    SettingsCard(stringResource(R.string.ews_title)) {
+    SettingsCard(stringResource(R.string.ews_title), pageIcon(Page.NOTICES)) {
         if (ews.simulated) Text(stringResource(R.string.simulated_data))
         when {
             ews.active -> {
@@ -454,13 +562,19 @@ private fun AlarmsBody(station: StationController, fresh: Boolean) {
     var clearing by remember { mutableStateOf<Alarm?>(null) }
     val free = fresh && !station.busy
     NoticeSwitch()
+    AlarmCounts(station.alarms.filter { it.active }.map { severityTone(it.severity) })
     listOf(true to R.string.active_alarms, false to R.string.closed_alarms).forEach { (active, title) ->
         Heading(title)
         val list = station.alarms.filter { it.active == active }
         if (list.isEmpty()) Text(stringResource(R.string.no_alarms))
         list.forEach { alarm ->
-            Column(modifier = Modifier.fillMaxWidth()) {
-                Text("${said("sev", alarm.severity)}: ${alarm.code}")
+            val tone = if (alarm.active) severityTone(alarm.severity) else Tone.IDLE
+            Raised(Modifier.fillMaxWidth(), tint = toneColour(tone).takeIf { alarm.active }) {
+            Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    IconBadge(toneIcon(tone), toneColour(tone))
+                    Text("${said("sev", alarm.severity)}: ${alarm.code}", fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                }
                 Text(stringResource(R.string.since, alarm.startedAt))
                 if (!alarm.active && alarm.updatedAt.isNotEmpty()) Text(stringResource(R.string.closed_at, alarm.updatedAt))
                 if (alarm.latched) Text(stringResource(R.string.latched))
@@ -473,6 +587,7 @@ private fun AlarmsBody(station: StationController, fresh: Boolean) {
                         OutlinedButton(enabled = free, onClick = { clearing = alarm }) { Text(stringResource(R.string.clear_fault)) }
                     }
                 }
+            }
             }
         }
     }
@@ -489,7 +604,28 @@ private fun AlarmsBody(station: StationController, fresh: Boolean) {
         }, { clearing = null })
     }
     Heading(R.string.recent_events)
-    station.events.forEach { Text("${it.time} ${said("sev", it.severity)} ${it.type}", modifier = Modifier.fillMaxWidth()) }
+    station.events.forEach { event ->
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            val tone = severityTone(event.severity)
+            Icon(toneIcon(tone), contentDescription = null, tint = toneColour(tone), modifier = Modifier.size(20.dp))
+            Text("${event.time} ${said("sev", event.severity)} ${event.type}", modifier = Modifier.weight(1f))
+        }
+    }
+}
+
+/** How many alarms are active of each weight. */
+@Composable
+private fun AlarmCounts(tones: List<Tone>) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        listOf(
+            Tone.BAD to (said("sev", "CRITICAL") + " · " + said("sev", "ERROR")),
+            Tone.WARN to said("sev", "WARNING"),
+            Tone.IDLE to said("sev", "INFO"),
+        ).forEach { (tone, words) ->
+            val count = tones.count { it == tone }
+            StateTile(toneIcon(tone), words, count.toString(), if (count == 0) Tone.IDLE else tone, Modifier.weight(1f))
+        }
+    }
 }
 
 @Composable
@@ -558,6 +694,10 @@ private fun SystemBody(station: StationController, fresh: Boolean) {
         Text(stringResource(R.string.about_version, info.version))
         Line(R.string.platform, info.platform)
         Line(R.string.uptime, "${info.uptimeSeconds / 86_400} d ${info.uptimeSeconds / 3600 % 24} h ${info.uptimeSeconds / 60 % 60} min")
+        fractionOf((info.totalMemory - info.freeMemory).toDouble(), info.totalMemory.toDouble())?.let { used ->
+            val percent = (used * 100).toInt()
+            RingGauge(used, "$percent %", stringResource(R.string.vis_memory_used), if (percent >= 90) Tone.WARN else Tone.IDLE, Modifier.fillMaxWidth())
+        }
         Line(R.string.free_memory, "${info.freeMemory shr 20} / ${info.totalMemory shr 20} MiB")
         info.freeDisk?.let { Line(R.string.free_disk, "${it shr 20} MiB") }
         info.mqttConnected?.let { Line(R.string.mqtt, stringResource(if (it) R.string.connected else R.string.not_connected)) }

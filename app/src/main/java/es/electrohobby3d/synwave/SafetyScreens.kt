@@ -35,7 +35,7 @@ internal fun CeilingCard(console: ConsoleController) {
     RemoteNotice(console)
     var typed by remember { mutableStateOf("") }
     var asking by remember { mutableStateOf<Pair<Double?, Double>?>(null) }
-    SettingsCard(stringResource(R.string.ceiling_title)) {
+    SettingsCard(stringResource(R.string.ceiling_title), pageIcon(Page.POWER)) {
         Text(stringResource(R.string.ceiling_intro), style = MaterialTheme.typography.bodySmall)
         Text(ceiling.level?.let { "$it dBm" } ?: stringResource(R.string.ceiling_none), style = MaterialTheme.typography.headlineSmall)
         if (ceiling.setBy.isNotEmpty()) Text(ceiling.setBy + " " + ceiling.setAt)
@@ -68,7 +68,7 @@ internal fun LimitCard(editors: EditorsController, doc: PowerDoc) {
     if (!featureOn(Feature.CEILING_EDIT) || !editors.may(LEVEL_CEILING)) return
     var typed by remember(doc.revision) { mutableStateOf(doc.limitDb?.toString().orEmpty()) }
     var asking by remember { mutableStateOf(false) }
-    SettingsCard(stringResource(R.string.limit_title)) {
+    SettingsCard(stringResource(R.string.limit_title), pageIcon(Page.SERVER_CONFIG)) {
         PlainField(typed, { typed = it.take(6) }, stringResource(R.string.limit_new))
         Button(enabled = !editors.busy && limitBody(doc.revision, typed) != null, onClick = { asking = true }) {
             Text(stringResource(R.string.save))

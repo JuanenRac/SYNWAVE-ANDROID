@@ -470,4 +470,8 @@
     <string name="ews_end">Warnung beenden</string>
     <string name="ews_end_confirm">Die Notfallwarnung jetzt beenden?</string>
     <string name="feature_ews_end">Notfallwarnung beenden</string>
+    <string name="vis_tap_detail">Block antippen, um Details zu sehen</string>
+    <string name="vis_since_open">seit dem Öffnen dieser Seite</string>
+    <string name="vis_memory_used">Belegter Speicher</string>
+    <string name="vis_on_air_share">Sendezeit</string>
 </resources>

@@ -84,7 +84,7 @@ internal fun FindServerCard(onFound: (address: String, fingerprint: String) -> U
     var code by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(false) }
     var refused by remember { mutableStateOf(false) }
-    SettingsCard(stringResource(R.string.find_title)) {
+    SettingsCard(stringResource(R.string.find_title), pageIcon(Page.NETWORK)) {
         fun search() {
             busy = true
             scope.launch {

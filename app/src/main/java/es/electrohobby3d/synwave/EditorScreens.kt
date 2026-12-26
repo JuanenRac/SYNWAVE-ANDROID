@@ -66,7 +66,7 @@ internal fun RdsPage(editors: EditorsController) {
         OutlinedButton(onClick = { editors.refreshRds() }) { Text(stringResource(R.string.refresh)) }
         return
     }
-    SettingsCard(stringResource(R.string.rds_on_air)) {
+    SettingsCard(stringResource(R.string.rds_on_air), pageIcon(Page.BROADCAST)) {
         Text(doc.onPs.ifEmpty { "-" }, style = MaterialTheme.typography.headlineSmall)
         if (doc.onRt.isNotEmpty()) Text(doc.onRt)
         if (!doc.encoderConnected) Text(stringResource(R.string.rds_no_encoder), style = MaterialTheme.typography.bodySmall)
@@ -90,7 +90,7 @@ internal fun RdsPage(editors: EditorsController) {
     fun whole(name: String, label: Int) =
         PlainField(now.optString(name), { typed -> typed.filter(Char::isDigit).take(3).toIntOrNull()?.let { set(name, it) } }, stringResource(label))
 
-    SettingsCard(stringResource(R.string.rds_data)) {
+    SettingsCard(stringResource(R.string.rds_data), pageIcon(Page.RDS)) {
         flag("enabled", R.string.rds_enabled)
         words("pi", R.string.rds_pi, 4)
         words("ps", R.string.rds_ps, 8)
@@ -102,7 +102,7 @@ internal fun RdsPage(editors: EditorsController) {
     }
     val profile = editors.profile
     if (profile.shows(RdsProfile.INTERMEDIATE) && now.has("ps_mode")) {
-        SettingsCard(stringResource(R.string.rds_name)) {
+        SettingsCard(stringResource(R.string.rds_name), pageIcon(Page.RDS)) {
             Chips {
                 listOf("static", "frames", "scroll", "words", "blocks").forEach {
                     FilterChip(selected = now.optString("ps_mode") == it, enabled = may, onClick = { set("ps_mode", it) }, label = { Text(said("ps_mode", it)) })
@@ -114,7 +114,7 @@ internal fun RdsPage(editors: EditorsController) {
         }
     }
     if (profile.shows(RdsProfile.ADVANCED)) {
-        SettingsCard(stringResource(R.string.rds_advanced)) {
+        SettingsCard(stringResource(R.string.rds_advanced), pageIcon(Page.SERVER_CONFIG)) {
             PlainField(frequencies, { typed ->
                 frequencies = typed
                 frequenciesOf(typed)?.let { set("af", org.json.JSONArray(it)) }
@@ -185,14 +185,14 @@ internal fun PowerPage(editors: EditorsController) {
     var plan by remember(doc.revision) { mutableStateOf(doc.plan) }
     var fallback by remember(doc.revision) { mutableStateOf(doc.plan.defaultDb?.toString().orEmpty()) }
     val may = editors.may(CONFIGURE)
-    SettingsCard(stringResource(R.string.power_now)) {
+    SettingsCard(stringResource(R.string.power_now), pageIcon(Page.POWER)) {
         Text(db(doc.inForceDb), style = MaterialTheme.typography.headlineSmall)
         Text(said("power_reason", doc.reason))
         doc.limitDb?.let { Text(stringResource(R.string.power_limit, db(it))) }
         if (doc.simulated) Text(stringResource(R.string.simulated_data))
     }
     LimitCard(editors, doc)
-    SettingsCard(stringResource(R.string.power_grid)) {
+    SettingsCard(stringResource(R.string.power_grid), pageIcon(Page.PROGRAMME)) {
         SwitchRow(stringResource(R.string.power_enabled), "", plan.enabled, may) { plan = plan.copy(enabled = it) }
         PlainField(fallback, { typed ->
             fallback = typed.take(6)
@@ -206,7 +206,7 @@ internal fun PowerPage(editors: EditorsController) {
         fun keep(next: List<LevelSlot>) {
             plan = if (dated) plan.copy(dates = next) else plan.copy(week = next)
         }
-        SettingsCard(stringResource(if (dated) R.string.power_dates else R.string.power_week)) {
+        SettingsCard(stringResource(if (dated) R.string.power_dates else R.string.power_week), pageIcon(Page.PROGRAMME)) {
             slots.forEachIndexed { index, slot ->
                 // the key keeps the typed text of one slot from showing in another once one is removed
                 androidx.compose.runtime.key(dated, index, slots.size) {
@@ -251,7 +251,7 @@ internal fun ReceptionPage(editors: EditorsController) {
         return
     }
     val may = rx.control && !editors.busy && (editors.may(CONFIGURE) || editors.may(ADMINISTER)) && featureOn(Feature.RECEPTION_SWITCHES)
-    SettingsCard(stringResource(R.string.page_reception)) {
+    SettingsCard(stringResource(R.string.page_reception), pageIcon(Page.RECEPTION)) {
         Text(said("rx_status", rx.status.ifEmpty { "waiting" }))
         if (rx.ensemble.isNotEmpty()) Text(rx.ensemble, style = MaterialTheme.typography.titleMedium)
         if (!featureOn(Feature.RECEPTION_SWITCHES)) Text(stringResource(R.string.changes_off), style = MaterialTheme.typography.bodySmall)
@@ -260,7 +260,7 @@ internal fun ReceptionPage(editors: EditorsController) {
         SwitchRow(stringResource(R.string.rx_labels), "", rx.readLabels, may) { editors.switchReception(receptionSwitch("read_labels", it)) }
         SwitchRow(stringResource(R.string.rx_pcm), "", rx.pcm, may) { editors.switchReception(receptionSwitch("format", if (it) "pcm" else "coded")) }
     }
-    if (rx.services.isNotEmpty()) SettingsCard(stringResource(R.string.dab_services)) {
+    if (rx.services.isNotEmpty()) SettingsCard(stringResource(R.string.dab_services), pageIcon(Page.STATIONS)) {
         rx.services.forEach { service ->
             SwitchRow(service.label.ifEmpty { service.sid }, listOf(service.what, service.problem).filter { it.isNotEmpty() }.joinToString(" · "),
                 service.selected, may) { editors.switchReception(receptionSwitch("send", it, service.sid)) }

@@ -42,4 +42,6 @@ It also shows the history of a reading with its lowest and highest values and CS
 
 RDS is edited with four editor profiles, the output level timetable as a grid of the week and of dates, and the EDI reception has its switches (off as shipped). The level meters are segmented stereo meters fed by the fast level stream of the server, and the server can be found on the local network or set from the text of its pairing code. The encoder of each streaming station and its DAB language are chosen from the phone, an administrator edits the settings of the server, and there are pages for time synchronisation and the network, the level ceiling, the alarm channels and FM figures. Every change from the phone that is new here is off as shipped. It needs a SYNWAVE-SERVER with these routes.
 
+The screens share a few drawn parts (`Visuals.kt`, with the pure rules in `model/Visual.kt`): the main menu of large buttons, state cards, the path of the signal whose blocks open their detail, ring gauges and small charts of the values read while a page is open. A state is never told by colour alone, and without a reading a gauge is empty and a block is idle.
+
 ![Architecture](../images/architecture.svg)

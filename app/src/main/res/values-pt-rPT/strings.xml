@@ -470,4 +470,8 @@
     <string name="ews_end">Terminar o aviso</string>
     <string name="ews_end_confirm">Terminar agora o aviso de emergência?</string>
     <string name="feature_ews_end">Terminar o aviso de emergência</string>
+    <string name="vis_tap_detail">Toque num bloco para ver o detalhe</string>
+    <string name="vis_since_open">desde que esta página foi aberta</string>
+    <string name="vis_memory_used">Memória em uso</string>
+    <string name="vis_on_air_share">Tempo no ar</string>
 </resources>
