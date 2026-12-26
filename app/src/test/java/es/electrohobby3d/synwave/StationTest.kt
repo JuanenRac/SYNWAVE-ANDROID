@@ -270,4 +270,22 @@ class StationTest {
         assertNull(controller.station)
         assertNull(controller.me)
     }
+
+    @Test
+    fun theEmergencyWarningIsReadAndOnlyEnded() {
+        val view = ewsOf(JSONObject("""{"enabled":true,"active":true,"until":"2030-01-01T00:30:00Z","actor":"panel","text":"WARNING","audio":false,"rds":false,"broadcast":null,"simulated":true}"""))
+        assertTrue(view.active && view.simulated)
+        assertFalse(view.rds || view.broadcastFailed)
+        assertEquals("panel", view.actor)
+        val command = endEwsCommand()
+        assertEquals("ews.stop", command.action)
+        assertEquals("/api/v1/ews", command.route)
+        assertTrue(command.parameters!!.getBoolean("confirm"))
+        val api = FakeApi()
+        val controller = controller(api)
+        controller.refresh(Data.ALARMS)
+        assertTrue("/api/v1/ews" in api.asked)
+        controller.endEws()
+        assertTrue(api.sent.isEmpty())
+    }
 }

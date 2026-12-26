@@ -107,6 +107,9 @@ class StationController(
 
     var alarms by mutableStateOf<List<Alarm>>(emptyList())
         private set
+    /** The emergency warning; null with a server that has none. */
+    var ews by mutableStateOf<Ews?>(null)
+        private set
     var events by mutableStateOf<List<Event>>(emptyList())
         private set
     /** False until the alarms of the current server have been read. */
@@ -188,6 +191,7 @@ class StationController(
         watching = false
         watchingAir = false
         events = emptyList()
+        ews = null
         programme = null
         preview = emptyList()
         timetable = null
@@ -552,6 +556,7 @@ class StationController(
                 get(at, mine, "/api/v1/programme/preview?days=7") { preview = previewOf(it.data) }
             }
             Data.ALARMS -> {
+                getOffered(at, mine, "/api/v1/ews") { ews = ewsOf(it.data) }
                 var boot = ""
                 get(at, mine, "/api/v1/alarms") {
                     keepAlarms(it)
@@ -736,6 +741,11 @@ class StationController(
     /** The order of a person, once confirmed. The server refuses it while a DAB channel is enabled. */
     fun renewHoldover() {
         if (station?.referenceLost == true) order(renewHoldoverCommand(), ARM, Data.STATION)
+    }
+
+    /** Ends the warning that is on; there is no way to launch one from here. */
+    fun endEws() {
+        if (ews?.active == true) order(endEwsCommand(), PROGRAMME, Data.ALARMS)
     }
 
     fun acknowledge(alarm: Alarm) {

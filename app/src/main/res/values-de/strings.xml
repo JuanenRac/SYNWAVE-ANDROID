@@ -461,4 +461,13 @@
     <string name="outputs_note">8 UKW-Sender und 4 DAB-Multiplexe. Simulation: nichts wird scharfgeschaltet oder gesendet.</string>
     <string name="outputs_confirm">Ausgang %1$s ändern? Nur die Konfiguration ändert sich.</string>
     <string name="feature_outputs">Übersicht aller Ausgänge</string>
+    <string name="ews_title">UKW-Notfallwarnung</string>
+    <string name="ews_active">Aktiv bis %1$s, ausgelöst von %2$s</string>
+    <string name="ews_idle">Keine Warnung aktiv. Sie wird am Bedienfeld des Geräts ausgelöst.</string>
+    <string name="ews_off">Die Warnung ist auf dem Server ausgeschaltet.</string>
+    <string name="ews_no_rds">RDS ist aus: Die Warnung hat keine UKW-Signalisierung.</string>
+    <string name="ews_order_failed">Der Befehl an das Sendeprogramm konnte nicht geschrieben werden.</string>
+    <string name="ews_end">Warnung beenden</string>
+    <string name="ews_end_confirm">Die Notfallwarnung jetzt beenden?</string>
+    <string name="feature_ews_end">Notfallwarnung beenden</string>
 </resources>

@@ -463,4 +463,13 @@
     <string name="outputs_note">8 FM stations and 4 DAB multiplexes. Simulation: nothing is armed or transmitted.</string>
     <string name="outputs_confirm">Change the output %1$s? Only the configuration changes.</string>
     <string name="feature_outputs">Overview of all outputs</string>
+    <string name="ews_title">FM emergency warning</string>
+    <string name="ews_active">On until %1$s, launched by %2$s</string>
+    <string name="ews_idle">No warning is on. It is launched from the panel of the unit.</string>
+    <string name="ews_off">The warning is switched off on the server.</string>
+    <string name="ews_no_rds">RDS is off: the warning has no FM signalling.</string>
+    <string name="ews_order_failed">The order to the broadcast program could not be written.</string>
+    <string name="ews_end">End the warning</string>
+    <string name="ews_end_confirm">End the emergency warning now?</string>
+    <string name="feature_ews_end">End the emergency warning</string>
 </resources>

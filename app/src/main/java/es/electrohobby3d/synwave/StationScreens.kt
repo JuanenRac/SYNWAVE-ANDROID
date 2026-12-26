@@ -421,7 +421,35 @@ private fun NoticeSwitch() {
 }
 
 @Composable
+private fun EwsCard(station: StationController, ews: Ews, free: Boolean) {
+    var ending by remember { mutableStateOf(false) }
+    SettingsCard(stringResource(R.string.ews_title)) {
+        if (ews.simulated) Text(stringResource(R.string.simulated_data))
+        when {
+            ews.active -> {
+                Text(stringResource(R.string.ews_active, ews.until, ews.actor), color = MaterialTheme.colorScheme.error)
+                Text(ews.text)
+                if (!ews.rds) Text(stringResource(R.string.ews_no_rds), color = MaterialTheme.colorScheme.error)
+                if (ews.broadcastFailed) Text(stringResource(R.string.ews_order_failed), color = MaterialTheme.colorScheme.error)
+                if (station.may(PROGRAMME) && featureOn(Feature.EWS_END)) {
+                    Button(enabled = free, onClick = { ending = true }) { Text(stringResource(R.string.ews_end)) }
+                }
+            }
+            ews.enabled -> Text(stringResource(R.string.ews_idle))
+            else -> Text(stringResource(R.string.ews_off))
+        }
+    }
+    if (ending) {
+        Confirm(stringResource(R.string.ews_end_confirm), {
+            ending = false
+            station.endEws()
+        }, { ending = false })
+    }
+}
+
+@Composable
 private fun AlarmsBody(station: StationController, fresh: Boolean) {
+    if (featureOn(Feature.EWS)) station.ews?.let { EwsCard(station, it, fresh && !station.busy) }
     var acknowledging by remember { mutableStateOf<Alarm?>(null) }
     var clearing by remember { mutableStateOf<Alarm?>(null) }
     val free = fresh && !station.busy
