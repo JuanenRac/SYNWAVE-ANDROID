@@ -117,4 +117,19 @@
     <string name="cfg_g_updates">Aggiornamenti</string>
     <string name="cfg_g_notices">Avvisi</string>
     <string name="cfg_g_system">Sistema</string>
+    <string name="sys_title">Pacchetti di sistema</string>
+    <string name="sys_note">Aggiorna i pacchetti Debian dell\'unità: prima li elenca e poi aggiorna esattamente quell\'elenco, con il trasmettitore silenziato e disarmato. Non riavvia mai la macchina da solo.</string>
+    <string name="sys_check">Cerca pacchetti</string>
+    <string name="sys_upgrade">Aggiorna questi pacchetti</string>
+    <string name="sys_upgrade_confirm">Conferma l\'aggiornamento</string>
+    <string name="sys_none">Tutto è aggiornato.</string>
+    <string name="sys_count">%1$d pacchetti da aggiornare</string>
+    <string name="sys_ask">Aggiornare %1$d pacchetti dell\'unità? I servizi possono riavviarsi e interrompere il programma. Non si trasmette nulla.</string>
+    <string name="sys_reboot">È in attesa un riavvio della macchina.</string>
+    <string name="sys_blocked">Il server rifiuta questo aggiornamento: sarebbe una nuova versione del sistema.</string>
+    <string name="sys_failed">Non riuscito: %1$s</string>
+    <string name="sys_unavailable">La macchina non può farlo.</string>
+    <string name="sys_off_server">Disattivato nelle impostazioni del server.</string>
+    <string name="sys_not_quiet">Silenzia e disarma prima il trasmettitore.</string>
+    <string name="feature_system_packages">Aggiornare i pacchetti di sistema</string>
 </resources>

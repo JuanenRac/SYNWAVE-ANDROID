@@ -117,4 +117,19 @@
     <string name="cfg_g_updates">Atualizações</string>
     <string name="cfg_g_notices">Avisos</string>
     <string name="cfg_g_system">Sistema</string>
+    <string name="sys_title">Pacotes do sistema</string>
+    <string name="sys_note">Atualiza os pacotes Debian da unidade: primeiro lista-os e depois atualiza exatamente essa lista, com o emissor silenciado e desarmado. Nunca reinicia a máquina sozinho.</string>
+    <string name="sys_check">Procurar pacotes</string>
+    <string name="sys_upgrade">Atualizar estes pacotes</string>
+    <string name="sys_upgrade_confirm">Confirmar a atualização</string>
+    <string name="sys_none">Está tudo atualizado.</string>
+    <string name="sys_count">%1$d pacotes para atualizar</string>
+    <string name="sys_ask">Atualizar %1$d pacotes da unidade? Os serviços podem reiniciar e interromper o programa. Nada é emitido.</string>
+    <string name="sys_reboot">Há um reinício da máquina pendente.</string>
+    <string name="sys_blocked">O servidor recusa esta atualização: seria uma versão nova do sistema.</string>
+    <string name="sys_failed">Falhou: %1$s</string>
+    <string name="sys_unavailable">A máquina não consegue fazê-lo.</string>
+    <string name="sys_off_server">Desligado nas definições do servidor.</string>
+    <string name="sys_not_quiet">Silencie e desarme primeiro o emissor.</string>
+    <string name="feature_system_packages">Atualizar os pacotes do sistema</string>
 </resources>

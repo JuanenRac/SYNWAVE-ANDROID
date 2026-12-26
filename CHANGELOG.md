@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- Packages of the operating system (Debian) from the phone, administrator only and off as shipped: list what would change and upgrade exactly that list, confirmed twice, only with the transmitter muted and disarmed. Eight languages and unit tests. Needs a SYNWAVE-SERVER with `/api/admin/update/system` switched on (`SYNWAVE_UPDATE_SYSTEM`). Not tried on a phone.
 - The alarms page shows the FM emergency warning of the server and can end it after a confirmation (ending is switched off as shipped; the warning is launched from the panel of the unit, never from the phone). Eight languages. Needs a SYNWAVE-SERVER with `/api/v1/ews`. Not tried on a phone.
 - README files and architecture page (eight languages) brought up to date with what is merged.
 

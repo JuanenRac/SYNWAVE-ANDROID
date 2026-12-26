@@ -117,4 +117,19 @@
     <string name="cfg_g_updates">更新</string>
     <string name="cfg_g_notices">通知</string>
     <string name="cfg_g_system">システム</string>
+    <string name="sys_title">システムパッケージ</string>
+    <string name="sys_note">ユニットの Debian パッケージを更新します。最初に一覧を作り、送信機をミュートして解除した状態で、その一覧どおりに更新します。本体が自動で再起動することはありません。</string>
+    <string name="sys_check">パッケージを確認</string>
+    <string name="sys_upgrade">これらのパッケージを更新</string>
+    <string name="sys_upgrade_confirm">更新を確定</string>
+    <string name="sys_none">すべて最新です。</string>
+    <string name="sys_count">更新するパッケージ: %1$d</string>
+    <string name="sys_ask">ユニットのパッケージを %1$d 個更新しますか？ サービスが再起動して番組が中断することがあります。送信はしません。</string>
+    <string name="sys_reboot">本体の再起動が必要です。</string>
+    <string name="sys_blocked">サーバーはこの更新を拒否します。システムの新しいリリースになるためです。</string>
+    <string name="sys_failed">失敗しました: %1$s</string>
+    <string name="sys_unavailable">この本体では実行できません。</string>
+    <string name="sys_off_server">サーバー設定で無効になっています。</string>
+    <string name="sys_not_quiet">先に送信機をミュートして解除してください。</string>
+    <string name="feature_system_packages">システムパッケージを更新する</string>
 </resources>

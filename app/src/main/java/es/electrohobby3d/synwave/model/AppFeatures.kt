@@ -25,6 +25,7 @@ enum class Feature(val shipped: Boolean = true, val changes: Boolean = false) {
     CEILING_EDIT(shipped = false, changes = true),
     NOTICE_TEST(shipped = false, changes = true),
     EWS_END(shipped = false, changes = true),
+    SYSTEM_PACKAGES(shipped = false, changes = true),
 }
 
 class AppFeatures(private val store: KeyValueStore) {

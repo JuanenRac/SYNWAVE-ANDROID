@@ -117,4 +117,19 @@
     <string name="cfg_g_updates">Updates</string>
     <string name="cfg_g_notices">Notices</string>
     <string name="cfg_g_system">System</string>
+    <string name="sys_title">Packages of the system</string>
+    <string name="sys_note">Updates the Debian packages of the unit: it lists them first and upgrades exactly that list, with the transmitter muted and disarmed. It never restarts the machine by itself.</string>
+    <string name="sys_check">Search for packages</string>
+    <string name="sys_upgrade">Upgrade these packages</string>
+    <string name="sys_upgrade_confirm">Confirm the upgrade</string>
+    <string name="sys_none">Everything is up to date.</string>
+    <string name="sys_count">%1$d packages to upgrade</string>
+    <string name="sys_ask">Upgrade %1$d packages of the unit? Its services may restart and interrupt the programme. Nothing is transmitted.</string>
+    <string name="sys_reboot">A restart of the machine is waiting.</string>
+    <string name="sys_blocked">The server refuses this upgrade: it would be a new release of the system.</string>
+    <string name="sys_failed">It failed: %1$s</string>
+    <string name="sys_unavailable">The machine cannot do this.</string>
+    <string name="sys_off_server">Switched off in the server settings.</string>
+    <string name="sys_not_quiet">Mute and disarm the transmitter first.</string>
+    <string name="feature_system_packages">Upgrade the system packages</string>
 </resources>
