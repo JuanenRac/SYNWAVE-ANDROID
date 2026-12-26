@@ -32,6 +32,7 @@ internal fun simulatedShown(
     editors: EditorsController,
     console: ConsoleController,
     equipment: EquipmentController,
+    mux: MuxController,
 ): Boolean =
     station.station?.simulated == true ||
         station.readings.any { it.simulated } ||
@@ -53,7 +54,8 @@ internal fun simulatedShown(
         console.ceiling?.simulated == true ||
         equipment.continuity?.let { it.enabled && it.simulated } == true ||
         equipment.blackBox?.captures?.any { it.simulated } == true ||
-        editors.rds?.rds2?.let { it.on && it.simulated } == true
+        editors.rds?.rds2?.let { it.on && it.simulated } == true ||
+        mux.supervision?.simulated == true
 
 @Composable
 internal fun SimulatedMark() {

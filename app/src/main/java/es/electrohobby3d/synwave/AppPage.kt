@@ -30,6 +30,8 @@ private fun featureName(feature: Feature): Int = when (feature) {
     Feature.RECORDER -> R.string.page_recorder
     Feature.ROLES -> R.string.page_roles
     Feature.RDS2 -> R.string.rds2_title
+    Feature.MUX -> R.string.page_mux
+    Feature.MUX_CONTROL -> R.string.feature_mux_control
     Feature.RECORDER_MARK -> R.string.feature_recorder_mark
     Feature.BLACKBOX_KEEP -> R.string.feature_blackbox_keep
     Feature.LIVE_METERS -> R.string.feature_live_meters

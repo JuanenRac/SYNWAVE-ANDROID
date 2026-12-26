@@ -159,7 +159,7 @@ internal fun AnalyzerVerdicts(analyzer: AnalyzerController) {
             delay(VERDICTS_MS)
         }
     }
-    analyzer.mask?.let { mask ->
+    if (unitHas("dab")) analyzer.mask?.let { mask ->
         val state = mask.exceeded?.let { if (it) "exceeded" else "ok" } ?: "unknown"
         Panel(stringResource(R.string.check_dab_mask), pageIcon(Page.SPECTRUM), checkTone(state)) {
             Line(R.string.checks_rf_state, stringResource(checkState(state)))
@@ -177,7 +177,7 @@ internal fun AnalyzerVerdicts(analyzer: AnalyzerController) {
             }
         }
     }
-    analyzer.history?.let { history ->
+    if (unitHas("fm")) analyzer.history?.let { history ->
         Panel(stringResource(R.string.checks_fm_history), pageIcon(Page.HISTORY)) {
             Line(R.string.checks_fm_covered, history.coveredS?.let { clockText(it) } ?: "-")
             Line(R.string.chain_peak, figure(history.peakHz?.div(1000), "kHz"))

@@ -48,7 +48,7 @@ private fun Plain(text: String) {
 }
 
 @Composable
-private fun sourceWords(code: String): String = when (code) {
+internal fun sourceWords(code: String): String = when (code) {
     "main" -> stringResource(R.string.st_main)
     "backup" -> stringResource(R.string.st_backup)
     "file" -> stringResource(R.string.st_file)
@@ -59,7 +59,7 @@ private fun sourceWords(code: String): String = when (code) {
 }
 
 @Composable
-private fun alarmWords(code: String): String = when (code) {
+internal fun alarmWords(code: String): String = when (code) {
     "SILENCE" -> stringResource(R.string.sta_silence)
     "BACKUP" -> stringResource(R.string.sta_backup)
     "FILE" -> stringResource(R.string.sta_file)

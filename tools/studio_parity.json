@@ -28,7 +28,8 @@
     "rf": "Placeholder in Studio: it has nothing to show yet"
   },
   "areas_pending": {
-    "security": "The application signs in, reads the audit log and shows what each role may do; users, the permissions of the roles, password and second factor are still managed in the Studio"
+    "security": "The application signs in, reads the audit log and shows what each role may do; users, the permissions of the roles, password and second factor are still managed in the Studio",
+    "grid": "The weekly schedule grid is not on the phone yet"
   },
   "routes_built": {
     "/api/admin/update/install": "\"$UPDATE/$action\"",
@@ -38,7 +39,8 @@
     "/api/admin/update/{}": "The two orders of an update, install and rollback, built from the name of the action",
     "/api/pairing/{}": "What a phone does to pair itself; the Studio is on the other side of the pairing",
     "/api/v1/reports/monthly": "The monthly report is shared from the phone",
-    "/api/v1/transmitter": "The orders of the transmitter, stop among them, which the Studio sends through its own client"
+    "/api/v1/transmitter": "The orders of the transmitter, stop among them, which the Studio sends through its own client",
+    "/api/multiplex/control": "Remote control of the multiplexer, offered by the server; the Studio has no page for it yet"
   },
   "routes_left_out": {
     "/api/admin/backup/restore": "Restoring replaces the whole server and is done at the Studio, next to the equipment",
@@ -79,7 +81,10 @@
     "/api/v1/input-modules/{}/authorize": "Input modules are authorised in the Studio; not done on the phone yet",
     "/api/v1/input-modules/{}/revoke": "Input modules are revoked in the Studio; not done on the phone yet",
     "/api/v1/settings/catalog": "The catalog of transmitter settings is not read yet",
-    "/api/v1/settings/rollback": "Going back to earlier settings is not done yet"
+    "/api/v1/settings/rollback": "Going back to earlier settings is not done yet",
+    "/api/grid": "The weekly schedule grid is not on the phone yet",
+    "/api/grid/import": "The weekly schedule grid is not on the phone yet",
+    "/api/grid/preview": "The weekly schedule grid is not on the phone yet"
   },
   "types": {
     "Account": {
@@ -946,6 +951,11 @@
       "in": [
         "model/Equipment.kt"
       ]
+    },
+    "EquipmentView": {
+      "in": [
+        "model/UnitProfile.kt"
+      ]
     }
   },
   "types_left_out": {
@@ -958,6 +968,16 @@
     "InputModuleList": "Input modules are not listed on the phone yet",
     "SettingsCatalog": "The phone reads the settings of the server computer, not yet the catalog of the transmitter",
     "SettingsView": "The history of settings and going back to an earlier one are not on the phone yet",
-    "StationOutputs": "The ETI and EDI destinations of the multiplex are not shown on the phone yet"
+    "StationOutputs": "The ETI and EDI destinations of the multiplex are not shown on the phone yet",
+    "GridChanges": "The weekly schedule grid is not on the phone yet",
+    "GridData": "The weekly schedule grid is not on the phone yet",
+    "GridEntry": "The weekly schedule grid is not on the phone yet",
+    "GridEvent": "The weekly schedule grid is not on the phone yet",
+    "GridHoliday": "The weekly schedule grid is not on the phone yet",
+    "GridPreview": "The weekly schedule grid is not on the phone yet",
+    "GridProposal": "The weekly schedule grid is not on the phone yet",
+    "GridResolved": "The weekly schedule grid is not on the phone yet",
+    "GridSlot": "The weekly schedule grid is not on the phone yet",
+    "GridView": "The weekly schedule grid is not on the phone yet"
   }
 }

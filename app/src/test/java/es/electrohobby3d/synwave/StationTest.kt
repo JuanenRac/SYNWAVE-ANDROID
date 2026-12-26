@@ -83,9 +83,10 @@ class StationTest {
         val editors = EditorsController(api, { it.run() })
         val console = ConsoleController(api, { it.run() })
         val equipment = EquipmentController(api, { it.run() })
+        val mux = MuxController(api, { it.run() })
         val empty = StationController(api, { it.run() }, { now }, {})
-        assertFalse(simulatedShown(empty, analyzer, records, editors, console, equipment))
-        assertTrue(simulatedShown(controller(api), analyzer, records, editors, console, equipment))
+        assertFalse(simulatedShown(empty, analyzer, records, editors, console, equipment, mux))
+        assertTrue(simulatedShown(controller(api), analyzer, records, editors, console, equipment, mux))
     }
 
     @Test

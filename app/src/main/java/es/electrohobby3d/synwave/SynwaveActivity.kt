@@ -86,6 +86,7 @@ private var sharedRecords: RecordsController? = null
 private var sharedEditors: EditorsController? = null
 private var sharedConsole: ConsoleController? = null
 private var sharedEquipment: EquipmentController? = null
+private var sharedMux: MuxController? = null
 private var sharedLevels: LevelStream? = null
 
 /** The lock of the phone: the rules of the run, the screen over everything and the phone's question of this activity. */
@@ -95,6 +96,9 @@ private var appLocked by mutableStateOf(false)
 
 /** The splash is shown once for each start of the application. */
 private var splashShown = false
+
+/** How often the profile of the unit is read again. */
+private const val PROFILE_PERIOD_MS = 10_000L
 
 /** The pages on the bar at the bottom. */
 private val TABS = setOf(Page.STATUS, Page.BROADCAST, Page.STATIONS, Page.PROGRAMME, Page.ALARMS, Page.MORE)
@@ -132,6 +136,12 @@ private fun equipmentControllerOf(context: Context): EquipmentController =
     sharedEquipment ?: EquipmentController(StationApi(httpOf(context)), Executors.newSingleThreadExecutor()).also {
         it.allows = AppFeatures(PreferencesStore(context.applicationContext.getSharedPreferences("app_choices", Context.MODE_PRIVATE)))::on
         sharedEquipment = it
+    }
+
+private fun muxControllerOf(context: Context): MuxController =
+    sharedMux ?: MuxController(StationApi(httpOf(context)), Executors.newSingleThreadExecutor()).also {
+        it.allows = AppFeatures(PreferencesStore(context.applicationContext.getSharedPreferences("app_choices", Context.MODE_PRIVATE)))::on
+        sharedMux = it
     }
 
 private fun levelsOf(context: Context): LevelStream =
@@ -206,7 +216,8 @@ class SynwaveActivity : ComponentActivity() {
             var browsing by rememberSaveable { mutableStateOf(false) }
             var splash by remember { mutableStateOf(!splashShown) }
             MaterialTheme(colorScheme = theme.colorScheme()) {
-                CompositionLocalProvider(LocalLockGate provides gate, LocalFeatures provides features) {
+                val equipment = equipmentControllerOf(this@SynwaveActivity)
+                CompositionLocalProvider(LocalLockGate provides gate, LocalFeatures provides features, LocalUnit provides equipment.profile) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     LaunchedEffect(Unit) {
                         while (true) {
@@ -220,6 +231,17 @@ class SynwaveActivity : ComponentActivity() {
                     val access = accessOf(account.session, SessionToken.value, places.firstOrNull { it.network == last?.name } ?: places.firstOrNull())
                     val notify = AlarmNoticeSetting.on
                     SideEffect { station.use(access) }
+                    // The profile of the unit, read again now and then: the factory may change it while the page is open.
+                    val reads = account.session?.role != AUDITOR
+                    LaunchedEffect(access, reads) {
+                        while (reads) {
+                            equipment.use(access)
+                            equipment.refreshProfile()
+                            delay(PROFILE_PERIOD_MS)
+                        }
+                    }
+                    val unit = equipment.profile
+                    LaunchedEffect(page, unit) { if (!pageShown(unit, page)) page = Page.STATUS }
                     val levels = levelsOf(this@SynwaveActivity)
                     SideEffect { levels.use(access) }
                     // The pages of the station read the transmitter themselves; anywhere else it is read for the stop button.
@@ -294,6 +316,7 @@ class SynwaveActivity : ComponentActivity() {
     private fun Shell(page: Page, onPage: (Page) -> Unit, view: LinkView, canRead: Boolean, access: Access?, theme: String, onTheme: (String) -> Unit, onSignIn: () -> Unit) {
         var profile by rememberSaveable { mutableStateOf(false) }
         val auditor = account.session?.role == AUDITOR
+        val unit = LocalUnit.current
         val sections = listOf(
             Section(Page.STATUS, R.string.page_status, Icons.Filled.Home),
             Section(Page.BROADCAST, R.string.page_broadcast, Icons.Filled.SettingsInputAntenna),
@@ -302,7 +325,7 @@ class SynwaveActivity : ComponentActivity() {
             Section(Page.ALARMS, R.string.page_alarms, Icons.Filled.Notifications),
             Section(Page.MORE, R.string.more, Icons.Filled.Menu),
             // An auditor has only the audit, which is on the system page.
-        ).filter { it.page == Page.STATUS || it.page == Page.MORE || (canRead && !auditor) }
+        ).filter { it.page == Page.STATUS || it.page == Page.MORE || (canRead && !auditor) }.filter { pageShown(unit, it.page) }
         val below = page !in TABS
         BackHandler(enabled = below || page != Page.STATUS) { onPage(if (below) Page.MORE else Page.STATUS) }
         if (profile) {
@@ -328,7 +351,7 @@ class SynwaveActivity : ComponentActivity() {
                         }
                     }
                     val context = this@SynwaveActivity
-                    if (simulatedShown(station, analyzerControllerOf(context), recordsControllerOf(context), editorsControllerOf(context), consoleControllerOf(context), equipmentControllerOf(context))) {
+                    if (simulatedShown(station, analyzerControllerOf(context), recordsControllerOf(context), editorsControllerOf(context), consoleControllerOf(context), equipmentControllerOf(context), muxControllerOf(context))) {
                         SimulatedMark()
                     }
                     IconButton(onClick = { profile = true }) { Icon(Icons.Filled.Person, contentDescription = stringResource(R.string.account)) }
@@ -384,7 +407,7 @@ class SynwaveActivity : ComponentActivity() {
                                     addAll(listOf(Page.BROADCAST, Page.STATIONS, Page.PROGRAMME, Page.ALARMS, Page.SPECTRUM))
                                     if (featureOn(Feature.HISTORY) || featureOn(Feature.REPORT)) add(Page.HISTORY)
                                 }
-                                quick.chunked(3).forEach { row ->
+                                quick.filter { pageShown(unit, it) }.chunked(3).forEach { row ->
                                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         row.forEach { to -> MenuTile(pageIcon(to), stringResource(pageTitle(to)), Modifier.weight(1f)) { onPage(to) } }
                                         repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
@@ -421,6 +444,11 @@ class SynwaveActivity : ComponentActivity() {
                             }
                         }
                         Page.SYNC -> SyncPage(station)
+                        Page.MUX -> {
+                            val mux = muxControllerOf(this@SynwaveActivity)
+                            SideEffect { mux.use(access) }
+                            MuxPage(mux)
+                        }
                         Page.CONTINUITY, Page.RECORDER, Page.ROLES -> {
                             val equipment = equipmentControllerOf(this@SynwaveActivity)
                             SideEffect { equipment.use(access) }
@@ -441,6 +469,7 @@ class SynwaveActivity : ComponentActivity() {
                         }
                         Page.ABOUT -> {
                             AboutPage()
+                            UnitCard()
                             if (canRead && !auditor) {
                                 val console = consoleControllerOf(this@SynwaveActivity)
                                 SideEffect { console.use(access) }

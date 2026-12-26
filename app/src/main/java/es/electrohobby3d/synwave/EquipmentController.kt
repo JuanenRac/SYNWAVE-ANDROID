@@ -23,6 +23,9 @@ class EquipmentController(api: StationApi, work: Executor, private val now: () -
     /** The switches of this phone; a change that is off is not sent. */
     var allows: (Feature) -> Boolean = { false }
 
+    /** What the factory fixed the unit for; null while unknown, and then everything is shown. */
+    var profile by mutableStateOf<UnitProfile?>(null)
+        private set
     var continuity by mutableStateOf<Continuity?>(null)
         private set
     var recorder by mutableStateOf<Recorder?>(null)
@@ -47,6 +50,7 @@ class EquipmentController(api: StationApi, work: Executor, private val now: () -
         private set
 
     override fun forget() {
+        profile = null
         continuity = null
         recorder = null
         blackBox = null
@@ -54,6 +58,9 @@ class EquipmentController(api: StationApi, work: Executor, private val now: () -
         marks = emptyList()
         roles = null
     }
+
+    /** What was read stays when a later reading fails. */
+    fun refreshProfile() = read("/api/v1/equipment", quiet = true) { profile = unitProfileOf(it.data) }
 
     fun refreshContinuity() = read("/api/continuity", lost = { continuity = null }) { continuity = continuityOf(it.data) }
 

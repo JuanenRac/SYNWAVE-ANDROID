@@ -45,6 +45,7 @@ import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.CellTower
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.DeviceHub
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Error
 import androidx.compose.material.icons.filled.GraphicEq
@@ -152,6 +153,7 @@ internal fun pageIcon(page: Page): ImageVector = when (page) {
     Page.CONTINUITY -> Icons.Filled.Restore
     Page.RECORDER -> Icons.Filled.FiberManualRecord
     Page.ROLES -> Icons.Filled.AdminPanelSettings
+    Page.MUX -> Icons.Filled.DeviceHub
 }
 
 /** A card with a thin border and a faint wash of its tint. */

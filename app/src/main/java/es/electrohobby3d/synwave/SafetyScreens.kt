@@ -6,6 +6,20 @@
 // The ceiling of the output level and the channels that tell of alarms.
 package es.electrohobby3d.synwave
 
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Send
+import androidx.compose.material.icons.filled.Webhook
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
 import es.electrohobby3d.synwave.model.*
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -81,6 +95,14 @@ internal fun LimitCard(editors: EditorsController, doc: PowerDoc) {
     }
 }
 
+private fun channelIcon(id: String): ImageVector = when (id) {
+    "email" -> Icons.Filled.Email
+    "telegram" -> Icons.Filled.Send
+    "webhook" -> Icons.Filled.Webhook
+    "syslog" -> Icons.Filled.Dns
+    else -> Icons.Filled.NotificationsActive
+}
+
 private fun channelName(id: String): String = when (id) {
     "webhook" -> "Webhook"
     "syslog" -> "Syslog"
@@ -107,8 +129,15 @@ internal fun NoticesPage(console: ConsoleController) {
         if (notices.escalateMinutes > 0) stringResource(R.string.notices_escalate, notices.escalateMinutes)
         else stringResource(R.string.notices_no_escalation),
     )
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        val on = notices.channels.count { it.enabled }
+        val failing = notices.channels.count { it.enabled && it.failing }
+        StateTile(Icons.Filled.NotificationsActive, stringResource(R.string.notices_on), "$on / ${notices.channels.size}",
+            if (on > 0) Tone.GOOD else Tone.IDLE, Modifier.weight(1f))
+        StateTile(toneIcon(Tone.BAD), stringResource(R.string.notices_failing), failing.toString(), if (failing > 0) Tone.BAD else Tone.IDLE, Modifier.weight(1f))
+    }
     notices.channels.forEach { channel ->
-        SettingsCard(channelName(channel.id)) {
+        SettingsCard(channelName(channel.id), channelIcon(channel.id)) {
             val state = when {
                 !channel.enabled -> R.string.link_off
                 channel.failing -> R.string.notices_failing

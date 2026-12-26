@@ -243,6 +243,17 @@ fun NodesPage(records: RecordsController) {
     OutlinedButton(enabled = !records.busy, onClick = { records.refreshNodes() }) { Text(stringResource(R.string.refresh)) }
     val found = records.nodes ?: return
     if (found.nodes.isEmpty()) Text(stringResource(R.string.nodes_none))
+    if (found.nodes.isNotEmpty()) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(
+                Triple(Tone.GOOD, R.string.node_online, found.nodes.count { it.status == "online" }),
+                Triple(Tone.WARN, R.string.node_discovered, found.nodes.count { it.status == "discovered" || it.status == "replaced" }),
+                Triple(Tone.BAD, R.string.node_fault, found.nodes.count { it.status == "silent" || it.status == "fault" || it.status == "conflict" }),
+            ).forEach { (tone, words, count) ->
+                StateTile(toneIcon(tone), stringResource(words), count.toString(), if (count == 0) Tone.IDLE else tone, Modifier.weight(1f))
+            }
+        }
+    }
     found.nodes.forEach { node ->
         SettingsCard(node.id, pageIcon(Page.NODES)) {
             val tone = when (node.status) {
