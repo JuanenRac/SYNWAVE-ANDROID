@@ -47,13 +47,6 @@ private fun yesNo(value: Boolean?): String = stringResource(
     },
 )
 
-/** The quality and, when it is not a real reading, the word that says so. */
-@Composable
-private fun marks(quality: String, simulated: Boolean): String {
-    val word = said("quality", quality)
-    return if (simulated) word + ", " + stringResource(R.string.simulated_mark) else word
-}
-
 @Composable
 private fun Item(name: String, value: String) {
     Line(name, value)
@@ -93,7 +86,7 @@ fun LiveReadings(station: StationController, fresh: Boolean) {
                 else -> shown(reading.value, reading.unit)
             }
             val label = name(reading.metric) + (reading.instance?.let { " ($it)" } ?: "")
-            Plain("$label: $value [${marks(shownQuality(reading.quality, readingsFresh), reading.simulated)}]")
+            Plain("$label: $value [${said("quality", shownQuality(reading.quality, readingsFresh))}]")
             if (round > 0 && quantity?.type != "flag" && quantity?.type != "enum") {
                 Sparkline(trail.of("${reading.metric}#${reading.instance.orEmpty()}"), label + ": " + stringResource(R.string.vis_since_open))
             }
@@ -102,7 +95,7 @@ fun LiveReadings(station: StationController, fresh: Boolean) {
 
     station.fm.forEach { fm ->
         Heading(stringResource(R.string.fm_channel, fm.channel))
-        Plain(marks(shownQuality(fm.quality, fresh && station.fmFresh()), fm.simulated))
+        Plain(said("quality", shownQuality(fm.quality, fresh && station.fmFresh())))
         val here = fresh && station.fmFresh()
         SignalPath(
             listOf(
@@ -152,7 +145,7 @@ fun LiveReadings(station: StationController, fresh: Boolean) {
 
     station.dab.forEach { dab ->
         Heading(stringResource(R.string.dab_channel, dab.channel))
-        Plain(marks(shownQuality(dab.quality, fresh && station.dabFresh()), dab.simulated))
+        Plain(said("quality", shownQuality(dab.quality, fresh && station.dabFresh())))
         Item(R.string.dab_block, shown(dab.block))
         Item(R.string.frequency, shown(dab.frequencyHz?.let(::megahertz)))
         Item(R.string.on_air, yesNo(dab.onAir))

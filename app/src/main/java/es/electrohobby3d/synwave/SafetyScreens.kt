@@ -39,7 +39,6 @@ internal fun CeilingCard(console: ConsoleController) {
         Text(stringResource(R.string.ceiling_intro), style = MaterialTheme.typography.bodySmall)
         Text(ceiling.level?.let { "$it dBm" } ?: stringResource(R.string.ceiling_none), style = MaterialTheme.typography.headlineSmall)
         if (ceiling.setBy.isNotEmpty()) Text(ceiling.setBy + " " + ceiling.setAt)
-        if (ceiling.simulated) Text(stringResource(R.string.simulated_data))
         if (!featureOn(Feature.CEILING_EDIT)) {
             Text(stringResource(R.string.changes_off), style = MaterialTheme.typography.bodySmall)
         } else if (!console.may(LEVEL_CEILING)) {

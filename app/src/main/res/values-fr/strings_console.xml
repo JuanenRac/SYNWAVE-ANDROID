@@ -72,7 +72,7 @@
     <string name="link_off">Désactivé</string>
     <string name="link_unreachable">Injoignable</string>
     <string name="ceiling_title">Plafond de niveau</string>
-    <string name="ceiling_intro">Le maximum que le niveau de sortie peut atteindre. Modifiable seulement RF coupée. Simulation : rien n\'est mesuré ni limité.</string>
+    <string name="ceiling_intro">Le maximum que le niveau de sortie peut atteindre. Modifiable seulement RF coupée. Rien n\'est mesuré ni limité.</string>
     <string name="ceiling_none">Aucun plafond</string>
     <string name="ceiling_new">Nouveau plafond (dBm, de -100 à 40)</string>
     <string name="ceiling_no_right">Ce compte ne peut pas modifier le plafond.</string>

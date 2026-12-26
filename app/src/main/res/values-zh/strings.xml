@@ -158,7 +158,7 @@
     <string name="page_settings">设置</string>
     <string name="page_system">系统</string>
     <string name="data_old">没有最新数据：服务器应答前无法操作</string>
-    <string name="simulated_data">服务器在模拟子系统上运行</string>
+    <string name="simulated_data">模拟数据</string>
     <string name="health">健康状况</string>
     <string name="tx_state">发射机</string>
     <string name="rf_condition">射频</string>
@@ -324,7 +324,6 @@
     <string name="notice_channel">告警</string>
     <string name="catalog_language">zh</string>
     <string name="not_available">不可用</string>
-    <string name="simulated_mark">模拟</string>
     <string name="answer_yes">是</string>
     <string name="answer_no">否</string>
     <string name="fm_channel">FM 通道 %1$d</string>
@@ -458,7 +457,7 @@
     <string name="analyzer_waterfall">瀑布图</string>
     <string name="analyzer_legend">粗线：当前。细线：平均值与最大保持。</string>
     <string name="outputs_title">全部输出</string>
-    <string name="outputs_note">8 个调频电台和 4 个 DAB 复用。模拟：不预备也不发射。</string>
+    <string name="outputs_note">8 个调频电台和 4 个 DAB 复用。不预备也不发射。</string>
     <string name="outputs_confirm">要更改输出 %1$s 吗？只更改配置。</string>
     <string name="feature_outputs">全部输出总览</string>
     <string name="ews_title">FM 紧急警报</string>

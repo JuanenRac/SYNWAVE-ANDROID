@@ -103,7 +103,6 @@ internal fun AirChainCard(chain: OnAirChain?, fresh: Boolean) {
     val tone = if (!fresh || chain.link == "off") Tone.IDLE else if (chain.link != "ok") Tone.WARN else Tone.GOOD
     Panel(stringResource(R.string.chain_title), pageIcon(Page.BROADCAST), tone) {
         Line(R.string.chain_link, stringResource(chainLink(chain.link)))
-        if (chain.simulated) Text(stringResource(R.string.simulated_data), style = MaterialTheme.typography.bodySmall)
         if (chain.link == "ok") {
             Line(R.string.chain_peak, figure(chain.peakHz?.div(1000), "kHz") + " / " + figure(chain.limitHz?.div(1000), "kHz"))
             Line(R.string.chain_over, figure(chain.overLimitMs, "ms", 0))
@@ -167,7 +166,6 @@ internal fun AnalyzerVerdicts(analyzer: AnalyzerController) {
             val limits = if (mask.limits == "critical_area") R.string.checks_rf_critical else R.string.checks_rf_other
             Line(R.string.checks_rf_mask, stringResource(limits))
             Line(R.string.checks_rf_margin, figure(mask.marginDb, "dB") + (mask.offsetHz?.let { " @ " + figure(it / 1000, "kHz", 0) } ?: ""))
-            if (mask.simulated) Text(stringResource(R.string.simulated_data), style = MaterialTheme.typography.bodySmall)
         }
     }
     if (analyzer.limits.isNotEmpty()) {
@@ -175,10 +173,8 @@ internal fun AnalyzerVerdicts(analyzer: AnalyzerController) {
             analyzer.limits.forEach { check ->
                 val name = checkName(check.id)?.let { stringResource(it) } ?: check.id
                 val value = if (check.value.isEmpty()) "" else " (${check.value} ${check.unit})"
-                val simulated = if (check.simulated) " *" else ""
-                Line(name, stringResource(checkState(check.state)) + value + simulated)
+                Line(name, stringResource(checkState(check.state)) + value)
             }
-            if (analyzer.limits.any { it.simulated }) Text("* " + stringResource(R.string.simulated_data), style = MaterialTheme.typography.bodySmall)
         }
     }
     analyzer.history?.let { history ->
@@ -196,10 +192,8 @@ internal fun AnalyzerVerdicts(analyzer: AnalyzerController) {
             if (campaigns.running.isNotEmpty()) Line(campaigns.running, "${campaigns.done} / ${campaigns.points}")
             if (campaigns.names.isEmpty() && campaigns.runs.isEmpty()) Text(stringResource(R.string.checks_campaigns_none))
             campaigns.runs.takeLast(10).reversed().forEach { run ->
-                val simulated = if (run.simulated) " *" else ""
-                Line("${run.campaign} · ${run.started}", "${run.status} · ${run.points}$simulated")
+                Line("${run.campaign} · ${run.started}", "${run.status} · ${run.points}")
             }
-            if (campaigns.runs.any { it.simulated }) Text("* " + stringResource(R.string.simulated_data), style = MaterialTheme.typography.bodySmall)
         }
     }
 }

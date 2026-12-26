@@ -72,7 +72,7 @@
     <string name="link_off">Desligado</string>
     <string name="link_unreachable">Não responde</string>
     <string name="ceiling_title">Teto de nível</string>
-    <string name="ceiling_intro">O máximo que o nível de saída pode atingir. Só muda com a RF desligada. Simulação: nada é medido nem limitado.</string>
+    <string name="ceiling_intro">O máximo que o nível de saída pode atingir. Só muda com a RF desligada. Nada é medido nem limitado.</string>
     <string name="ceiling_none">Sem teto</string>
     <string name="ceiling_new">Novo teto (dBm, de -100 a 40)</string>
     <string name="ceiling_no_right">Esta conta não pode mudar o teto.</string>

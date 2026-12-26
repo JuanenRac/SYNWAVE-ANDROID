@@ -71,6 +71,7 @@ internal fun RdsPage(editors: EditorsController) {
         if (doc.onRt.isNotEmpty()) Text(doc.onRt)
         if (!doc.encoderConnected) Text(stringResource(R.string.rds_no_encoder), style = MaterialTheme.typography.bodySmall)
     }
+    doc.rds2?.let { Rds2Card(it) }
     TrafficCard(editors)
     SourcesCard(editors)
     // the draft starts again when the server has a newer revision
@@ -191,7 +192,6 @@ internal fun PowerPage(editors: EditorsController) {
         Text(db(doc.inForceDb), style = MaterialTheme.typography.headlineSmall)
         Text(said("power_reason", doc.reason))
         doc.limitDb?.let { Text(stringResource(R.string.power_limit, db(it))) }
-        if (doc.simulated) Text(stringResource(R.string.simulated_data))
     }
     LimitCard(editors, doc)
     SettingsCard(stringResource(R.string.power_grid), pageIcon(Page.PROGRAMME)) {

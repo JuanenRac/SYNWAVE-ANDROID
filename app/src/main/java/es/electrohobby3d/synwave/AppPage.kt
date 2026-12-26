@@ -26,6 +26,12 @@ internal fun featureOn(feature: Feature): Boolean = LocalFeatures.current?.on(fe
 
 private fun featureName(feature: Feature): Int = when (feature) {
     Feature.METERS -> R.string.feature_meters
+    Feature.CONTINUITY -> R.string.page_continuity
+    Feature.RECORDER -> R.string.page_recorder
+    Feature.ROLES -> R.string.page_roles
+    Feature.RDS2 -> R.string.rds2_title
+    Feature.RECORDER_MARK -> R.string.feature_recorder_mark
+    Feature.BLACKBOX_KEEP -> R.string.feature_blackbox_keep
     Feature.LIVE_METERS -> R.string.feature_live_meters
     Feature.RDS_EDIT -> R.string.feature_rds_edit
     Feature.POWER_TIMETABLE -> R.string.feature_power

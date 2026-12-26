@@ -158,7 +158,7 @@
     <string name="page_settings">設定</string>
     <string name="page_system">システム</string>
     <string name="data_old">最新データがありません。サーバーが応答するまで操作は無効です</string>
-    <string name="simulated_data">サーバーは模擬サブシステムで動作しています</string>
+    <string name="simulated_data">シミュレーションデータ</string>
     <string name="health">健全性</string>
     <string name="tx_state">送信機</string>
     <string name="rf_condition">RF</string>
@@ -324,7 +324,6 @@
     <string name="notice_channel">アラーム</string>
     <string name="catalog_language">ja</string>
     <string name="not_available">利用できません</string>
-    <string name="simulated_mark">シミュレーション</string>
     <string name="answer_yes">はい</string>
     <string name="answer_no">いいえ</string>
     <string name="fm_channel">FMチャンネル %1$d</string>
@@ -458,7 +457,7 @@
     <string name="analyzer_waterfall">ウォーターフォール</string>
     <string name="analyzer_legend">太線: 現在。細線: 平均と最大値保持。</string>
     <string name="outputs_title">全出力</string>
-    <string name="outputs_note">FM 8 局と DAB マルチプレックス 4 系統。模擬: 送信準備も送信もしません。</string>
+    <string name="outputs_note">FM 8 局と DAB マルチプレックス 4 系統。送信準備も送信もしません。</string>
     <string name="outputs_confirm">出力 %1$s を変更しますか。変わるのは設定だけです。</string>
     <string name="feature_outputs">全出力の一覧</string>
     <string name="ews_title">FM 緊急警報</string>

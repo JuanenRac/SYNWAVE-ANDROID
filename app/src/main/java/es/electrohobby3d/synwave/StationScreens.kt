@@ -256,8 +256,6 @@ fun StationPage(page: Page, station: StationController) {
     val fresh = now >= 0 && station.fresh()
     // An auditor gets no status, so none is called old.
     if (!fresh && !station.auditOnly) Text(stringResource(R.string.data_old), color = MaterialTheme.colorScheme.error)
-    // The stations are real audio in software: the word about the simulated transmitter does not belong on their page.
-    if (station.station?.simulated == true && what != Data.STATIONS) Text(stringResource(R.string.simulated_data))
     when (what) {
         Data.STATION -> StatusBody(station, fresh)
         Data.BROADCAST -> BroadcastBody(station, fresh)
@@ -532,7 +530,6 @@ private fun NoticeSwitch() {
 private fun EwsCard(station: StationController, ews: Ews, free: Boolean) {
     var ending by remember { mutableStateOf(false) }
     SettingsCard(stringResource(R.string.ews_title), pageIcon(Page.NOTICES)) {
-        if (ews.simulated) Text(stringResource(R.string.simulated_data))
         when {
             ews.active -> {
                 Text(stringResource(R.string.ews_active, ews.until, ews.actor), color = MaterialTheme.colorScheme.error)

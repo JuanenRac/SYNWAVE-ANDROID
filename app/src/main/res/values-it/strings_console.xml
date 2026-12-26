@@ -72,7 +72,7 @@
     <string name="link_off">Spento</string>
     <string name="link_unreachable">Non raggiungibile</string>
     <string name="ceiling_title">Tetto di livello</string>
-    <string name="ceiling_intro">Il massimo che il livello d\'uscita può raggiungere. Si cambia solo con la RF spenta. Simulazione: nulla è misurato o limitato.</string>
+    <string name="ceiling_intro">Il massimo che il livello d\'uscita può raggiungere. Si cambia solo con la RF spenta. Nulla è misurato o limitato.</string>
     <string name="ceiling_none">Nessun tetto</string>
     <string name="ceiling_new">Nuovo tetto (dBm, da -100 a 40)</string>
     <string name="ceiling_no_right">Questo account non può cambiare il tetto.</string>

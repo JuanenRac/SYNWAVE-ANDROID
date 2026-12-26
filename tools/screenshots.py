@@ -60,8 +60,12 @@ def wait_for(text: str) -> ElementTree.Element:
     raise SystemExit(f"the screen never showed {text!r}: {[n.get('text') for n in nodes() if n.get('text')]}")
 
 
-def capture(name: str, width: int) -> None:
+def capture(name: str, width: int, marks: int = 1) -> None:
     time.sleep(2)
+    # The server of this run is simulated: the mark of simulated data is on every page once, and only once.
+    found = sum(1 for node in nodes() if node.get("text", "") == "Simulated data")
+    if found != marks:
+        raise SystemExit(f"{name}: the mark of simulated data is {found} times, not {marks}")
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{name}.png"
     path.write_bytes(adb("exec-out", "screencap", "-p"))
@@ -104,7 +108,7 @@ def main() -> None:
         shell("settings", "put", "secure", "show_ime_with_hard_keyboard", "0")
         shell("am", "start", "-W", "-n", f"{APP}/.SynwaveActivity")
         wait_for("No server configured")
-        capture("not-configured", 405)
+        capture("not-configured", 405, marks=0)
         tap(wait_for("Read without an account"))
         write(0, "10.0.2.2:8443")
         write(2, hashlib.sha256(der).hexdigest())

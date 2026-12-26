@@ -56,7 +56,7 @@ abstract class RemoteController(protected val api: StationApi, protected val wor
     }
 
     /** With [quiet] a route the server does not have, or does not give this role, leaves its part out without a word. */
-    protected fun read(route: String, quiet: Boolean = false, keep: (Envelope) -> Unit) {
+    protected fun read(route: String, quiet: Boolean = false, lost: () -> Unit = {}, keep: (Envelope) -> Unit) {
         val at: Access
         val mine: Int
         synchronized(this) {
@@ -68,8 +68,14 @@ abstract class RemoteController(protected val api: StationApi, protected val wor
             val answered = runCatching { api.read(at.target, at.bearer, route) }.getOrNull()
             synchronized(this) {
                 if (mine != epoch) return@execute
-                if (answered is Answered.Ok) keep(answered.value)
-                else if (!quiet || answered !is Answered.Refused && answered != Answered.Forbidden) failed(answered)
+                if (answered is Answered.Ok) {
+                    // What could not be reached has answered: that notice is no longer true.
+                    if (notice == Notice.UNREACHABLE) notice = null
+                    keep(answered.value)
+                } else {
+                    lost()
+                    if (!quiet || answered !is Answered.Refused && answered != Answered.Forbidden) failed(answered)
+                }
             }
         }
     }
