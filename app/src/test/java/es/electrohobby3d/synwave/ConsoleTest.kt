@@ -215,6 +215,7 @@ class ConsoleTest {
         listOf(
             Feature.STATION_ENCODER, Feature.STATION_LANGUAGE, Feature.STATION_LEVELLER, Feature.SERVER_CONFIG_EDIT, Feature.PAIRING_SWITCHES, Feature.CEILING_EDIT,
             Feature.NOTICE_TEST, Feature.EWS_END,
+            Feature.RDS_TRAFFIC, Feature.RDS_SOURCES, Feature.STATION_OUTPUT,
         ).forEach { assertTrue(it.name, it.changes && !it.shipped) }
     }
 

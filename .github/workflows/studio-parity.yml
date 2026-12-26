@@ -1,0 +1,36 @@
+name: Studio parity
+
+# What SYNWAVE-STUDIO has that this application does not must be listed with a reason (tools/studio_parity.json).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-parity-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuanenRac/SYNWAVE-STUDIO
+          path: deps/studio
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Test the guard
+        run: python -m unittest discover -s tools -p "test_studio_parity.py" -v
+      - name: Parity with Studio
+        run: python tools/check_studio_parity.py deps/studio

@@ -283,6 +283,7 @@ private fun UpdatesPage(account: AccountController) {
             ?: stringResource(R.string.roll_back_again, order.component)
         Confirm(again, { account.confirmOrder() }, { account.dropOrder() })
     }
+    status.scheduled?.let { ScheduledCard(account, it, free) }
     status.report?.let { Text(stringResource(R.string.last_update, it)) }
     if (mayInstall && status.upload) PackageUpload(account, free)
 }

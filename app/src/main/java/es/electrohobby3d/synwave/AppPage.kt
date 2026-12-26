@@ -41,6 +41,11 @@ private fun featureName(feature: Feature): Int = when (feature) {
     Feature.NETWORK -> R.string.page_network
     Feature.NOTICES -> R.string.page_notices
     Feature.EWS -> R.string.ews_title
+    Feature.AIR_CHAIN -> R.string.chain_title
+    Feature.ANALYZER_CHECKS -> R.string.checks_rf_title
+    Feature.RDS_TRAFFIC -> R.string.feature_rds_traffic
+    Feature.RDS_SOURCES -> R.string.feature_rds_sources
+    Feature.STATION_OUTPUT -> R.string.feature_station_output
     Feature.EWS_END -> R.string.feature_ews_end
     Feature.SYSTEM_PACKAGES -> R.string.feature_system_packages
     Feature.CEILING -> R.string.ceiling_title

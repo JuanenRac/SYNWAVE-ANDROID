@@ -63,6 +63,7 @@ data class UpdateStatus(
     val programs: List<Program> = emptyList(),
     val plan: Plan? = null,
     val report: String? = null,
+    val scheduled: Scheduled? = null,
 )
 
 enum class Checked { PLAN_READY, UP_TO_DATE }
@@ -93,6 +94,9 @@ interface ServerApi {
     fun resume(session: Session): Answered<Session> = Answered.Ok(session)
 
     fun updates(session: Session): Answered<UpdateStatus>
+
+    /** Cancels an installation the server was to run later. */
+    fun cancelScheduled(session: Session): Answered<Unit> = Answered.Refused("NOT_FOUND")
 
     fun check(session: Session, component: String): Answered<Checked>
 

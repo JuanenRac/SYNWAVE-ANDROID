@@ -55,7 +55,7 @@ internal fun statusOf(data: JSONObject): UpdateStatus {
     val report = data.optJSONObject("report")?.let { last ->
         listOf("action", "component", "version", "state").mapNotNull { last.text(it) }.joinToString(" ")
     }
-    return UpdateStatus(github || upload, github && keyed, upload && keyed, data.optBoolean("busy"), programs, plan, report)
+    return UpdateStatus(github || upload, github && keyed, upload && keyed, data.optBoolean("busy"), programs, plan, report, scheduledOf(data))
 }
 
 class SynwaveApi(private val http: Http) : ServerApi {
@@ -93,6 +93,9 @@ class SynwaveApi(private val http: Http) : ServerApi {
     }
 
     override fun updates(session: Session): Answered<UpdateStatus> = call(session, "GET", UPDATE, read = ::statusOf)
+
+    override fun cancelScheduled(session: Session): Answered<Unit> =
+        call(session, "POST", "$UPDATE/cancel", Payload.json("{}")) {}
 
     override fun check(session: Session, component: String): Answered<Checked> =
         call(session, "POST", "$UPDATE/github", Payload.json(JSONObject().put("component", component).toString()), readMs = DOWNLOAD_MS) {

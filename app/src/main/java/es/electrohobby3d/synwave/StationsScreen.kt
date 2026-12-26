@@ -175,6 +175,7 @@ private fun StationsContent(controller: StationController) {
     }
 
     StationNetworkCard(controller, view)
+    OutputCard(controller, view, fresh)
 
     if (report.stations.isEmpty()) Plain(stringResource(R.string.stations_none))
     report.stations.forEach { one ->

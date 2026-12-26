@@ -209,6 +209,11 @@ class AccountController(private val api: ServerApi, private val vault: Credentia
         asked({ api.install(it, plan) }) { heard(plan.component, plan, it) }
     }
 
+    fun cancelScheduled() {
+        if (Right.INSTALL_UPDATES !in rights || updates?.scheduled == null) return
+        asked({ api.cancelScheduled(it) }) { refreshUpdates(Notice.DONE) }
+    }
+
     fun rollback(component: String) {
         if (Right.INSTALL_UPDATES !in rights || updates?.programs?.any { it.id == component && it.canRestore } != true) return
         order = null
