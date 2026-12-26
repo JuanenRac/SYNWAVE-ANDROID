@@ -69,6 +69,8 @@ It also shows the history of a reading with its lowest and highest values and CS
 
 RDS is edited with four editor profiles, the output level timetable as a grid of the week and of dates, and the EDI reception has its switches (off as shipped). The level meters are segmented stereo meters fed by the fast level stream of the server, and the server can be found on the local network or set from the text of its pairing code. The encoder of each streaming station and its DAB language are chosen from the phone, an administrator edits the settings of the server, and there are pages for time synchronisation and the network, the level ceiling, the alarm channels and FM figures. Every change from the phone that is new here is off as shipped. It needs a SYNWAVE-SERVER with these routes.
 
+Continuity and Recorder pages show the offers after a mains cut or as reserve and the recorder with its time line and the black box captures; a Roles page (administrator, read only) and the RDS2 carrier plan on the RDS page are shown too. Unit tests only; not tried against a running server.
+
 ## 📸 Screenshots
 
 Taken from the application running in an Android emulator by `tools/screenshots.py` (workflow `Screenshots`). The server is SYNWAVE-SERVER with its simulated subsystem, behind a TLS proxy made for the capture: nothing shown comes from hardware.

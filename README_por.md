@@ -69,6 +69,8 @@ Mostra ainda o histórico de uma leitura com os valores mínimo e máximo e expo
 
 O RDS é editado com quatro perfis de editor, o horário do nível de saída como uma grelha da semana e de datas, e a receção EDI tem os seus interruptores (desligados de origem). Os medidores de nível são estéreo segmentados, alimentados pelo fluxo rápido de níveis do servidor, e o servidor pode ser encontrado na rede local ou configurado a partir do texto do seu código de emparelhamento. No telemóvel escolhem-se o codificador de cada estação e o seu idioma DAB, um administrador edita as definições do servidor, e há páginas de sincronização horária e de rede, teto de nível, canais de alarme e valores de FM. Cada alteração a partir do telemóvel que é nova aqui vem desligada de origem. Precisa de um SYNWAVE-SERVER com estas rotas.
 
+As páginas Continuidade e Gravador mostram as propostas após um corte de energia ou como reserva e o gravador com a sua linha de tempo e as capturas da caixa negra; há ainda uma página Funções (administrador, apenas leitura) e o plano das portadoras RDS2 na página RDS. Apenas testes unitários; não experimentado contra um servidor em funcionamento.
+
 ## 📸 Capturas de ecrã
 
 Obtidas da aplicação em execução num emulador Android com `tools/screenshots.py` (workflow `Screenshots`). O servidor é o SYNWAVE-SERVER com o seu subsistema simulado, atrás de um proxy TLS criado para a captura: nada do que se vê vem de hardware.

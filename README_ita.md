@@ -69,6 +69,8 @@ Mostra inoltre lo storico di una lettura con i valori minimo e massimo ed esport
 
 L'RDS si modifica con quattro profili di editor, l'orario del livello di uscita come una griglia della settimana e delle date, e la ricezione EDI ha i suoi interruttori (spenti di fabbrica). I VU meter sono stereo a segmenti, alimentati dal flusso rapido dei livelli del server, e il server si può trovare sulla rete locale o impostare dal testo del suo codice di abbinamento. Dal telefono si scelgono l'encoder di ogni stazione e la sua lingua DAB, un amministratore modifica le impostazioni del server, e ci sono pagine per la sincronizzazione oraria e la rete, il tetto di livello, i canali di allarme e i valori FM. Ogni modifica dal telefono nuova qui è spenta di fabbrica. Serve un SYNWAVE-SERVER con queste rotte.
 
+Le pagine Continuità e Registratore mostrano le proposte dopo un'interruzione di rete o come riserva e il registratore con la sua linea del tempo e le acquisizioni della scatola nera; ci sono anche una pagina Ruoli (amministratore, sola lettura) e il piano delle portanti RDS2 nella pagina RDS. Solo test unitari; non provato con un server in esecuzione.
+
 ## 📸 Schermate
 
 Prese dall'app in esecuzione in un emulatore Android con `tools/screenshots.py` (workflow `Screenshots`). Il server è SYNWAVE-SERVER con il sottosistema simulato, dietro un proxy TLS creato per la cattura: nulla proviene da hardware.
