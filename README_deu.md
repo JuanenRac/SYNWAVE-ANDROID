@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Technik | Kotlin, Jetpack Compose |
 | Ziel | Android-Telefone und -Tablets |
 | Lizenz | GPL-3.0-or-later |
-| Tests | 129 (`gradle test`) |
+| Tests | 147 (`gradle test`) |
 
 ## 📡 Worum es geht
 
@@ -66,6 +66,8 @@ Sie ist ein Client von SYNWAVE-SERVER ohne Zugriff auf Hardwarebusse. Kritische 
 Einstellungen der Serveradresse über das Gerätenetz und das WLAN des Wandbildschirms, über HTTPS oder unverschlüsseltes HTTP nur zu einer Adresse im privaten Netz, mit dem Hinweis, dass nichts verschlüsselt ist. Anmeldung mit Benutzer, Passwort und Einmalcode (oder Zugriffstoken, das nur liest), mit mehreren gespeicherten Servern. Seiten für Status, Programm, Alarme, Einstellungen und das Serverprogramm; die Rolle bestimmt das Angebot und jeder Befehl wird bestätigt, darunter die Anforderung zum Stummschalten, das Löschen eines Fehlers, die manuelle Übersteuerung und eine Konfigurationsänderung. Nur die Seite Sendebetrieb führt zu einer Aussendung: erst scharfschalten, dann senden, zwei bestätigte Befehle der Rolle Bediener, auf einem Server mit aktiviertem Scharfschalten (heute nur mit simuliertem Überwacher); keiner davon wird von selbst erneut gesendet, und eine Stopp-Taste ohne Rückfrage bleibt sichtbar. Ein Administrator kann Updates und Sicherungen verwalten, und die Sitzung kann an die Uhr übergeben werden. Acht Sprachen und Unit-Tests. Nicht auf einem Telefon oder gegen einen laufenden Server erprobt. Geschlossene Alarme zeigen, wann sie endeten, und Telefonhinweise zu neuen schweren Alarmen lassen sich einschalten, solange die App offen ist. Eine Seite für DAB+-Sender zeigt jeden Streaming-Sender des Servers mit Quelle, Texten, Pegelanzeigen und Alarmen und spielt einen auf dem Telefon, solange die Seite geöffnet ist; Sender werden in SYNWAVE-STUDIO angelegt und geändert.
 
 Außerdem zeigt sie den Verlauf eines Messwerts mit Tiefst- und Höchstwerten und CSV-Export, einen Monatsbericht, die Prüfungen vor dem Sendestart, die Liste der Knoten und Pegelanzeigen. Eine optionale Sperre mit der des Telefons (ab Werk aus) kann das Öffnen der App und ändernde Befehle schützen; das Stoppen hält sie nie auf. Vom Telefon aus lassen sich auch das Netzwerk eines DAB-Multiplex und der externe Encoder eines Senders einstellen, jeweils mit eigenem Schalter (ab Werk aus) und nach Bestätigung. Die Ansicht aller Ausgänge schaltet die 8 UKW- und 4 DAB-Ausgänge (simuliert) nach Bestätigung.
+
+RDS wird mit vier Editorprofilen bearbeitet, der Zeitplan des Ausgangspegels als Wochen- und Datumsraster, und der EDI-Empfang hat seine Schalter (ab Werk aus). Die Pegelanzeigen sind segmentierte Stereoanzeigen aus dem schnellen Pegelstrom des Servers, und der Server lässt sich im lokalen Netz finden oder aus dem Text seines Kopplungscodes einrichten. Vom Telefon aus werden Encoder und DAB-Sprache jedes Senders gewählt, ein Administrator bearbeitet die Einstellungen des Servers, und es gibt Seiten für Zeitsynchronisation und Netzwerk, Pegelobergrenze, Alarmkanäle und FM-Werte. Jede hier neue Änderung vom Telefon aus ist ab Werk ausgeschaltet. Benötigt einen SYNWAVE-SERVER mit diesen Routen.
 
 ## 📸 Bildschirmfotos
 

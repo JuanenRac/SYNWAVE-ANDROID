@@ -45,7 +45,7 @@ GPL-3.0-or-later - see LICENSE
 | Tecnologie | Kotlin, Jetpack Compose |
 | Destinazione | Telefoni e tablet Android |
 | Licenza | GPL-3.0-or-later |
-| Test | 129 (`gradle test`) |
+| Test | 147 (`gradle test`) |
 
 ## 📡 Che cos'è
 
@@ -66,6 +66,8 @@ SYNWAVE è un progetto di trasmettitore ed eccitatore digitale FM (87-108 MHz) e
 Impostazioni dell'indirizzo del server sulla rete dell'apparato e sul Wi-Fi dello schermo a parete, in HTTPS, o in HTTP in chiaro solo verso un indirizzo di rete privata, con l'avviso che nulla è cifrato. Accesso con utente, password e codice monouso (o un token di accesso, di sola lettura), con più server salvati. Pagine di stato, programmazione, allarmi, impostazioni e programma del server; il ruolo decide cosa è offerto e ogni comando è confermato, tra cui la richiesta di silenziare la RF, la cancellazione di un guasto, la forzatura manuale e una modifica di configurazione. Solo la pagina di emissione porta a trasmettere: armare e poi andare in onda, due comandi confermati del ruolo operatore, su un server con l'armamento attivo (oggi solo con un supervisore simulato); nessuno di essi viene ripetuto da solo, e un pulsante di arresto senza conferma resta in vista. Un amministratore può gestire aggiornamenti e backup, e la sessione si può passare all'orologio. Otto lingue e test unitari. Non provata su un telefono né con un server in funzione. Gli allarmi chiusi mostrano quando si sono chiusi, e si possono attivare avvisi sul telefono per i nuovi allarmi gravi mentre l'app è aperta. Una pagina delle stazioni DAB+ mostra ogni stazione in streaming del server con fonte, testi, indicatori di livello e allarmi, e ne riproduce una sul telefono finché la pagina è aperta; le stazioni si aggiungono e si cambiano in SYNWAVE-STUDIO.
 
 Mostra inoltre lo storico di una lettura con i valori minimo e massimo ed esportazione CSV, un rapporto mensile, i controlli prima di andare in onda, l'elenco dei nodi e indicatori di livello. Un blocco facoltativo con quello del telefono (spento di fabbrica) può proteggere l'apertura dell'applicazione e gli ordini che modificano qualcosa; non trattiene mai l'arresto. Dal telefono si impostano anche la rete di un multiplex DAB e il codificatore esterno di un'emittente, ciascuno con il suo interruttore (spento di fabbrica) e dopo conferma. La vista di tutte le uscite accende o spegne le 8 uscite FM e le 4 DAB, simulate, dopo conferma.
+
+L'RDS si modifica con quattro profili di editor, l'orario del livello di uscita come una griglia della settimana e delle date, e la ricezione EDI ha i suoi interruttori (spenti di fabbrica). I VU meter sono stereo a segmenti, alimentati dal flusso rapido dei livelli del server, e il server si può trovare sulla rete locale o impostare dal testo del suo codice di abbinamento. Dal telefono si scelgono l'encoder di ogni stazione e la sua lingua DAB, un amministratore modifica le impostazioni del server, e ci sono pagine per la sincronizzazione oraria e la rete, il tetto di livello, i canali di allarme e i valori FM. Ogni modifica dal telefono nuova qui è spenta di fabbrica. Serve un SYNWAVE-SERVER con queste rotte.
 
 ## 📸 Schermate
 
