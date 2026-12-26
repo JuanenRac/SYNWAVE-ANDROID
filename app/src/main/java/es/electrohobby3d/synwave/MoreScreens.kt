@@ -6,6 +6,29 @@
 // The pages behind the bar at the bottom: the list of the last one, updates, backup, help and about.
 package es.electrohobby3d.synwave
 
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Restore
+import androidx.compose.material.icons.filled.SystemUpdate
+import androidx.compose.material.icons.filled.Save
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Login
+import androidx.compose.material.icons.filled.AdminPanelSettings
+import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Radio
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Lan
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material.icons.filled.SettingsInputAntenna
+import androidx.compose.material.icons.filled.Inventory2
+import androidx.compose.material.icons.filled.Hub
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.Gavel
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Person
 import es.electrohobby3d.synwave.model.*
@@ -51,7 +74,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
 /** The first six are on the bar at the bottom; the rest open from the last of them. */
-enum class Page { STATUS, BROADCAST, STATIONS, PROGRAMME, ALARMS, MORE, SPECTRUM, SERVER, SETTINGS, SYSTEM, UPDATES, BACKUP, HELP, ABOUT, HISTORY, CHECKS, NODES, APP, RDS, POWER, RECEPTION, SERVER_CONFIG, SYNC, NETWORK, NOTICES, CONTINUITY, RECORDER, ROLES }
+enum class Page { STATUS, BROADCAST, STATIONS, PROGRAMME, ALARMS, MORE, SPECTRUM, SERVER, SETTINGS, SYSTEM, UPDATES, BACKUP, HELP, ABOUT, HISTORY, CHECKS, NODES, APP, RDS, POWER, RECEPTION, SERVER_CONFIG, SYNC, NETWORK, NOTICES, CONTINUITY, RECORDER, ROLES, MUX }
 
 internal val STATION_PAGES = setOf(Page.STATUS, Page.BROADCAST, Page.PROGRAMME, Page.ALARMS, Page.SETTINGS, Page.SYSTEM, Page.STATIONS, Page.SYNC)
 
@@ -182,6 +205,7 @@ internal fun pageTitle(page: Page): Int = when (page) {
     Page.CONTINUITY -> R.string.page_continuity
     Page.RECORDER -> R.string.page_recorder
     Page.ROLES -> R.string.page_roles
+    Page.MUX -> R.string.page_mux
 }
 
 /** The last page of the bar. Updates and backup appear only for an account that may use them. */
@@ -199,6 +223,7 @@ fun MorePage(account: AccountController, canRead: Boolean, theme: String, onThem
             if (featureOn(Feature.NODES)) add(Page.NODES)
             if (featureOn(Feature.CONTINUITY)) add(Page.CONTINUITY)
             if (featureOn(Feature.RECORDER)) add(Page.RECORDER)
+            if (featureOn(Feature.MUX)) add(Page.MUX)
         }
     }
     val stationPages = buildList {
@@ -217,12 +242,13 @@ fun MorePage(account: AccountController, canRead: Boolean, theme: String, onThem
         if (Right.SEE_UPDATES in rights) add(Page.UPDATES)
         if (Right.BACKUP in rights) add(Page.BACKUP)
     }
+    val unit = LocalUnit.current
     MenuTile(Icons.Filled.Person, stringResource(R.string.account), Modifier.fillMaxWidth(), onAccount)
     listOf(
         R.string.group_monitoring to monitoring,
         R.string.group_station to stationPages,
         R.string.group_app to listOf(Page.APP, Page.HELP, Page.ABOUT),
-    ).filter { it.second.isNotEmpty() }.forEach { (title, pages) ->
+    ).map { (title, pages) -> title to pages.filter { pageShown(unit, it) } }.filter { it.second.isNotEmpty() }.forEach { (title, pages) ->
         Heading(stringResource(title))
         Pairs(pages) { page, place -> MenuTile(pageIcon(page), stringResource(pageTitle(page)), place) { onOpen(page) } }
     }
@@ -256,13 +282,20 @@ private fun UpdatesPage(account: AccountController) {
     val free = !account.busy && !status.busy
     var restoring by remember { mutableStateOf<Program?>(null) }
     status.programs.forEach { program ->
-        Text(stringResource(R.string.program_version, program.id, program.installed ?: "-"))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (status.github && Right.CHECK_UPDATES in account.rights) {
-                OutlinedButton(enabled = free, onClick = { account.check(program.id) }) { Text(stringResource(R.string.check_github)) }
-            }
-            if (mayInstall && program.canRestore) {
-                OutlinedButton(enabled = free, onClick = { restoring = program }) { Text(stringResource(R.string.roll_back)) }
+        SettingsCard(stringResource(R.string.program_version, program.id, program.installed ?: "-"), Icons.Filled.SystemUpdate) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (status.github && Right.CHECK_UPDATES in account.rights) {
+                    OutlinedButton(enabled = free, onClick = { account.check(program.id) }) {
+                        Icon(Icons.Filled.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Text(" " + stringResource(R.string.check_github))
+                    }
+                }
+                if (mayInstall && program.canRestore) {
+                    OutlinedButton(enabled = free, onClick = { restoring = program }) {
+                        Icon(Icons.Filled.Restore, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Text(" " + stringResource(R.string.roll_back))
+                    }
+                }
             }
         }
     }
@@ -356,7 +389,12 @@ private fun BackupPage(account: AccountController) {
             if (saved == true) account.backupSaved()
         }
     }
-    Text(stringResource(R.string.backup_note))
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        StateTile(Icons.Filled.Lock, stringResource(R.string.passphrase), "1", if (account.backup != null) Tone.GOOD else Tone.IDLE, Modifier.weight(1f))
+        StateTile(Icons.Filled.Backup, stringResource(R.string.make_backup), "2", if (account.backup != null) Tone.GOOD else Tone.IDLE, Modifier.weight(1f))
+        StateTile(Icons.Filled.Save, stringResource(R.string.save_backup), "3", if (saved == true) Tone.GOOD else Tone.IDLE, Modifier.weight(1f))
+    }
+    Text(stringResource(R.string.backup_note), style = MaterialTheme.typography.bodySmall)
     SecretField(passphrase, { passphrase = it.take(256) }, stringResource(R.string.passphrase), stringResource(R.string.passphrase_hint, PASSPHRASE_MIN))
     SecretField(again, { again = it.take(256) }, stringResource(R.string.passphrase_again), isError = again.isNotEmpty() && again != passphrase)
     Button(
@@ -374,13 +412,42 @@ private fun BackupPage(account: AccountController) {
     saved?.let { Text(stringResource(if (it) R.string.backup_saved else R.string.backup_not_saved)) }
 }
 
+private class HelpTopic(val icon: ImageVector, val title: Int, val words: Int)
+
+private val HELP_TOPICS = listOf(
+    HelpTopic(Icons.Filled.Person, R.string.account, R.string.help_first_user),
+    HelpTopic(Icons.Filled.Link, R.string.server_page, R.string.help_connect),
+    HelpTopic(Icons.Filled.Login, R.string.sign_in, R.string.help_sign_in),
+    HelpTopic(Icons.Filled.AdminPanelSettings, R.string.page_roles, R.string.help_roles),
+    HelpTopic(Icons.Filled.SystemUpdate, R.string.updates, R.string.help_updates),
+    HelpTopic(Icons.Filled.Backup, R.string.backup, R.string.help_backup),
+    HelpTopic(Icons.Filled.Home, R.string.page_status, R.string.help_station),
+    HelpTopic(Icons.Filled.Radio, R.string.page_stations, R.string.help_coding),
+    HelpTopic(Icons.Filled.Tune, R.string.page_server_config, R.string.help_server_config),
+    HelpTopic(Icons.Filled.Lan, R.string.page_network, R.string.help_link),
+    HelpTopic(Icons.Filled.Warning, R.string.page_alarms, R.string.help_safety),
+    HelpTopic(Icons.Filled.SettingsInputAntenna, R.string.page_broadcast, R.string.help_rf),
+    HelpTopic(Icons.Filled.Inventory2, R.string.page_recorder, R.string.help_equipment),
+    HelpTopic(Icons.Filled.Hub, R.string.page_mux, R.string.help_mux),
+)
+
+/** One card for each topic with its icon; its words open with a touch. */
 @Composable
 private fun HelpPage() {
-    listOf(
-        R.string.help_first_user, R.string.help_connect, R.string.help_sign_in, R.string.help_roles, R.string.help_updates, R.string.help_backup,
-        R.string.help_station, R.string.help_coding, R.string.help_server_config, R.string.help_link, R.string.help_safety, R.string.help_rf, R.string.help_equipment,
-    )
-        .forEach { Text(stringResource(it), modifier = Modifier.fillMaxWidth()) }
+    var open by rememberSaveable { mutableStateOf(-1) }
+    HELP_TOPICS.forEachIndexed { index, topic ->
+        val shown = open == index
+        Raised(Modifier.fillMaxWidth(), onClick = { open = if (shown) -1 else index }) {
+            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    IconBadge(topic.icon, size = 36.dp)
+                    Text(stringResource(topic.title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    Icon(if (shown) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, contentDescription = null)
+                }
+                if (shown) Text(stringResource(topic.words))
+            }
+        }
+    }
 }
 
 @Composable
@@ -389,8 +456,9 @@ fun AboutPage() {
     val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty() }
     SynwaveLogo(96)
     Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge)
-    Text(stringResource(R.string.about_version, version))
-    Text("JuanenRac (Electro Hobby 3D)")
-    Text("GPL-3.0-or-later")
-    Text(stringResource(R.string.about_text))
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        StateTile(Icons.Filled.Info, stringResource(R.string.about), stringResource(R.string.about_version, version), Tone.IDLE, Modifier.weight(1f))
+        StateTile(Icons.Filled.Gavel, "GPL-3.0-or-later", "JuanenRac (Electro Hobby 3D)", Tone.IDLE, Modifier.weight(1f))
+    }
+    SettingsCard(stringResource(R.string.app_name), Icons.Filled.Code) { Text(stringResource(R.string.about_text)) }
 }

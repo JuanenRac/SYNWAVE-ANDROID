@@ -124,7 +124,7 @@ internal fun BroadcastBody(station: StationController, fresh: Boolean) {
     var activating by remember { mutableStateOf<Arming?>(null) }
 
     Text(stringResource(R.string.air_note), modifier = Modifier.fillMaxWidth())
-    AirChainCard(station.onAirChain, fresh)
+    if (unitHas("fm")) AirChainCard(station.onAirChain, fresh)
     val words = if (fresh && air.state.isNotEmpty()) said("cst", air.state) else stringResource(R.string.state_unknown)
     Pairs(
         listOf(

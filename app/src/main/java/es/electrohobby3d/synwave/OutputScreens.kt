@@ -7,6 +7,7 @@
 package es.electrohobby3d.synwave
 
 import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.model.shows
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -20,11 +21,13 @@ import androidx.compose.ui.res.stringResource
 
 @Composable
 fun AllOutputs(station: StationController, fresh: Boolean) {
-    if (station.outputs.isEmpty()) return
+    val unit = LocalUnit.current
+    val outputs = station.outputs.filter { shows(unit, it.band) }
+    if (outputs.isEmpty()) return
     var asked by remember { mutableStateOf<Output?>(null) }
     Heading(R.string.outputs_title)
     Text(stringResource(R.string.outputs_note), style = MaterialTheme.typography.bodySmall)
-    station.outputs.forEach { output ->
+    outputs.forEach { output ->
         val title = stringResource(if (output.band == "fm") R.string.fm_channel else R.string.dab_channel, output.channel)
         val tune = if (output.band == "fm") output.tune?.toLongOrNull()?.let { "%.2f MHz".format(it / 1e6) } else output.tune
         val words = listOfNotNull(tune, output.name).joinToString(" · ")

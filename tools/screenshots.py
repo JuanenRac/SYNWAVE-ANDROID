@@ -131,6 +131,10 @@ def main() -> None:
             tap(wait_for("More"))
             tap(wait_for(label))
             capture(name, 405)
+        for label, name in (("Multiplexer", "multiplexer"), ("System", "system"), ("Help", "help"), ("About", "about")):
+            tap(wait_for("More"))
+            tap(wait_for(label))
+            capture(name, 405)
     finally:
         proxy.kill()
         api.kill()

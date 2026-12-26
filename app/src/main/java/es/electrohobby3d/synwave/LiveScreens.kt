@@ -15,6 +15,7 @@ import es.electrohobby3d.synwave.model.Tone
 import es.electrohobby3d.synwave.model.Trail
 import es.electrohobby3d.synwave.model.fractionOf
 import es.electrohobby3d.synwave.model.*
+import es.electrohobby3d.synwave.model.shows
 import es.electrohobby3d.synwave.network.*
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
@@ -75,7 +76,10 @@ fun LiveReadings(station: StationController, fresh: Boolean) {
     Heading(R.string.telemetry)
     val readingsFresh = fresh && station.readingsFresh()
     if (station.readings.isEmpty()) Plain(stringResource(R.string.not_available))
-    grouped(station.readings, catalog).forEach { (group, readings) ->
+    val unit = LocalUnit.current
+    // A quantity belongs to the band its identifier starts with.
+    val ofUnit = station.readings.filter { shows(unit, it.metric.substringBefore('.').takeIf { band -> band == "fm" || band == "dab" }) }
+    grouped(ofUnit, catalog).forEach { (group, readings) ->
         if (group != null) SubHeading(catalog?.groupName(group, language) ?: group)
         readings.forEach { reading ->
             val quantity = catalog?.quantity(reading.metric)
@@ -93,7 +97,7 @@ fun LiveReadings(station: StationController, fresh: Boolean) {
         }
     }
 
-    station.fm.forEach { fm ->
+    if (shows(unit, "fm")) station.fm.forEach { fm ->
         Heading(stringResource(R.string.fm_channel, fm.channel))
         Plain(said("quality", shownQuality(fm.quality, fresh && station.fmFresh())))
         val here = fresh && station.fmFresh()
@@ -143,7 +147,7 @@ fun LiveReadings(station: StationController, fresh: Boolean) {
         Item("PTY", shown(fm.pty))
     }
 
-    station.dab.forEach { dab ->
+    if (shows(unit, "dab")) station.dab.forEach { dab ->
         Heading(stringResource(R.string.dab_channel, dab.channel))
         Plain(said("quality", shownQuality(dab.quality, fresh && station.dabFresh())))
         Item(R.string.dab_block, shown(dab.block))

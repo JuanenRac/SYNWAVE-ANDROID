@@ -6,6 +6,12 @@
 // Status, programme, alarms, settings and system. Every state is told in words.
 package es.electrohobby3d.synwave
 
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.SdStorage
+import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.semantics.semantics
@@ -683,21 +689,28 @@ private fun SettingsBody(station: StationController, fresh: Boolean) {
 private fun SystemBody(station: StationController, fresh: Boolean) {
     var restarting by remember { mutableStateOf(false) }
     val state = station.station
-    state?.let { Line(R.string.health, said("health", if (fresh) it.health else "UNKNOWN")) }
-    station.me?.let { Text(stringResource(R.string.signed_in_as, it.actor, stringResource(roleText(it.role)))) }
+    state?.let {
+        StateTile(Icons.Filled.Favorite, stringResource(R.string.health), said("health", if (fresh) it.health else "UNKNOWN"),
+            if (fresh) healthTone(it.health) else Tone.IDLE, Modifier.fillMaxWidth())
+    }
+    station.me?.let { StateTile(Icons.Filled.Person, it.actor, stringResource(roleText(it.role)), Tone.IDLE, Modifier.fillMaxWidth()) }
     val info = station.info
     if (station.administrator && info != null) {
         Heading(R.string.server_program)
         Text(stringResource(R.string.about_version, info.version))
         Line(R.string.platform, info.platform)
-        Line(R.string.uptime, "${info.uptimeSeconds / 86_400} d ${info.uptimeSeconds / 3600 % 24} h ${info.uptimeSeconds / 60 % 60} min")
+        StateTile(Icons.Filled.Timer, stringResource(R.string.uptime),
+            "${info.uptimeSeconds / 86_400} d ${info.uptimeSeconds / 3600 % 24} h ${info.uptimeSeconds / 60 % 60} min", Tone.IDLE, Modifier.fillMaxWidth())
         fractionOf((info.totalMemory - info.freeMemory).toDouble(), info.totalMemory.toDouble())?.let { used ->
             val percent = (used * 100).toInt()
             RingGauge(used, "$percent %", stringResource(R.string.vis_memory_used), if (percent >= 90) Tone.WARN else Tone.IDLE, Modifier.fillMaxWidth())
         }
         Line(R.string.free_memory, "${info.freeMemory shr 20} / ${info.totalMemory shr 20} MiB")
-        info.freeDisk?.let { Line(R.string.free_disk, "${it shr 20} MiB") }
-        info.mqttConnected?.let { Line(R.string.mqtt, stringResource(if (it) R.string.connected else R.string.not_connected)) }
+        info.freeDisk?.let { StateTile(Icons.Filled.SdStorage, stringResource(R.string.free_disk), "${it shr 20} MiB", Tone.IDLE, Modifier.fillMaxWidth()) }
+        info.mqttConnected?.let {
+            StateTile(Icons.Filled.Cloud, stringResource(R.string.mqtt), stringResource(if (it) R.string.connected else R.string.not_connected),
+                if (it) Tone.GOOD else Tone.BAD, Modifier.fillMaxWidth())
+        }
         Line(R.string.active_alarms, "${info.activeAlarms} (${said("sev", "CRITICAL")}: ${info.criticalAlarms})")
         if (info.restartAvailable) {
             OutlinedButton(enabled = fresh && !station.busy, onClick = { restarting = true }) { Text(stringResource(R.string.restart_server)) }

@@ -6,6 +6,21 @@
 // The time reference of the unit and the unit on the network.
 package es.electrohobby3d.synwave
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccessTime
+import androidx.compose.material.icons.filled.Radio
+import androidx.compose.material.icons.filled.Hub
+import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.filled.Smartphone
+import androidx.compose.material.icons.filled.QrCode
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
 import es.electrohobby3d.synwave.model.*
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Button
@@ -39,13 +54,21 @@ internal fun SyncPage(station: StationController) {
     if (!fresh) Text(stringResource(R.string.data_old), color = MaterialTheme.colorScheme.error)
     var renewing by remember { mutableStateOf(false) }
     SettingsCard(stringResource(R.string.sync_reference), pageIcon(Page.SYNC)) {
-        Text(state.reference ?: stringResource(R.string.not_available))
-        if (state.reference != null) {
-            Text(if (state.referenceLost) stringResource(R.string.sync_lost_since, state.lostAt) else stringResource(R.string.sync_present))
+        val tone = when {
+            state.reference == null || !fresh -> Tone.IDLE
+            state.referenceLost -> Tone.BAD
+            else -> Tone.GOOD
         }
+        StateTile(Icons.Filled.AccessTime, state.reference ?: stringResource(R.string.not_available), when {
+            state.reference == null -> "-"
+            state.referenceLost -> stringResource(R.string.sync_lost_since, state.lostAt)
+            else -> stringResource(R.string.sync_present)
+        }, tone, Modifier.fillMaxWidth())
         if (state.referenceLost) {
-            Text("FM: " + (state.holdoverFm?.let(::clockText) ?: "-"))
-            Text("DAB: " + (state.holdoverDab?.let(::clockText) ?: "-"))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (unitHas("fm")) StateTile(Icons.Filled.Radio, "FM", state.holdoverFm?.let(::clockText) ?: "-", Tone.WARN, Modifier.weight(1f))
+                if (unitHas("dab")) StateTile(Icons.Filled.Hub, "DAB", state.holdoverDab?.let(::clockText) ?: "-", Tone.WARN, Modifier.weight(1f))
+            }
             if (station.may(ARM)) {
                 Button(enabled = fresh && !station.busy, onClick = { renewing = true }) { Text(stringResource(R.string.holdover_renew)) }
             }
@@ -54,7 +77,13 @@ internal fun SyncPage(station: StationController) {
     SettingsCard(stringResource(R.string.sync_alarms), pageIcon(Page.ALARMS)) {
         val alarms = clockAlarms(station.alarms)
         if (alarms.isEmpty()) Text(stringResource(R.string.no_alarms))
-        alarms.forEach { Text(said("sev", it.severity) + ": " + it.code) }
+        alarms.forEach {
+            val tone = severityTone(it.severity)
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Icon(toneIcon(tone), contentDescription = null, tint = toneColour(tone), modifier = Modifier.size(20.dp))
+                Text(said("sev", it.severity) + ": " + it.code)
+            }
+        }
     }
     if (renewing) {
         Confirm(stringResource(R.string.holdover_renew_confirm), {
@@ -100,21 +129,39 @@ internal fun NetworkPage(console: ConsoleController, onReception: () -> Unit) {
     }
     console.links?.let { links ->
         SettingsCard(stringResource(R.string.net_links), pageIcon(Page.NETWORK)) {
-            Text(
-                stringResource(R.string.net_station_service) + ": " + linkWords(links.stationsLink) +
+            StateTile(
+                Icons.Filled.Radio, stringResource(R.string.net_station_service),
+                linkWords(links.stationsLink) +
                     if (links.stationsLink == "ok") " · " + stringResource(R.string.net_with_sound, links.stationsWithSound, links.stationsTotal) else "",
+                when (links.stationsLink) {
+                    "ok" -> Tone.GOOD
+                    "off" -> Tone.IDLE
+                    else -> Tone.BAD
+                },
+                Modifier.fillMaxWidth(),
             )
-            console.mqttConnected?.let { Text("MQTT: " + stringResource(if (it) R.string.connected else R.string.not_connected)) }
+            console.mqttConnected?.let {
+                StateTile(Icons.Filled.Cloud, "MQTT", stringResource(if (it) R.string.connected else R.string.not_connected),
+                    if (it) Tone.GOOD else Tone.BAD, Modifier.fillMaxWidth())
+            }
+            fractionOf((links.memoryTotal - links.memoryFree).toDouble(), links.memoryTotal.toDouble())?.let { used ->
+                RingGauge(used, "${(used * 100).toInt()} %", stringResource(R.string.vis_memory_used), if (used >= 0.9f) Tone.WARN else Tone.IDLE, Modifier.fillMaxWidth())
+            }
             Text(stringResource(R.string.net_computer, sizeText(links.memoryFree), sizeText(links.memoryTotal), links.load.toString(), links.cpus))
             links.edi.forEach { edi ->
-                Text("EDI DAB ${edi.channel} · ${edi.id} (${edi.kind})" + (edi.packets?.let { " · $it" } ?: ""))
+                Line("EDI DAB ${edi.channel} · ${edi.id} (${edi.kind})", edi.packets?.toString() ?: "-")
             }
             links.files.forEach { file ->
-                Text(file.name + ": " + (file.bytes?.let(::sizeText) ?: "-") + (file.bytesPerSecond?.let { " · " + sizeText(it) + "/s" } ?: ""))
+                Line(file.name, (file.bytes?.let(::sizeText) ?: "-") + (file.bytesPerSecond?.let { " · " + sizeText(it) + "/s" } ?: ""))
             }
         }
     }
-    OutlinedButton(onClick = onReception) { Text(stringResource(R.string.page_reception)) }
+    if (unitHas("eti_edi")) {
+        OutlinedButton(onClick = onReception) {
+            Icon(pageIcon(Page.RECEPTION), contentDescription = null, modifier = Modifier.size(18.dp))
+            Text(" " + stringResource(R.string.page_reception))
+        }
+    }
     asking?.let { (name, on) ->
         val what = stringResource(if (name == "discovery") R.string.net_discovery else R.string.net_pairing)
         Confirm(stringResource(if (on) R.string.net_ask_on else R.string.net_ask_off, what), {
