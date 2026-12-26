@@ -461,4 +461,13 @@
     <string name="outputs_note">8 个调频电台和 4 个 DAB 复用。模拟：不预备也不发射。</string>
     <string name="outputs_confirm">要更改输出 %1$s 吗？只更改配置。</string>
     <string name="feature_outputs">全部输出总览</string>
+    <string name="ews_title">FM 紧急警报</string>
+    <string name="ews_active">生效至 %1$s，发布人 %2$s</string>
+    <string name="ews_idle">当前没有警报。警报在设备面板上发布。</string>
+    <string name="ews_off">服务器上已关闭紧急警报。</string>
+    <string name="ews_no_rds">RDS 已关闭：警报没有 FM 信令。</string>
+    <string name="ews_order_failed">无法写入发给广播程序的指令。</string>
+    <string name="ews_end">结束警报</string>
+    <string name="ews_end_confirm">现在结束紧急警报吗？</string>
+    <string name="feature_ews_end">结束紧急警报</string>
 </resources>

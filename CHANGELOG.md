@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The alarms page shows the FM emergency warning of the server and can end it after a confirmation (ending is switched off as shipped; the warning is launched from the panel of the unit, never from the phone). Eight languages. Needs a SYNWAVE-SERVER with `/api/v1/ews`. Not tried on a phone.
 - README files and architecture page (eight languages) brought up to date with what is merged.
 
 ## [0.0.5] - Encoder and language of each station, server settings and FM figures

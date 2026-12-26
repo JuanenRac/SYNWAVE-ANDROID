@@ -461,4 +461,13 @@
     <string name="outputs_note">FM 8 局と DAB マルチプレックス 4 系統。模擬: 送信準備も送信もしません。</string>
     <string name="outputs_confirm">出力 %1$s を変更しますか。変わるのは設定だけです。</string>
     <string name="feature_outputs">全出力の一覧</string>
+    <string name="ews_title">FM 緊急警報</string>
+    <string name="ews_active">%1$s まで発令中(発令者 %2$s)</string>
+    <string name="ews_idle">発令中の警報はありません。発令は機器の操作パネルから行います。</string>
+    <string name="ews_off">サーバーで警報がオフになっています。</string>
+    <string name="ews_no_rds">RDS がオフのため、FM の警報信号は送られません。</string>
+    <string name="ews_order_failed">送出プログラムへの指示を書き込めませんでした。</string>
+    <string name="ews_end">警報を終了</string>
+    <string name="ews_end_confirm">緊急警報を今すぐ終了しますか?</string>
+    <string name="feature_ews_end">緊急警報の終了</string>
 </resources>

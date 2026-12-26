@@ -461,4 +461,13 @@
     <string name="outputs_note">8 estações FM e 4 multiplex DAB. Simulação: nada é armado nem emitido.</string>
     <string name="outputs_confirm">Alterar a saída %1$s? Só muda a configuração.</string>
     <string name="feature_outputs">Vista de todas as saídas</string>
+    <string name="ews_title">Aviso de emergência FM</string>
+    <string name="ews_active">Ativo até %1$s, lançado por %2$s</string>
+    <string name="ews_idle">Não há nenhum aviso ativo. Lança-se no painel do equipamento.</string>
+    <string name="ews_off">O aviso está desligado no servidor.</string>
+    <string name="ews_no_rds">O RDS está desligado: o aviso não tem sinalização em FM.</string>
+    <string name="ews_order_failed">Não foi possível escrever a ordem para o programa de emissão.</string>
+    <string name="ews_end">Terminar o aviso</string>
+    <string name="ews_end_confirm">Terminar agora o aviso de emergência?</string>
+    <string name="feature_ews_end">Terminar o aviso de emergência</string>
 </resources>

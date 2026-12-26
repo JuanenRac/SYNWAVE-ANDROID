@@ -40,6 +40,8 @@ private fun featureName(feature: Feature): Int = when (feature) {
     Feature.SYNC -> R.string.page_sync
     Feature.NETWORK -> R.string.page_network
     Feature.NOTICES -> R.string.page_notices
+    Feature.EWS -> R.string.ews_title
+    Feature.EWS_END -> R.string.feature_ews_end
     Feature.CEILING -> R.string.ceiling_title
     Feature.STATION_ENCODER -> R.string.feature_station_encoder
     Feature.STATION_LANGUAGE -> R.string.feature_station_language

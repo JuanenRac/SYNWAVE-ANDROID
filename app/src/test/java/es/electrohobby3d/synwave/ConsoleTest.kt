@@ -170,7 +170,7 @@ class ConsoleTest {
     fun theNewChangesAreOffAsShipped() {
         listOf(
             Feature.STATION_ENCODER, Feature.STATION_LANGUAGE, Feature.SERVER_CONFIG_EDIT, Feature.PAIRING_SWITCHES, Feature.CEILING_EDIT,
-            Feature.NOTICE_TEST,
+            Feature.NOTICE_TEST, Feature.EWS_END,
         ).forEach { assertTrue(it.name, it.changes && !it.shipped) }
     }
 

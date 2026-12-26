@@ -461,4 +461,13 @@
     <string name="outputs_note">8 stazioni FM e 4 multiplex DAB. Simulazione: nulla viene armato o trasmesso.</string>
     <string name="outputs_confirm">Cambiare l’uscita %1$s? Cambia solo la configurazione.</string>
     <string name="feature_outputs">Vista di tutte le uscite</string>
+    <string name="ews_title">Allerta di emergenza FM</string>
+    <string name="ews_active">Attiva fino a %1$s, lanciata da %2$s</string>
+    <string name="ews_idle">Nessuna allerta attiva. Si lancia dal pannello dell\'apparato.</string>
+    <string name="ews_off">L\'allerta è disattivata sul server.</string>
+    <string name="ews_no_rds">L\'RDS è spento: l\'allerta non ha segnalazione FM.</string>
+    <string name="ews_order_failed">Impossibile scrivere l\'ordine per il programma di trasmissione.</string>
+    <string name="ews_end">Termina l\'allerta</string>
+    <string name="ews_end_confirm">Terminare ora l\'allerta di emergenza?</string>
+    <string name="feature_ews_end">Terminare l\'allerta di emergenza</string>
 </resources>
