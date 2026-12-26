@@ -274,6 +274,20 @@ class StationController(
         stationOrder("/api/stations/$id", JSONObject().put("language", code).toString())
     }
 
+    /**
+     * The loudness leveller of one station, or of the whole multiplex when [id] is null; empty takes the general one. The
+     * audio restarts, so the person confirms it.
+     */
+    fun saveLeveller(id: Int?, leveller: String) {
+        val view = stations ?: return
+        val report = view.report ?: return
+        if (!allows(Feature.STATION_LEVELLER) || !view.mayEdit || report.levellers == null) return
+        if (leveller.isNotEmpty() && leveller !in STATION_LEVELLERS) return
+        if (id != null && report.stations.none { it.id == id }) return
+        val route = if (id == null) "/api/stations/leveller" else "/api/stations/$id"
+        stationOrder(route, JSONObject().put("leveller", leveller).toString())
+    }
+
     fun canChangeChain(): Boolean = chain?.let {
         allows(Feature.CHAIN_NETWORK) && may(CONFIGURE) && chainFresh() && it.enabled && it.canApply && it.takesNetwork && it.inUse != null
     } == true

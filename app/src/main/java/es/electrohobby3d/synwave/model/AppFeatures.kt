@@ -20,6 +20,7 @@ enum class Feature(val shipped: Boolean = true, val changes: Boolean = false) {
     RECEPTION_SWITCHES(shipped = false, changes = true),
     STATION_ENCODER(shipped = false, changes = true),
     STATION_LANGUAGE(shipped = false, changes = true),
+    STATION_LEVELLER(shipped = false, changes = true),
     SERVER_CONFIG_EDIT(shipped = false, changes = true),
     PAIRING_SWITCHES(shipped = false, changes = true),
     CEILING_EDIT(shipped = false, changes = true),

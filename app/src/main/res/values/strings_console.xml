@@ -132,4 +132,13 @@
     <string name="sys_off_server">Switched off in the server settings.</string>
     <string name="sys_not_quiet">Mute and disarm the transmitter first.</string>
     <string name="feature_system_packages">Upgrade the system packages</string>
+    <string name="leveller_title">Loudness leveller</string>
+    <string name="leveller_service">The one of the station service</string>
+    <string name="leveller_general">General one</string>
+    <string name="leveller_synwave">SYNWAVE (light)</string>
+    <string name="leveller_in_use">Levelled with</string>
+    <string name="leveller_confirm">Change the loudness leveller of %1$s? Its audio restarts. Nothing is transmitted.</string>
+    <string name="leveller_confirm_all">Change the loudness leveller of the multiplex? The audio restarts. Nothing is transmitted.</string>
+    <string name="sta_leveller">The chosen loudness leveller is not installed: the other one is levelling.</string>
+    <string name="feature_station_leveller">Choose the loudness leveller</string>
 </resources>
