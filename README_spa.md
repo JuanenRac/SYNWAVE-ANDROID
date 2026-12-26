@@ -69,6 +69,8 @@ Muestra además el histórico de una lectura con sus valores mínimo y máximo y
 
 El RDS se edita con cuatro perfiles de editor, el horario del nivel de salida como una rejilla semanal y de fechas, y la recepción EDI tiene sus interruptores (apagados de fábrica). Los vúmetros son estéreo segmentados, alimentados por el flujo rápido de niveles del servidor, y el servidor se puede buscar en la red local o configurar con el texto de su código de emparejamiento. Desde el teléfono se eligen el codificador de cada emisora y su idioma DAB, un administrador edita los ajustes del servidor, y hay páginas de sincronización horaria y de red, techo de nivel, canales de alarma y cifras de FM. Todo cambio desde el teléfono que es nuevo aquí viene apagado de fábrica. Necesita un SYNWAVE-SERVER con estas rutas.
 
+Las páginas Continuidad y Grabador muestran las ofertas tras un corte de red eléctrica o como reserva y la grabadora con su línea de tiempo y las capturas de la caja negra; hay además una página Roles (administrador, solo lectura) y el plan de portadoras RDS2 en la página RDS. Solo pruebas unitarias; no probado contra un servidor en marcha.
+
 ## 📸 Capturas de pantalla
 
 Tomadas de la aplicación en marcha en un emulador de Android con `tools/screenshots.py` (workflow `Screenshots`). El servidor es SYNWAVE-SERVER con su subsistema simulado, detrás de un proxy TLS creado para la captura: nada de lo que se ve viene de hardware.

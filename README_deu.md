@@ -69,6 +69,8 @@ Außerdem zeigt sie den Verlauf eines Messwerts mit Tiefst- und Höchstwerten un
 
 RDS wird mit vier Editorprofilen bearbeitet, der Zeitplan des Ausgangspegels als Wochen- und Datumsraster, und der EDI-Empfang hat seine Schalter (ab Werk aus). Die Pegelanzeigen sind segmentierte Stereoanzeigen aus dem schnellen Pegelstrom des Servers, und der Server lässt sich im lokalen Netz finden oder aus dem Text seines Kopplungscodes einrichten. Vom Telefon aus werden Encoder und DAB-Sprache jedes Senders gewählt, ein Administrator bearbeitet die Einstellungen des Servers, und es gibt Seiten für Zeitsynchronisation und Netzwerk, Pegelobergrenze, Alarmkanäle und FM-Werte. Jede hier neue Änderung vom Telefon aus ist ab Werk ausgeschaltet. Benötigt einen SYNWAVE-SERVER mit diesen Routen.
 
+Die Seiten Kontinuität und Rekorder zeigen die Angebote nach einem Netzausfall oder als Reserve sowie den Mitschnitt mit Zeitleiste und die Blackbox-Aufzeichnungen; dazu kommen eine Seite Rollen (Administrator, nur lesend) und der RDS2-Trägerplan auf der RDS-Seite. Nur Unit-Tests; nicht gegen einen laufenden Server erprobt.
+
 ## 📸 Bildschirmfotos
 
 Aufgenommen von der in einem Android-Emulator laufenden App mit `tools/screenshots.py` (Workflow `Screenshots`). Der Server ist SYNWAVE-SERVER mit seinem simulierten Teilsystem hinter einem eigens für die Aufnahme erzeugten TLS-Proxy: nichts davon stammt von Hardware.
