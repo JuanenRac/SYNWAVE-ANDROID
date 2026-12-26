@@ -31,12 +31,21 @@ private const val ENCODERS = """{"encoder":"synwave","encoders":{"synwave":true,
 private class ConsoleFake(var role: String = "administrator") : StationApi(Http { _, _ -> null }) {
     val sent = mutableListOf<Pair<String, String>>()
     var ceiling = """{"level_dbm":10,"set_by":"a","set_at":"t","simulated":true}"""
+    var packages = """{"enabled":true,"available":true,"pending":false,"quiet":true,"report":{"state":"done","action":"list",
+"packages":[{"name":"openssl","from":"1","to":"2"}],"digest":"abc","reboot_required":false,"blocked":null,"error":null}}"""
+
+    override fun station(target: Target, bearer: String, route: String, body: String): Answered<Envelope> {
+        sent.add("POST $route" to body)
+        val asked = route.endsWith("/apply") && !JSONObject(body).has("confirmation")
+        return ok(if (asked) packages.dropLast(1) + ""","confirmation":{"id":"c1"}}""" else packages)
+    }
 
     private fun ok(data: String) = Answered.Ok(Envelope(JSONObject(data), "boot"))
 
     override fun read(target: Target, bearer: String, route: String): Answered<Envelope> = when (route) {
         "/api/v1/me" -> ok("""{"actor":"a","role":"$role","permissions":["read","administer","level_ceiling"]}""")
         "/api/admin/settings" -> ok(CONFIG)
+        "/api/admin/update/system" -> ok(packages)
         "/api/v1/transmitter/level-ceiling" -> ok(ceiling)
         else -> Answered.Refused("NOT_FOUND")
     }
@@ -57,6 +66,41 @@ class ConsoleTest {
         val console = ConsoleController(api, { it.run() })
         console.use(Access(Target("https://192.168.1.2:443"), "t", signedIn))
         return console
+    }
+
+    @Test
+    fun theSystemPackagesAreUpgradedOnlyAsListedAndConfirmedTwice() {
+        val api = ConsoleFake()
+        val console = console(api)
+        console.refreshSystemPackages()
+        val found = console.systemPackages!!
+        assertTrue(found.canUpgrade)
+        assertEquals(listOf(SystemPackage("openssl", "1", "2")), found.packages)
+        console.upgradeSystemPackages("another")
+        assertTrue(api.sent.isEmpty())
+        console.upgradeSystemPackages("abc")
+        assertEquals("c1", console.systemPackages!!.confirmation)
+        console.upgradeSystemPackages("abc")
+        assertEquals(listOf(false, true), api.sent.map { JSONObject(it.second).has("confirmation") })
+    }
+
+    @Test
+    fun thePackagesAreNotUpgradedWithTheTransmitterNotQuietOrByAnotherRole() {
+        for (change in listOf("\"quiet\":true" to "\"quiet\":false", "\"blocked\":null" to "\"blocked\":\"new_distribution\"", "\"pending\":false" to "\"pending\":true")) {
+            val api = ConsoleFake()
+            api.packages = api.packages.replace(change.first, change.second)
+            val console = console(api)
+            console.refreshSystemPackages()
+            assertFalse(console.systemPackages!!.canUpgrade)
+            console.upgradeSystemPackages("abc")
+            assertTrue(api.sent.isEmpty())
+        }
+        val engineer = ConsoleFake(role = "engineer")
+        val console = console(engineer)
+        console.refreshSystemPackages()
+        console.upgradeSystemPackages("abc")
+        console.checkSystemPackages()
+        assertTrue(engineer.sent.isEmpty())
     }
 
     @Test

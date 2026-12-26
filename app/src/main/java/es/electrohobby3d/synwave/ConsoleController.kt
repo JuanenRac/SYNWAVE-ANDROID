@@ -36,6 +36,8 @@ class ConsoleController(api: StationApi, work: Executor) : RemoteController(api,
         private set
     var serverVersion by mutableStateOf<String?>(null)
         private set
+    var systemPackages by mutableStateOf<SystemPackages?>(null)
+        private set
 
     override fun forget() {
         config = null
@@ -47,6 +49,7 @@ class ConsoleController(api: StationApi, work: Executor) : RemoteController(api,
         notices = null
         capabilities = null
         serverVersion = null
+        systemPackages = null
     }
 
     fun refreshConfig() = read("/api/admin/settings") { config = serverConfigOf(it.data) }
@@ -63,6 +66,36 @@ class ConsoleController(api: StationApi, work: Executor) : RemoteController(api,
     fun restart() {
         if (!administrator) return
         order({ at, _ -> api.restart(at.target, at.bearer) }, {})
+    }
+
+    fun refreshSystemPackages() {
+        if (!administrator && me != null) return
+        // The confirmation the server asked for stays until a new list or an upgrade takes its place.
+        read(SYSTEM_PACKAGES_ROUTE, quiet = true) { answer ->
+            val next = systemPackagesOf(answer.data)
+            val asked = systemPackages?.takeIf { it.digest == next.digest }?.confirmation.orEmpty()
+            systemPackages = next.copy(confirmation = asked)
+        }
+    }
+
+    fun checkSystemPackages() {
+        if (!administrator) return
+        order(
+            { at, _ -> api.station(at.target, at.bearer, "$SYSTEM_PACKAGES_ROUTE/check", "{}") },
+            { answer -> systemPackages = systemPackagesOf(answer.data) },
+            {},
+        )
+    }
+
+    /** The first time the server only asks to confirm; the same order with its confirmation is the one that runs. */
+    fun upgradeSystemPackages(digest: String) {
+        val found = systemPackages ?: return
+        if (!administrator || !found.canUpgrade || found.digest != digest) return
+        order(
+            { at, _ -> api.station(at.target, at.bearer, "$SYSTEM_PACKAGES_ROUTE/apply", systemUpgradeBody(digest, found.confirmation)) },
+            { answer -> systemPackages = systemPackagesOf(answer.data) },
+            {},
+        )
     }
 
     fun refreshNetwork() {

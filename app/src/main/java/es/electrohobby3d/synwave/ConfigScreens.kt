@@ -47,6 +47,7 @@ internal fun ServerConfigPage(console: ConsoleController) {
     RemoteNotice(console)
     Text(stringResource(R.string.cfg_intro), style = MaterialTheme.typography.bodySmall)
     OutlinedButton(enabled = !console.busy, onClick = { console.refreshConfig() }) { Text(stringResource(R.string.refresh)) }
+    SystemPackagesCard(console)
     val config = console.config ?: return
     var draft by remember(console.saved) { mutableStateOf<SettingDraft>(emptyMap()) }
     var asking by remember { mutableStateOf<String?>(null) }

@@ -117,4 +117,19 @@
     <string name="cfg_g_updates">Aktualisierungen</string>
     <string name="cfg_g_notices">Benachrichtigungen</string>
     <string name="cfg_g_system">System</string>
+    <string name="sys_title">Systempakete</string>
+    <string name="sys_note">Aktualisiert die Debian-Pakete des Geräts: Zuerst werden sie aufgelistet, dann genau diese Liste aktualisiert, bei stummgeschaltetem und entschärftem Sender. Das Gerät wird nie von selbst neu gestartet.</string>
+    <string name="sys_check">Pakete suchen</string>
+    <string name="sys_upgrade">Diese Pakete aktualisieren</string>
+    <string name="sys_upgrade_confirm">Aktualisierung bestätigen</string>
+    <string name="sys_none">Alles ist aktuell.</string>
+    <string name="sys_count">%1$d Pakete zu aktualisieren</string>
+    <string name="sys_ask">%1$d Pakete des Geräts aktualisieren? Dienste können neu starten und das Programm unterbrechen. Es wird nichts gesendet.</string>
+    <string name="sys_reboot">Ein Neustart des Geräts steht aus.</string>
+    <string name="sys_blocked">Der Server lehnt diese Aktualisierung ab: Es wäre eine neue Systemversion.</string>
+    <string name="sys_failed">Fehlgeschlagen: %1$s</string>
+    <string name="sys_unavailable">Das Gerät kann das nicht.</string>
+    <string name="sys_off_server">In den Servereinstellungen ausgeschaltet.</string>
+    <string name="sys_not_quiet">Zuerst den Sender stummschalten und entschärfen.</string>
+    <string name="feature_system_packages">Systempakete aktualisieren</string>
 </resources>

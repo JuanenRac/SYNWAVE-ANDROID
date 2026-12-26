@@ -117,4 +117,19 @@
     <string name="cfg_g_updates">Mises à jour</string>
     <string name="cfg_g_notices">Avis</string>
     <string name="cfg_g_system">Système</string>
+    <string name="sys_title">Paquets du système</string>
+    <string name="sys_note">Met à jour les paquets Debian de l\'unité : la liste est d\'abord établie, puis exactement cette liste est mise à jour, émetteur coupé et désarmé. La machine n\'est jamais redémarrée d\'elle-même.</string>
+    <string name="sys_check">Rechercher les paquets</string>
+    <string name="sys_upgrade">Mettre à jour ces paquets</string>
+    <string name="sys_upgrade_confirm">Confirmer la mise à jour</string>
+    <string name="sys_none">Tout est à jour.</string>
+    <string name="sys_count">%1$d paquets à mettre à jour</string>
+    <string name="sys_ask">Mettre à jour %1$d paquets de l\'unité ? Ses services peuvent redémarrer et interrompre le programme. Rien n\'est émis.</string>
+    <string name="sys_reboot">Un redémarrage de la machine est en attente.</string>
+    <string name="sys_blocked">Le serveur refuse cette mise à jour : ce serait une nouvelle version du système.</string>
+    <string name="sys_failed">Échec : %1$s</string>
+    <string name="sys_unavailable">La machine ne peut pas le faire.</string>
+    <string name="sys_off_server">Désactivé dans les réglages du serveur.</string>
+    <string name="sys_not_quiet">Coupez et désarmez d\'abord l\'émetteur.</string>
+    <string name="feature_system_packages">Mettre à jour les paquets du système</string>
 </resources>
