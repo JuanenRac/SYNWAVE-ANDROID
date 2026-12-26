@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "ecosystem": "SYNWAVE",
   "name": "SYNWAVE-ANDROID",
-  "version": "0.0.5",
+  "version": "0.0.6",
   "role": "Supervision and control from a phone",
   "stack": "Kotlin, Jetpack Compose",
   "technologies": [
@@ -16,7 +16,7 @@
   "hardware_bound": false,
   "family": "Clients",
   "parent": "SYNWAVE-CORE",
-  "native_version": "0.0.5",
+  "native_version": "0.0.6",
   "build": "./gradlew :app:testDebugUnitTest :app:assembleDebug",
   "notes": "Phone app over HTTPS with sign-in and roles: status, programme, alarms, settings and server program pages, with confirmed orders that never enable a transmission, in eight languages. Nothing has run on SYNWAVE hardware."
 }
