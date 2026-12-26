@@ -39,7 +39,7 @@ internal fun SyncPage(station: StationController) {
     if (!fresh) Text(stringResource(R.string.data_old), color = MaterialTheme.colorScheme.error)
     if (state.simulated) Text(stringResource(R.string.simulated_data))
     var renewing by remember { mutableStateOf(false) }
-    SettingsCard(stringResource(R.string.sync_reference)) {
+    SettingsCard(stringResource(R.string.sync_reference), pageIcon(Page.SYNC)) {
         Text(state.reference ?: stringResource(R.string.not_available))
         if (state.reference != null) {
             Text(if (state.referenceLost) stringResource(R.string.sync_lost_since, state.lostAt) else stringResource(R.string.sync_present))
@@ -52,7 +52,7 @@ internal fun SyncPage(station: StationController) {
             }
         }
     }
-    SettingsCard(stringResource(R.string.sync_alarms)) {
+    SettingsCard(stringResource(R.string.sync_alarms), pageIcon(Page.ALARMS)) {
         val alarms = clockAlarms(station.alarms)
         if (alarms.isEmpty()) Text(stringResource(R.string.no_alarms))
         alarms.forEach { Text(said("sev", it.severity) + ": " + it.code) }
@@ -83,7 +83,7 @@ internal fun NetworkPage(console: ConsoleController, onReception: () -> Unit) {
     var asking by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
     console.pairing?.let { pairing ->
         val may = console.administrator && featureOn(Feature.PAIRING_SWITCHES) && !console.busy
-        SettingsCard(stringResource(R.string.net_phones)) {
+        SettingsCard(stringResource(R.string.net_phones), pageIcon(Page.APP)) {
             if (!featureOn(Feature.PAIRING_SWITCHES)) Text(stringResource(R.string.changes_off), style = MaterialTheme.typography.bodySmall)
             SwitchRow(stringResource(R.string.net_discovery), "", pairing.discovery, may) { asking = "discovery" to it }
             SwitchRow(stringResource(R.string.net_pairing), "", pairing.pairing, may) { asking = "pairing" to it }
@@ -100,7 +100,7 @@ internal fun NetworkPage(console: ConsoleController, onReception: () -> Unit) {
         }
     }
     console.links?.let { links ->
-        SettingsCard(stringResource(R.string.net_links)) {
+        SettingsCard(stringResource(R.string.net_links), pageIcon(Page.NETWORK)) {
             Text(
                 stringResource(R.string.net_station_service) + ": " + linkWords(links.stationsLink) +
                     if (links.stationsLink == "ok") " · " + stringResource(R.string.net_with_sound, links.stationsWithSound, links.stationsTotal) else "",

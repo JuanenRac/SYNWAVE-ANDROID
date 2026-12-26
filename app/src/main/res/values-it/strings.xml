@@ -470,4 +470,8 @@
     <string name="ews_end">Termina l\'allerta</string>
     <string name="ews_end_confirm">Terminare ora l\'allerta di emergenza?</string>
     <string name="feature_ews_end">Terminare l\'allerta di emergenza</string>
+    <string name="vis_tap_detail">Tocca un blocco per vederne il dettaglio</string>
+    <string name="vis_since_open">da quando è stata aperta questa pagina</string>
+    <string name="vis_memory_used">Memoria in uso</string>
+    <string name="vis_on_air_share">Tempo in onda</string>
 </resources>

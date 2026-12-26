@@ -472,4 +472,8 @@
     <string name="ews_end">End the warning</string>
     <string name="ews_end_confirm">End the emergency warning now?</string>
     <string name="feature_ews_end">End the emergency warning</string>
+    <string name="vis_tap_detail">Tap a block to see its detail</string>
+    <string name="vis_since_open">since this page was opened</string>
+    <string name="vis_memory_used">Memory in use</string>
+    <string name="vis_on_air_share">Time on air</string>
 </resources>

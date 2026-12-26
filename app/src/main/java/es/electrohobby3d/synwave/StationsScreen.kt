@@ -7,6 +7,22 @@
 // They are added in SYNWAVE-STUDIO; the network settings and external encoders are in NetworkScreens.kt.
 package es.electrohobby3d.synwave
 
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Radio
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.Hub
+import androidx.compose.material.icons.filled.Link
+import es.electrohobby3d.synwave.model.Tone
+import es.electrohobby3d.synwave.model.fractionOf
+import es.electrohobby3d.synwave.model.severityTone
+import es.electrohobby3d.synwave.model.sourceTone
+import es.electrohobby3d.synwave.model.worstOf
 import es.electrohobby3d.synwave.model.*
 import es.electrohobby3d.synwave.network.*
 import androidx.compose.foundation.layout.Arrangement
@@ -15,7 +31,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -62,10 +77,15 @@ private fun alarmWords(code: String): String = when (code) {
 
 /** A framed block of the page with its title in the accent of the theme. */
 @Composable
-internal fun Panel(title: String, content: @Composable () -> Unit) {
-    OutlinedCard(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+internal fun Panel(title: String, icon: ImageVector = Icons.Filled.Radio, tone: Tone = Tone.IDLE, content: @Composable () -> Unit) {
+    val colour = if (tone == Tone.IDLE) MaterialTheme.colorScheme.primary else toneColour(tone)
+    Raised(Modifier.fillMaxWidth(), tint = colour.takeIf { tone == Tone.WARN || tone == Tone.BAD }) {
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                IconBadge(icon, colour, 40.dp)
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                if (tone != Tone.IDLE) Icon(toneIcon(tone), contentDescription = null, tint = colour, modifier = Modifier.size(22.dp))
+            }
             content()
         }
     }
@@ -117,6 +137,25 @@ private fun StationsContent(controller: StationController) {
     Line(R.string.stations_channel, report.channel + " — " + stringResource(R.string.stations_not_air))
     Line(R.string.stations_encoder, report.encoder)
     Line(R.string.stations_capacity, "${report.capacityUsed ?: "—"} / ${report.capacityTotal ?: "—"}")
+    val used = fractionOf(report.capacityUsed?.toDoubleOrNull(), report.capacityTotal?.toDoubleOrNull())
+    if (used != null) RingGauge(used, "${(used * 100).toInt()} %", stringResource(R.string.stations_capacity), if (used > 0.95f) Tone.WARN else Tone.IDLE, Modifier.fillMaxWidth())
+    val sources = if (fresh) worstOf(report.stations.map { sourceTone(it.source) }) else Tone.IDLE
+    val running = if (fresh) worstOf(report.alarms.map { severityTone(it.severity) } + Tone.GOOD) else Tone.IDLE
+    val chain = report.stations.map { it.name + ": " + sourceWords(it.source) }
+    SignalPath(
+        listOf(
+            PathBlock(Icons.Filled.Radio, stringResource(R.string.stations_source), report.stations.size.toString(), sources, chain, fresh && report.stations.isNotEmpty()),
+            PathBlock(Icons.Filled.Memory, stringResource(R.string.stations_encoder), report.encoder, if (fresh) Tone.GOOD else Tone.IDLE, emptyList(), fresh),
+            PathBlock(
+                Icons.Filled.Hub, stringResource(R.string.stations_ensemble), report.ensembleLabel, if (fresh) Tone.GOOD else Tone.IDLE,
+                listOf(report.ensembleId, stringResource(R.string.stations_capacity) + ": ${report.capacityUsed ?: "—"} / ${report.capacityTotal ?: "—"}"), fresh,
+            ),
+            PathBlock(
+                Icons.Filled.Link, stringResource(R.string.stations_chain), report.chainState ?: "—", running,
+                listOf(stringResource(R.string.frames) + ": " + (report.chainFrames ?: "—"), stringResource(R.string.stations_not_air)),
+            ),
+        ),
+    )
     LevellerLines(controller, view, null)
     Line(R.string.stations_chain, report.chainState ?: "—")
     Line(R.string.frames, report.chainFrames ?: "—")
@@ -126,10 +165,13 @@ private fun StationsContent(controller: StationController) {
     report.alarms.forEach { alarm ->
         val name = report.stations.firstOrNull { it.id == alarm.station }?.name
         val words = alarmWords(alarm.code)
-        Text(
-            said("sev", alarm.severity.uppercase(Locale.ROOT)) + ": " + (name?.let { "$it: " } ?: "") + words,
-            color = MaterialTheme.colorScheme.error, modifier = Modifier.fillMaxWidth(),
-        )
+        val tone = severityTone(alarm.severity)
+        Raised(Modifier.fillMaxWidth(), tint = toneColour(tone)) {
+            Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                IconBadge(toneIcon(tone), toneColour(tone), 36.dp)
+                Text(said("sev", alarm.severity.uppercase(Locale.ROOT)) + ": " + (name?.let { "$it: " } ?: "") + words, modifier = Modifier.weight(1f))
+            }
+        }
     }
 
     StationNetworkCard(controller, view)
@@ -137,7 +179,8 @@ private fun StationsContent(controller: StationController) {
     if (report.stations.isEmpty()) Plain(stringResource(R.string.stations_none))
     report.stations.forEach { one ->
         key(one.id) {
-            Panel(one.name) {
+            val tone = if (!fresh) Tone.IDLE else worstOf(one.alarms.map { severityTone(it.severity) } + sourceTone(one.source))
+            Panel(one.name, tone = tone) {
                 Line(R.string.stations_source, sourceWords(one.source))
                 // An external encoder is neither heard nor metered here: where it is listened for, instead.
                 val external = externalOf(one.externalEncoder)

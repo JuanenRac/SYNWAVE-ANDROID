@@ -5,6 +5,10 @@
 // =============================================================================
 package es.electrohobby3d.synwave
 
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import es.electrohobby3d.synwave.model.Tone
 import es.electrohobby3d.synwave.model.*
 import es.electrohobby3d.synwave.network.*
 import android.content.Context
@@ -310,7 +314,11 @@ class SynwaveActivity : ComponentActivity() {
                     SynwaveLogo(32)
                     Column(Modifier.weight(1f)) {
                         Text("SYNWAVE", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
-                        Text(stringResource(stateText(view.connection)), style = MaterialTheme.typography.bodySmall)
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            val tone = connectionTone(view.connection)
+                            Icon(toneIcon(tone), contentDescription = null, tint = toneColour(tone), modifier = Modifier.size(14.dp))
+                            Text(stringResource(stateText(view.connection)), style = MaterialTheme.typography.bodySmall)
+                        }
                     }
                     IconButton(onClick = { profile = true }) { Icon(Icons.Filled.Person, contentDescription = stringResource(R.string.account)) }
                 }
@@ -324,6 +332,11 @@ class SynwaveActivity : ComponentActivity() {
                             alwaysShowLabel = false,
                             icon = { Icon(section.icon, contentDescription = stringResource(section.label)) },
                             label = { Text(stringResource(section.label), maxLines = 1, style = MaterialTheme.typography.labelSmall) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                                indicatorColor = MaterialTheme.colorScheme.primary,
+                                selectedTextColor = MaterialTheme.colorScheme.onSurface,
+                            ),
                         )
                     }
                 }
@@ -339,7 +352,7 @@ class SynwaveActivity : ComponentActivity() {
                 }
             }
             // Each page has its own place in its own scroll.
-            CompositionLocalProvider(LocalLevels provides levels.takeIf { metered }) {
+            CompositionLocalProvider(LocalLevels provides levels.takeIf { metered }, LocalNavigate provides onPage) {
             key(page) {
                 Column(
                     modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
@@ -347,10 +360,26 @@ class SynwaveActivity : ComponentActivity() {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     if (below) TextButton(onClick = { onPage(Page.MORE) }) { Text(stringResource(R.string.back)) }
-                    Text(stringResource(pageTitle(page)), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        IconBadge(pageIcon(page))
+                        Text(stringResource(pageTitle(page)), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+                    }
                     when (page) {
                         Page.STATUS -> {
                             ConnectionCard(view, localNetworkDenied)
+                            // The main menu: the pages of the bar and the two most used ones behind the last of them.
+                            if (canRead && !auditor) {
+                                val quick = buildList {
+                                    addAll(listOf(Page.BROADCAST, Page.STATIONS, Page.PROGRAMME, Page.ALARMS, Page.SPECTRUM))
+                                    if (featureOn(Feature.HISTORY) || featureOn(Feature.REPORT)) add(Page.HISTORY)
+                                }
+                                quick.chunked(3).forEach { row ->
+                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        row.forEach { to -> MenuTile(pageIcon(to), stringResource(pageTitle(to)), Modifier.weight(1f)) { onPage(to) } }
+                                        repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                                    }
+                                }
+                            }
                             if (canRead && !auditor) PageBody(page, account, station)
                         }
                         Page.MORE -> MorePage(account, canRead, theme, onTheme, onOpen = onPage, onAccount = { profile = true })

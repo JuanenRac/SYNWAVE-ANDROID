@@ -35,7 +35,7 @@ internal fun SystemPackagesCard(console: ConsoleController) {
         }
     }
     var asking by remember { mutableStateOf(false) }
-    SettingsCard(stringResource(R.string.sys_title)) {
+    SettingsCard(stringResource(R.string.sys_title), pageIcon(Page.UPDATES)) {
         Text(stringResource(R.string.sys_note), style = MaterialTheme.typography.bodySmall)
         if (found == null) return@SettingsCard
         if (!found.enabled) Text(stringResource(R.string.sys_off_server))

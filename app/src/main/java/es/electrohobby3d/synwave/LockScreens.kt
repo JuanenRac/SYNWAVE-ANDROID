@@ -6,6 +6,8 @@
 // The screen that waits behind the lock of the phone, and the page with the switches of the lock and of the sections of the app.
 package es.electrohobby3d.synwave
 
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,7 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -100,10 +101,13 @@ internal fun SwitchRow(title: String, help: String, checked: Boolean, enabled: B
 }
 
 @Composable
-internal fun SettingsCard(title: String, content: @Composable () -> Unit) {
-    Card(Modifier.fillMaxWidth()) {
+internal fun SettingsCard(title: String, icon: ImageVector? = null, content: @Composable () -> Unit) {
+    Raised(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (icon != null) IconBadge(icon, size = 36.dp)
+                Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+            }
             content()
         }
     }
@@ -140,7 +144,7 @@ fun LockCard(gate: LockGate) {
             }
         }
     }
-    SettingsCard(stringResource(R.string.lock_card_title)) {
+    SettingsCard(stringResource(R.string.lock_card_title), pageIcon(Page.APP)) {
         Text(
             stringResource(
                 when (availability) {

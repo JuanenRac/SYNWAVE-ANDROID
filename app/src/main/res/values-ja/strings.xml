@@ -470,4 +470,8 @@
     <string name="ews_end">警報を終了</string>
     <string name="ews_end_confirm">緊急警報を今すぐ終了しますか?</string>
     <string name="feature_ews_end">緊急警報の終了</string>
+    <string name="vis_tap_detail">ブロックをタップすると詳細を表示します</string>
+    <string name="vis_since_open">このページを開いてから</string>
+    <string name="vis_memory_used">使用中のメモリ</string>
+    <string name="vis_on_air_share">放送時間</string>
 </resources>

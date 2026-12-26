@@ -6,6 +6,10 @@
 // What the link to the transmitter says, and the page where the server is set.
 package es.electrohobby3d.synwave
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.LinkOff
+import es.electrohobby3d.synwave.model.Tone
 import es.electrohobby3d.synwave.model.*
 import es.electrohobby3d.synwave.network.*
 import androidx.compose.foundation.layout.Arrangement
@@ -77,7 +81,11 @@ private fun muteText(mute: Mute): Int = when (mute) {
 /** How the link to the transmitter is, and what it says of a request to mute. */
 @Composable
 fun ConnectionCard(view: LinkView, localNetworkDenied: Boolean) {
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+    val tone = connectionTone(view.connection)
+    val colour = toneColour(tone)
+    Raised(Modifier.fillMaxWidth(), tint = colour.takeIf { tone != Tone.IDLE }) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth().padding(14.dp)) {
+        IconBadge(if (tone == Tone.GOOD) Icons.Filled.Link else Icons.Filled.LinkOff, colour, 56.dp)
         Text(stringResource(stateText(view.connection)), style = MaterialTheme.typography.titleLarge)
         view.failure?.let { Text(stringResource(failureText(it))) }
         if (localNetworkDenied) Text(stringResource(R.string.local_network_denied))
@@ -95,6 +103,14 @@ fun ConnectionCard(view: LinkView, localNetworkDenied: Boolean) {
             )
         }
     }
+    }
+}
+
+internal fun connectionTone(connection: Connection): Tone = when (connection) {
+    Connection.CONNECTED -> Tone.GOOD
+    Connection.CONNECTING, Connection.STALE -> Tone.WARN
+    Connection.NOT_CONNECTED -> Tone.BAD
+    Connection.NOT_CONFIGURED -> Tone.IDLE
 }
 
 /** The addresses of the server, the certificate, the token to read with and the saved servers. */

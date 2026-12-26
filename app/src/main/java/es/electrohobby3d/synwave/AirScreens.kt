@@ -6,6 +6,9 @@
 // The broadcast page and the stop button. Arming and going on air ask first; stopping does not.
 package es.electrohobby3d.synwave
 
+import es.electrohobby3d.synwave.model.Tone
+import es.electrohobby3d.synwave.model.rfTone
+import es.electrohobby3d.synwave.model.transmitterTone
 import es.electrohobby3d.synwave.model.*
 import es.electrohobby3d.synwave.network.*
 import androidx.compose.foundation.layout.Arrangement
@@ -121,8 +124,13 @@ internal fun BroadcastBody(station: StationController, fresh: Boolean) {
     var activating by remember { mutableStateOf<Arming?>(null) }
 
     Text(stringResource(R.string.air_note), modifier = Modifier.fillMaxWidth())
-    Line(R.string.air_state, if (fresh && air.state.isNotEmpty()) said("cst", air.state) else stringResource(R.string.state_unknown))
-    Line(R.string.rf_condition, said("rf", if (fresh) state.rfCondition else "UNKNOWN"))
+    val words = if (fresh && air.state.isNotEmpty()) said("cst", air.state) else stringResource(R.string.state_unknown)
+    Pairs(
+        listOf(
+            Triple(R.string.air_state, words, if (fresh && air.state.isNotEmpty()) transmitterTone(air.state) else Tone.IDLE),
+            Triple(R.string.rf_condition, said("rf", if (fresh) state.rfCondition else "UNKNOWN"), if (fresh) rfTone(state.rfCondition) else Tone.IDLE),
+        ),
+    ) { (label, value, tone), place -> StateTile(pageIcon(Page.BROADCAST), stringResource(label), value, tone, place) }
     if (fresh && state.blockers.isNotEmpty()) {
         val words = state.blockers.map { said("cond", it) }
         Line(R.string.blockers, words.joinToString(", "))
@@ -143,12 +151,17 @@ internal fun BroadcastBody(station: StationController, fresh: Boolean) {
     if (station.may(ARM)) {
         Heading(R.string.air_destination)
         Destination.entries.forEach { choice ->
-            Row(
-                modifier = Modifier.fillMaxWidth().selectable(selected = destination == choice, role = Role.RadioButton) { destination = choice },
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                RadioButton(selected = destination == choice, onClick = null, modifier = Modifier.padding(12.dp))
-                Text(destinationWords(choice.name))
+            val chosen = destination == choice
+            Raised(Modifier.fillMaxWidth(), tint = MaterialTheme.colorScheme.primary.takeIf { chosen }) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().selectable(selected = chosen, role = Role.RadioButton) { destination = choice }.padding(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    RadioButton(selected = chosen, onClick = null, modifier = Modifier.padding(8.dp))
+                    IconBadge(pageIcon(if (choice == Destination.ANTENNA) Page.RECEPTION else Page.POWER))
+                    Text(destinationWords(choice.name), modifier = Modifier.weight(1f))
+                }
             }
         }
         Button(enabled = fresh && station.canArm(), onClick = { arming = destination }) { Text(stringResource(R.string.air_arm)) }
